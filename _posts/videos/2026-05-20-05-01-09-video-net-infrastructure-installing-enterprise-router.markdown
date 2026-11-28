@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Network Infrastructure | Installing and Connecting an Enterprise Router"
+title: "Lab 5.1.9 - Network Infrastructure | Installing and Connecting an Enterprise Router"
 lab_title: "Installing and Connecting an Enterprise Router"
 
 lesson: "04.0"

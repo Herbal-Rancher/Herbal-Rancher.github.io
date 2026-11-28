@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Configure a DHCP Server"
+title: "Lab 6.2.5 - Networking Fundamentals | Configure a DHCP Server"
 lab_title: "Configure a DHCP Server"
 
 lesson: "03.0"

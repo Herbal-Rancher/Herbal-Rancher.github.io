@@ -7,11 +7,21 @@ permalink: /network-portfolio/network-plus/review/
 
 [Study Center](/network-portfolio/network-plus/) · [Practice](/network-portfolio/network-plus/practice/) · [Test Readiness Lab](/test-readiness-lab/)
 
-v0.8 technical review: concept contrasts, deployment reasoning, hands-on verification and further reading for all 25 objectives. Not an exhaustive exam syllabus.
+v0.9 technical review: concept contrasts, deployment reasoning, hands-on verification and further reading for all 25 objectives. Not an exhaustive exam syllabus.
+
+<div id="hr-reference-search" markdown="0"><label for="hr-search">Search question and answer review</label> <input id="hr-search" type="search" placeholder="e.g. OSPF, DHCP, subnet"><button id="hr-search-clear" type="button">Clear</button><p id="hr-search-status" role="status"></p></div>
+<script src="{{ '/network-portfolio/network-plus/reference.js' | relative_url }}" defer></script>
 
 <a id="objective-1-1"></a>
 
 ## 1.1 — OSI and encapsulation
+
+
+### Visual reference — Encapsulation across a router
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Client: Ethernet + IP + TCP + data</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Router: remove frame, decrement TTL, route packet</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Next hop: new Ethernet header + IP + TCP + data</div></div>
+
+TTL changes at a routed hop; the TCP ports normally remain unchanged.
 
 ### Technical distinctions
 
@@ -1971,6 +1981,13 @@ Hybrid topology is the best match for this situation. A three-tier campus separa
 
 ## 1.7 — IPv4 addressing and subnetting
 
+
+### Visual reference — IPv4 /26 boundaries
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">192.0.2.0–63</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">192.0.2.64–127</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">192.0.2.128–191</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">192.0.2.192–255</div></div>
+
+For 192.0.2.142/26, network is .128, broadcast .191, usable .129–.190.
+
 ### Technical distinctions
 
 - **RFC 1918:** Private IPv4 address space not globally routed.
@@ -2633,6 +2650,13 @@ SSE is the best match for this situation. SDN separates control logic from forwa
 
 ## 2.1 — Routing
 
+
+### Visual reference — Route selection
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Destination IP</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Longest matching prefix</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Preferred route source for same prefix</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Protocol metric / eligible next hops</div></div>
+
+A /24 match wins over a /16 even if the /16 has a lower administrative distance.
+
 ### Technical distinctions
 
 - **OSPF:** Link-state routing within an autonomous system.
@@ -2962,6 +2986,13 @@ Use default route is the best match for this situation. Forwarding uses longest 
 <a id="objective-2-2"></a>
 
 ## 2.2 — Switching
+
+
+### Visual reference — VLAN traffic path
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Host A — access VLAN 10</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Switch — 802.1Q trunk</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Layer 3 gateway — route between VLANs</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Host B — access VLAN 20</div></div>
+
+A trunk carries VLANs; it does not itself route between them.
 
 ### Technical distinctions
 
@@ -4911,6 +4942,13 @@ Controlled tabletop or isolated test is the best match for this situation. RPO i
 
 ## 3.4 — IP services
 
+
+### Visual reference — DHCPv4 initial lease
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Discover: client seeks servers</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Offer: server proposes lease</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Request: client selects offer</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">ACK: server confirms lease</div></div>
+
+A relay forwards DHCP messages across routed boundaries; check scope availability and relay configuration.
+
 ### Technical distinctions
 
 - **DHCP relay:** Forwards DHCP requests across routed boundaries.
@@ -6207,6 +6245,13 @@ Tailgating is the best match for this situation. Spoofing falsifies identity inf
 
 ## 4.3 — Network defense
 
+
+### Visual reference — 802.1X access control
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Supplicant — endpoint</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Authenticator — switch or AP</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Authentication server — typically RADIUS</div></div>
+
+The authenticator controls access; RADIUS commonly carries authentication exchanges to the server.
+
 ### Technical distinctions
 
 - **802.1X:** Controls port access through identity authentication.
@@ -6529,6 +6574,13 @@ Test and apply approved security update is the best match for this situation. Us
 <a id="objective-5-1"></a>
 
 ## 5.1 — Troubleshooting methodology
+
+
+### Visual reference — Troubleshooting decision path
+
+<div class="hr-visual" markdown="0" style="border:1px solid #2563a6;border-radius:10px;padding:12px"><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Identify symptoms and scope</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Form and test a theory</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Plan and implement resolution</div><div aria-hidden="true" style="text-align:center">↓</div><div style="border:1px solid #2563a6;border-radius:6px;padding:8px;text-align:center">Verify service and document</div></div>
+
+If a theory fails, revise it or escalate rather than making unrelated changes.
 
 ### Technical distinctions
 

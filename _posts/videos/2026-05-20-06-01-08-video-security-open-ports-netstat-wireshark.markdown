@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | View Open Ports with Netstat and Wireshark"
+title: "Lab 6.1.7 - Security | View Open Ports with Netstat and Wireshark"
 lab_title: "View Open Ports with Netstat and Wireshark"
 
 lesson: "04.0"

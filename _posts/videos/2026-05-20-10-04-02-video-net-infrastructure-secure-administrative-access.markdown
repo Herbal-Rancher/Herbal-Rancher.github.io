@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Secure Administrative Access to a Network Switch"
+title: "Lab 10.4.2 - Infrastructure | Secure Administrative Access to a Network Switch"
 lab_title: "Secure Administrative Access to a Network Switch"
 
 lesson: "03.0"

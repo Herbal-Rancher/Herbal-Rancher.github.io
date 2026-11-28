@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Set Up a GitHub Pages Site"
+title: "GitHub Lab 1 - Technical Communication | Set Up a GitHub Pages Site"
 lab_title: "Set Up a GitHub Pages Site"
 
 lesson: "10.0"

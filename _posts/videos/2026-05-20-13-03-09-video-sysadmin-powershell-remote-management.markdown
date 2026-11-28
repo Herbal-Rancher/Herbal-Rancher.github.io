@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Use PowerShell Remote Management"
+title: "Lab 13.3.9 - Technical Communication | Use PowerShell Remote Management"
 lab_title: "Use PowerShell Remote Management"
 
 lesson: "02.0"

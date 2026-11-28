@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Perform DHCP Spoofing On-Path Attack"
+title: "Lab 9.3.9 - Security | Perform DHCP Spoofing On-Path Attack"
 lab_title: "Perform DHCP Spoofing On-Path Attack"
 
 lesson: "04.0"

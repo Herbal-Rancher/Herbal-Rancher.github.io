@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Configure QoS and Analyze Traffic with Wireshark"
+title: "Lab 8.6.7 - Infrastructure | Configure QoS and Analyze Traffic with Wireshark"
 lab_title: "Configure QoS and Analyze Traffic with Wireshark"
 
 lesson: "03.0"

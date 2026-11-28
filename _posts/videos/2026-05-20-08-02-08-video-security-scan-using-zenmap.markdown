@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Scan Using Zenmap"
+title: "Lab 8.2.8 - Security | Scan Using Zenmap"
 lab_title: "Scan Using Zenmap"
 
 lesson: "04.0"

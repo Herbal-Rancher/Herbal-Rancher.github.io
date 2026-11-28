@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Create DHCP Client Reservations"
+title: "Lab 6.2.8 - Networking Fundamentals | Create DHCP Client Reservations"
 lab_title: "Create DHCP Client Reservations"
 
 lesson: "03.0"

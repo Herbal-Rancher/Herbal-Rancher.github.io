@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Secure Access to a Switch 2"
+title: "Lab 10.4.3 - Infrastructure | Secure Access to a Switch 2"
 lab_title: "Secure Access to a Switch 2"
 
 lesson: "03.0"

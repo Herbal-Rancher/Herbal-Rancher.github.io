@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | PowerShell, Git, and Jekyll Commands"
+title: "Guide #02 - Technical Communication | PowerShell, Git, and Jekyll Commands"
 lab_title: "PowerShell, Git, and Jekyll Commands"
 
 lesson: "01.0" 

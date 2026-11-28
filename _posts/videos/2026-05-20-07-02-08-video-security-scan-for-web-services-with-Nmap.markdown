@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Scan for Web Services with Nmap"
+title: "Lab 7.2.8 - Security | Scan for Web Services with Nmap"
 lab_title: "Scan for Web Services with Nmap"
 
 lesson: "04.0"

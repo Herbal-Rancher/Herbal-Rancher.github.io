@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Network Troubleshooting | Diagnosing and Resolving APIPA Addressing Issues"
+title: "Lab 6.3.4 - Network Troubleshooting | Diagnosing and Resolving APIPA Addressing Issues"
 lab_title: "Diagnosing and Resolving APIPA Addressing Issues"
 
 lesson: "04.0"

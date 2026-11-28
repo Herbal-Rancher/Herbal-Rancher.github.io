@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Remove Oversized Files from Git History"
+title: "GitHub Lab 7 - Technical Communication | Remove Oversized Files from Git History"
 lab_title: "Remove Oversized Files from Git History"
 
 lesson: "10.0"

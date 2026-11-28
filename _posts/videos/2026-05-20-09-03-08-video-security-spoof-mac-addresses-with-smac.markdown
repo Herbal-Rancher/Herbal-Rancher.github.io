@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Spoof MAC Addresses with SMAC"
+title: "Lab 9.3.8 - Security | Spoof MAC Addresses with SMAC"
 lab_title: "Spoof MAC Addresses with SMAC"
 
 lesson: "04.0"

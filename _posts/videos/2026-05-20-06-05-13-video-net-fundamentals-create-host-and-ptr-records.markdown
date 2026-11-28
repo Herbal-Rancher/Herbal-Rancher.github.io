@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Server DNS | Create Host (A) and Pointer (PTR) Records"
+title: "Lab 6.5.13 - Windows Server DNS | Create Host (A) and Pointer (PTR) Records"
 lab_title: "Create Host (A) and Pointer (PTR) Records"
 
 lesson: "04.0"

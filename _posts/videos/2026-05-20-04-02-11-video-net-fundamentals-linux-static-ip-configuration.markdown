@@ -1,7 +1,7 @@
 ---
 
 layout: post
-title: "Networking Fundamentals | Linux Static IP Configuration and Connectivity Testing"
+title: "Lab 4.2.11 - Networking Fundamentals | Linux Static IP Configuration and Connectivity Testing"
 lab_title: "Linux Static IP Configuration and Connectivity Testing"
 
 lesson: "04.0"

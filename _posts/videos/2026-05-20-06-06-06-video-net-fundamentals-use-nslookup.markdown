@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Use nslookup"
+title: "Lab 6.6.6 - Networking Fundamentals | Use nslookup"
 lab_title: "Use nslookup"
 
 lesson: "04.0"

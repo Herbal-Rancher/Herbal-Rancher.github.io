@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Network Administration | Router Troubleshooting and Diagnostic Commands"
+title: "Lab 5.1.10 - Network Administration | Router Troubleshooting and Diagnostic Commands"
 lab_title: "Router Troubleshooting and Diagnostic Commands"
 
 lesson: "04.0"

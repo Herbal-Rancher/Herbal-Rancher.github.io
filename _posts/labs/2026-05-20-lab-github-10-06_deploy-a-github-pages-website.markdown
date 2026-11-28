@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Deploy a GitHub Pages Website"
+title: "GitHub Lab 6 - Technical Communication | Deploy a GitHub Pages Website"
 lab_title: "Deploy a GitHub Pages Website"
 
 lesson: "10.0"

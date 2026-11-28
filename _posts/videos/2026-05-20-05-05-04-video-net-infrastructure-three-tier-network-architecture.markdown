@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Building a Three-Tier Enterprise Network Architecture"
+title: "Lab 5.5.4 - Infrastructure | Building a Three-Tier Enterprise Network Architecture"
 lab_title: "Building a Three-Tier Enterprise Network Architecture"
 
 lesson: "04.0"

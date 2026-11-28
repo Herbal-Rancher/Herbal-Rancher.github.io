@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Systems Administration | Connecting an iSCSI Initiator to Network Storage"
+title: "Lab 14.1.6 - Systems Administration | Connecting an iSCSI Initiator to Network Storage"
 lab_title: "Connecting an iSCSI Initiator to Network Storage"
 
 lesson: "04.0"

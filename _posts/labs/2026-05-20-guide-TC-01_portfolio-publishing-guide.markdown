@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Portfolio Publishing Guide"
+title: "Guide #01 - Technical Communication | Portfolio Publishing Guide"
 lab_title: "Portfolio Publishing Guide"
 
 lesson: "01.0" 

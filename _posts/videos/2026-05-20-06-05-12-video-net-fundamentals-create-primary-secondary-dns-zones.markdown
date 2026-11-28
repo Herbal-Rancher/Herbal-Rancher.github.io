@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Server DNS | Create Primary and Secondary Forward Lookup Zones"
+title: "Lab 6.5.12 - Windows Server DNS | Create Primary and Secondary Forward Lookup Zones"
 lab_title: "Create Primary and Secondary Forward Lookup Zones"
 
 lesson: "04.0"

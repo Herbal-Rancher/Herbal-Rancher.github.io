@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Linux Administration | Managing Linux System Services with systemctl"
+title: "Lab 10.3.6 - Linux Administration | Managing Linux System Services with systemctl"
 lab_title: "Managing Linux System Services with systemctl"
 
 lesson: "04.0"

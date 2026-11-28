@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Optimizing Enterprise Wireless Network Performance"
+title: "Lab 12.4.9 - Infrastructure | Optimizing Enterprise Wireless Network Performance"
 lab_title: "Optimizing Enterprise Wireless Network Performance"
 
 lesson: "04.0"

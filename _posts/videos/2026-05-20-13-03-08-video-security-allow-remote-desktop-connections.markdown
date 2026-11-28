@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Allow Remote Desktop Connections"
+title: "Lab 13.3.8 - Security | Allow Remote Desktop Connections"
 lab_title: "Allow Remote Desktop Connections"
 
 lesson: "13.3"

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Poison ARP and Analyze with Wireshark"
+title: "Lab 9.3.7 - Security | Poison ARP and Analyze with Wireshark"
 lab_title: "Poison ARP and Analyze with Wireshark"
 
 lesson: "04.0"

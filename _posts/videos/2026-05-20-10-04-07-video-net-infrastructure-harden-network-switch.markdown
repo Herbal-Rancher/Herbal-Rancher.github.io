@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Harden a Switch"
+title: "Lab 10.4.7 - Infrastructure | Harden a Switch"
 lab_title: "Harden a Switch"
 
 lesson: "03.0"

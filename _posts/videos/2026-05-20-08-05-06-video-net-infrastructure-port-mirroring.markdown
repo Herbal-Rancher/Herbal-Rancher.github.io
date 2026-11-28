@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Configure Port Mirroring with Wireshark"
+title: "Lab 8.5.6 - Infrastructure | Configure Port Mirroring with Wireshark"
 lab_title: "Configure Port Mirroring with Wireshark"
 
 lesson: "03.0"

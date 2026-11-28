@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Troubleshooting Wireless Network Connectivity"
+title: "Lab 12.4.8 - Networking Fundamentals | Troubleshooting Wireless Network Connectivity"
 lab_title: "Troubleshooting Wireless Network Connectivity"
 
 lesson: "04.0"

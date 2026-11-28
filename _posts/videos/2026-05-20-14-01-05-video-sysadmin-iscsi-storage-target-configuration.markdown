@@ -1,7 +1,7 @@
 ---
 
 layout: post
-title: "Systems Administration | Creating an iSCSI Storage Target and Virtual SAN Disk"
+title: "Lab 14.1.5 - Systems Administration | Creating an iSCSI Storage Target and Virtual SAN Disk"
 lab_title: "Creating an iSCSI Storage Target and Virtual SAN Disk"
 
 lesson: "04.0"

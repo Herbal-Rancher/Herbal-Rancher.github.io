@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Create and Manage Git Branches"
+title: "GitHub Lab 3 - Technical Communication | Create and Manage Git Branches"
 lab_title: "Create and Manage Git Branches"
 
 lesson: "10.0"

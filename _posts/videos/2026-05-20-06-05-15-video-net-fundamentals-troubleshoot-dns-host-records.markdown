@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Server DNS | Troubleshoot Missing DNS Host Records"
+title: "Lab 6.5.15 - Windows Server DNS | Troubleshoot Missing DNS Host Records"
 lab_title: "Troubleshoot Missing DNS Host Records"
 
 lesson: "04.0"

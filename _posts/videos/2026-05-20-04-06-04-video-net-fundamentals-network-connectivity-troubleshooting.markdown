@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Troubleshooting Network Connectivity with Ping and Tracert"
+title: "Lab 4.6.4 - Networking Fundamentals | Troubleshooting Network Connectivity with Ping and Tracert"
 lab_title: "Troubleshooting Network Connectivity with Ping and Tracert"
 
 lesson: "04.0"

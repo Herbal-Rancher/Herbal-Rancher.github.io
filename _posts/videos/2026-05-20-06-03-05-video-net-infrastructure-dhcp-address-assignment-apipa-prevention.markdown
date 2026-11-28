@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Network Fundamentals | DHCP Address Assignment and APIPA Prevention"
+title: "Lab 6.3.5 - Network Fundamentals | DHCP Address Assignment and APIPA Prevention"
 lab_title: "DHCP Address Assignment and APIPA Prevention"
 
 lesson: "04.0"

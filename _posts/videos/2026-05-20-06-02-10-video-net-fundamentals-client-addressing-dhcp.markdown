@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Configure Client Addressing for DHCP"
+title: "Lab 6.2.10 - Networking Fundamentals | Configure Client Addressing for DHCP"
 lab_title: "Configure Client Addressing for DHCP"
 
 lesson: "03.0"

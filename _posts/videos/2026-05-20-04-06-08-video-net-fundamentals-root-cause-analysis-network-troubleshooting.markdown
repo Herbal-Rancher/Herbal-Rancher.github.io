@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Structured Network Troubleshooting and Root Cause Analysis"
+title: "Lab 4.6.8 - Networking Fundamentals | Structured Network Troubleshooting and Root Cause Analysis"
 lab_title: "Structured Network Troubleshooting and Root Cause Analysis"
 
 lesson: "04.0"

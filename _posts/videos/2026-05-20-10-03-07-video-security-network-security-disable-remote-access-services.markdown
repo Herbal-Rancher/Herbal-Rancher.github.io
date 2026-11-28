@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Identifying and Disabling Remote Access Services"
+title: "Lab 10.3.7 - Security | Identifying and Disabling Remote Access Services"
 lab_title: "Identifying and Disabling Remote Access Services"
 
 lesson: "04.0"

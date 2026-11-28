@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Top Network Ports Study Guide"
+title: "Guide #06 - Networking Fundamentals | Top Network Ports Study Guide"
 lab_title: "Top Network Ports Study Guide"
 
 lesson: "01.0" 

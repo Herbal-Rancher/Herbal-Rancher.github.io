@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security Fundamentals | Scan for Unsecure Protocols and Services with WHOIS, NSLookup & Zenmap"
+title: "Lab 10.3.5 - Security Fundamentals | Scan for Unsecure Protocols and Services with WHOIS, NSLookup & Zenmap"
 lab_title: "Scan for Unsecure Protocols and Services with WHOIS, NSLookup & Zenmap"
 
 lesson: "04.0"

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Infrastructure | Disable Switch Ports - GUI Management"
+title: "Lab 10.4.4 - Infrastructure | Disable Switch Ports - GUI Management"
 lab_title: "Disable Switch Ports - GUI Management"
 
 lesson: "03.0"

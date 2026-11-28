@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Configure an iPad VPN Connection"
+title: "Lab 13.2.9 - Security | Configure an iPad VPN Connection"
 lab_title: "Configure an iPad VPN Connection"
 
 lesson: "02.0"

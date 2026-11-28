@@ -41,4 +41,7 @@ Developed collaboratively by Herbal Rancher and Chat Cat (ChatGPT) to support in
 
 ## Development status
 
-v0.8 includes 750 practice questions, technical deep dives for all 25 objectives, adaptive study recommendations, rapid review and interactive exercises. Progress is export-only.
+v0.9 includes 750 practice questions, technical deep dives for all 25 objectives, adaptive study recommendations, rapid review and interactive exercises. Progress is export-only.
+
+
+New in v0.9: searchable Q&A, seven visual references, session trend charts and previous-question navigation in timed exams.

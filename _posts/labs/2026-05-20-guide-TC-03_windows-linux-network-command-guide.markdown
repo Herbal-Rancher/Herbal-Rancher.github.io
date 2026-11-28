@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Windows & Linux Network Administration Commands"
+title: "Guide #03 - Technical Communication | Windows & Linux Network Administration Commands"
 lab_title: "Windows & Linux Network Administration Commands"
 
 lesson: "01.0" 

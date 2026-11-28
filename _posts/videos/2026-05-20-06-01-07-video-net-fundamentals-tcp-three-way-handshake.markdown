@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Explore Three-Way Handshake in Wireshark"
+title: "Lab 6.1.7 - Networking Fundamentals | Explore Three-Way Handshake in Wireshark"
 lab_title: "Explore Three-Way Handshake in Wireshark"
 
 lesson: "04.0"

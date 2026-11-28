@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Update a Local Repository from GitHub"
+title: "GitHub Lab 4 - Technical Communication | Update a Local Repository from GitHub"
 lab_title: "Update a Local Repository from GitHub"
 
 lesson: "10.0"

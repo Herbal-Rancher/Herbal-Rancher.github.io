@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Linux Administration | Install and Verify the Network Time Protocol (NTP)"
+title: "Lab 7.1.4 - Linux Administration | Install and Verify the Network Time Protocol (NTP)"
 lab_title: "Install and Verify the Network Time Protocol (NTP)"
 
 lesson: "04.0"

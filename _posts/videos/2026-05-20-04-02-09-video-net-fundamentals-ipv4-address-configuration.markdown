@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Configuring IPv4 Addresses on Multiple Network Interfaces"
+title: "Lab 4.2.9 - Networking Fundamentals | Configuring IPv4 Addresses on Multiple Network Interfaces"
 lab_title: "Configuring IPv4 Addresses on Multiple Network Interfaces"
 
 lesson: "04.0"

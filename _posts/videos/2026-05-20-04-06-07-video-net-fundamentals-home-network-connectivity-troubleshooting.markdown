@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Troubleshooting a Home Network Connectivity Problem"
+title: "Lab 4.6.7 - Networking Fundamentals | Troubleshooting a Home Network Connectivity Problem"
 lab_title: "Troubleshooting a Home Network Connectivity Problem"
 
 lesson: "04.0"

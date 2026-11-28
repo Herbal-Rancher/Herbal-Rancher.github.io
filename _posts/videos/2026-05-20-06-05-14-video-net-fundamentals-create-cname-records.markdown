@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Server DNS | Create Alias (CNAME) Records"
+title: "Lab 6.5.14 - Windows Server DNS | Create Alias (CNAME) Records"
 lab_title: "Create Alias (CNAME) Records"
 
 lesson: "04.0"

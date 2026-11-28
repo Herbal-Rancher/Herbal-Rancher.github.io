@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Building a Star Topology Network Design"
+title: "Lab 1.1.7 - Networking Fundamentals | Building a Star Topology Network Design"
 lab_title: "Building a Star Topology Network Design"
 
 lesson: "04.0"

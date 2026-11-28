@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Systems Administration | Manage Account Policies in Windows"
+title: "Lab 10.2.5 - Systems Administration | Manage Account Policies in Windows"
 lab_title: "Manage Account Policies in Windows"
 
 lesson: "03.0"

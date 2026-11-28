@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Windows Networking | Configure Manual DNS Server Addresses"
+title: "Lab 6.5.11 - Windows Networking | Configure Manual DNS Server Addresses"
 lab_title: "Configure Manual DNS Server Addresses"
 
 lesson: "04.0"

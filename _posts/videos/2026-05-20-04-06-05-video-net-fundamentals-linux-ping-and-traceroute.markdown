@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Linux Networking | Using Ping and Traceroute for Network Analysis"
+title: "Lab 4.6.5 - Linux Networking | Using Ping and Traceroute for Network Analysis"
 lab_title: "Using Ping and Traceroute for Network Analysis"
 
 lesson: "04.0"

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Technical Communication | Clone a GitHub Repository"
+title: "GitHub Lab 2 - Technical Communication | Clone a GitHub Repository"
 lab_title: "Clone a GitHub Repository"
 
 lesson: "10.0"

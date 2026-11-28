@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Configuring Static IP Addresses on Mobile Devices"
+title: "Lab 4.2.10 - Networking Fundamentals | Configuring Static IP Addresses on Mobile Devices"
 lab_title: "Configuring Static IP Addresses on Mobile Devices"
 
 lesson: "04.0"

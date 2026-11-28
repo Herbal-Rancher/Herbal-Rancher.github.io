@@ -1,7 +1,6 @@
 ---
-
 layout: post
-title: "The Most Common Networking Protocols"
+title: "Guide #05 - Technical Communication | The Most Common Networking Protocols"
 lab_title: "The Most Common Networking Protocols"
 
 lesson: "01.0" 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Networking Fundamentals | Create DHCP Exclusions"
+title: "Lab 6.2.7 - Networking Fundamentals | Create DHCP Exclusions"
 lab_title: "Create DHCP Exclusions"
 
 lesson: "03.0"

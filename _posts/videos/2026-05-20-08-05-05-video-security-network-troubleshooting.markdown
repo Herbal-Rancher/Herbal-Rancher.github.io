@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Security | Wireshark Network Troubleshooting"
+title: "Lab 8.5.5 - Security | Wireshark Network Troubleshooting"
 lab_title: "Wireshark Network Troubleshooting"
 
 lesson: "03.0"
