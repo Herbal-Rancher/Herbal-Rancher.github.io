@@ -1,0 +1,1 @@
+Pass 10: replaced 33 repetitive questions (15 in 5.1, 18 in 5.2), preserved topics and archived originals. All replacements classified application conservatively. Structural checks passed; no full technical audit or browser/Jekyll testing. Development overlay, not production release.

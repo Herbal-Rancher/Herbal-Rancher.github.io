@@ -2,501 +2,724 @@
   {
     "objective": "1.1",
     "front": "Physical layer",
-    "back": "Signal encoding and bit transmission"
+    "back": "Signal encoding and bit transmission",
+    "terms": []
   },
   {
     "objective": "1.1",
     "front": "Data link layer",
-    "back": "MAC addressing and frame delivery"
+    "back": "MAC addressing and frame delivery",
+    "terms": [
+      "MAC — Media Access Control"
+    ]
   },
   {
     "objective": "1.1",
     "front": "Network layer",
-    "back": "Logical addressing and routing"
+    "back": "Logical addressing and routing",
+    "terms": []
   },
   {
     "objective": "1.1",
     "front": "Transport layer",
-    "back": "End-to-end port multiplexing and reliability"
+    "back": "End-to-end port multiplexing and reliability",
+    "terms": []
   },
   {
     "objective": "1.2",
     "front": "Stateful firewall",
-    "back": "Tracks connection state to enforce policy"
+    "back": "Tracks connection state to enforce policy",
+    "terms": []
   },
   {
     "objective": "1.2",
     "front": "IDS",
-    "back": "Alerts on suspicious traffic without inline blocking"
+    "back": "Alerts on suspicious traffic without inline blocking",
+    "terms": [
+      "IDS — Intrusion Detection System"
+    ]
   },
   {
     "objective": "1.2",
     "front": "Load balancer",
-    "back": "Distributes client requests among healthy servers"
+    "back": "Distributes client requests among healthy servers",
+    "terms": []
   },
   {
     "objective": "1.2",
     "front": "SAN",
-    "back": "Provides block-level storage access"
+    "back": "Provides block-level storage access",
+    "terms": [
+      "SAN — Storage Area Network"
+    ]
   },
   {
     "objective": "1.3",
     "front": "IaaS",
-    "back": "Customer manages guest operating systems"
+    "back": "Customer manages guest operating systems",
+    "terms": [
+      "IaaS — Infrastructure as a Service"
+    ]
   },
   {
     "objective": "1.3",
     "front": "PaaS",
-    "back": "Provider manages runtime and underlying infrastructure"
+    "back": "Provider manages runtime and underlying infrastructure",
+    "terms": [
+      "PaaS — Platform as a Service"
+    ]
   },
   {
     "objective": "1.3",
     "front": "SaaS",
-    "back": "Customer consumes a hosted application"
+    "back": "Customer consumes a hosted application",
+    "terms": [
+      "SaaS — Software as a Service"
+    ]
   },
   {
     "objective": "1.3",
     "front": "Private endpoint",
-    "back": "Accesses a cloud service through private addressing"
+    "back": "Accesses a cloud service through private addressing",
+    "terms": []
   },
   {
     "objective": "1.4",
     "front": "DNS",
-    "back": "Resolves names using port 53"
+    "back": "Resolves names using port 53",
+    "terms": [
+      "DNS — Domain Name System"
+    ]
   },
   {
     "objective": "1.4",
     "front": "SSH",
-    "back": "Encrypted remote shell on TCP 22"
+    "back": "Encrypted remote shell on TCP 22",
+    "terms": [
+      "SSH — Secure Shell",
+      "TCP — Transmission Control Protocol"
+    ]
   },
   {
     "objective": "1.4",
     "front": "SNMP",
-    "back": "Queries device management data on UDP 161"
+    "back": "Queries device management data on UDP 161",
+    "terms": [
+      "SNMP — Simple Network Management Protocol",
+      "UDP — User Datagram Protocol"
+    ]
   },
   {
     "objective": "1.4",
     "front": "NTP",
-    "back": "Synchronizes clocks using UDP 123"
+    "back": "Synchronizes clocks using UDP 123",
+    "terms": [
+      "NTP — Network Time Protocol",
+      "UDP — User Datagram Protocol"
+    ]
   },
   {
     "objective": "1.5",
     "front": "Single-mode fiber",
-    "back": "Long-distance optical links with narrow core"
+    "back": "Long-distance optical links with narrow core",
+    "terms": []
   },
   {
     "objective": "1.5",
     "front": "Multimode fiber",
-    "back": "Shorter optical links with multiple propagation modes"
+    "back": "Shorter optical links with multiple propagation modes",
+    "terms": []
   },
   {
     "objective": "1.5",
     "front": "Twinax DAC",
-    "back": "Short direct copper connection between compatible ports"
+    "back": "Short direct copper connection between compatible ports",
+    "terms": [
+      "DAC — Direct Attach Copper"
+    ]
   },
   {
     "objective": "1.5",
     "front": "Cat 6A",
-    "back": "Balanced copper supporting 10GBASE-T up to 100 meters"
+    "back": "Balanced copper supporting 10GBASE-T up to 100 meters",
+    "terms": []
   },
   {
     "objective": "1.6",
     "front": "Spine-leaf",
-    "back": "Predictable east-west paths through spine switches"
+    "back": "Predictable east-west paths through spine switches",
+    "terms": []
   },
   {
     "objective": "1.6",
     "front": "Star",
-    "back": "Endpoints connect to a central device"
+    "back": "Endpoints connect to a central device",
+    "terms": []
   },
   {
     "objective": "1.6",
     "front": "Mesh",
-    "back": "Multiple alternate paths between nodes"
+    "back": "Multiple alternate paths between nodes",
+    "terms": []
   },
   {
     "objective": "1.6",
     "front": "Three-tier",
-    "back": "Access distribution and core layers"
+    "back": "Access distribution and core layers",
+    "terms": []
   },
   {
     "objective": "1.7",
     "front": "RFC 1918",
-    "back": "Private IPv4 address space not globally routed"
+    "back": "Private IPv4 address space not globally routed",
+    "terms": [
+      "RFC — Request for Comments",
+      "IPv4 — Internet Protocol version 4"
+    ]
   },
   {
     "objective": "1.7",
     "front": "APIPA",
-    "back": "Self-assigned IPv4 link-local address in 169.254/16"
+    "back": "Self-assigned IPv4 link-local address in 169.254/16",
+    "terms": [
+      "APIPA — Automatic Private IP Addressing",
+      "IPv4 — Internet Protocol version 4"
+    ]
   },
   {
     "objective": "1.7",
     "front": "CIDR",
-    "back": "Prefix length describes network bits"
+    "back": "Prefix length describes network bits",
+    "terms": [
+      "CIDR — Classless Inter-Domain Routing"
+    ]
   },
   {
     "objective": "1.7",
     "front": "VLSM",
-    "back": "Different prefix lengths allocate different subnet sizes"
+    "back": "Different prefix lengths allocate different subnet sizes",
+    "terms": [
+      "VLSM — Variable Length Subnet Mask"
+    ]
   },
   {
     "objective": "1.8",
     "front": "SD-WAN",
-    "back": "Policy-driven selection across WAN transports"
+    "back": "Policy-driven selection across WAN transports",
+    "terms": [
+      "SD-WAN — Software-Defined Wide Area Network",
+      "WAN — Wide Area Network"
+    ]
   },
   {
     "objective": "1.8",
     "front": "VXLAN",
-    "back": "Encapsulates layer-two segments over an IP underlay"
+    "back": "Encapsulates layer-two segments over an IP underlay",
+    "terms": [
+      "VXLAN — Virtual Extensible Local Area Network",
+      "IP — Internet Protocol"
+    ]
   },
   {
     "objective": "1.8",
     "front": "Zero trust",
-    "back": "Explicit verification and least privilege without implicit network trust"
+    "back": "Explicit verification and least privilege without implicit network trust",
+    "terms": []
   },
   {
     "objective": "1.8",
     "front": "IPv6 SLAAC",
-    "back": "Host forms addresses using advertised prefixes"
+    "back": "Host forms addresses using advertised prefixes",
+    "terms": [
+      "IPv6 — Internet Protocol version 6",
+      "SLAAC — Stateless Address Autoconfiguration"
+    ]
   },
   {
     "objective": "2.1",
     "front": "OSPF",
-    "back": "Link-state routing within an autonomous system"
+    "back": "Link-state routing within an autonomous system",
+    "terms": [
+      "OSPF — Open Shortest Path First"
+    ]
   },
   {
     "objective": "2.1",
     "front": "BGP",
-    "back": "Policy-based path-vector routing between autonomous systems"
+    "back": "Policy-based path-vector routing between autonomous systems",
+    "terms": [
+      "BGP — Border Gateway Protocol"
+    ]
   },
   {
     "objective": "2.1",
     "front": "PAT",
-    "back": "Multiple private hosts share a public address using ports"
+    "back": "Multiple private hosts share a public address using ports",
+    "terms": [
+      "PAT — Port Address Translation"
+    ]
   },
   {
     "objective": "2.1",
     "front": "FHRP",
-    "back": "Provides a redundant virtual default gateway"
+    "back": "Provides a redundant virtual default gateway",
+    "terms": [
+      "FHRP — First Hop Redundancy Protocol"
+    ]
   },
   {
     "objective": "2.2",
     "front": "802.1Q",
-    "back": "Tags Ethernet frames to identify VLANs"
+    "back": "Tags Ethernet frames to identify VLANs",
+    "terms": [
+      "VLAN — Virtual Local Area Network"
+    ]
   },
   {
     "objective": "2.2",
     "front": "RSTP",
-    "back": "Converges loop-free switched topology rapidly"
+    "back": "Converges loop-free switched topology rapidly",
+    "terms": [
+      "RSTP — Rapid Spanning Tree Protocol"
+    ]
   },
   {
     "objective": "2.2",
     "front": "LACP",
-    "back": "Negotiates aggregation of compatible links"
+    "back": "Negotiates aggregation of compatible links",
+    "terms": [
+      "LACP — Link Aggregation Control Protocol"
+    ]
   },
   {
     "objective": "2.2",
     "front": "Voice VLAN",
-    "back": "Separates voice traffic from ordinary access data"
+    "back": "Separates voice traffic from ordinary access data",
+    "terms": [
+      "VLAN — Virtual Local Area Network"
+    ]
   },
   {
     "objective": "2.3",
     "front": "WPA3-Personal",
-    "back": "Uses SAE for password-based wireless authentication"
+    "back": "Uses SAE for password-based wireless authentication",
+    "terms": [
+      "WPA3 — Wi-Fi Protected Access 3",
+      "SAE — Simultaneous Authentication of Equals"
+    ]
   },
   {
     "objective": "2.3",
     "front": "WPA2-Enterprise",
-    "back": "Uses 802.1X authentication with an authentication server"
+    "back": "Uses 802.1X authentication with an authentication server",
+    "terms": [
+      "WPA2 — Wi-Fi Protected Access 2"
+    ]
   },
   {
     "objective": "2.3",
     "front": "Directional antenna",
-    "back": "Concentrates radio energy toward a specific area"
+    "back": "Concentrates radio energy toward a specific area",
+    "terms": []
   },
   {
     "objective": "2.3",
     "front": "Channel planning",
-    "back": "Reduces interference by coordinating frequency use"
+    "back": "Reduces interference by coordinating frequency use",
+    "terms": []
   },
   {
     "objective": "2.4",
     "front": "UPS",
-    "back": "Provides temporary power during an outage"
+    "back": "Provides temporary power during an outage",
+    "terms": [
+      "UPS — Uninterruptible Power Supply"
+    ]
   },
   {
     "objective": "2.4",
     "front": "PDU",
-    "back": "Distributes electrical power to rack equipment"
+    "back": "Distributes electrical power to rack equipment In networking protocol discussions, PDU can also mean Protocol Data Unit.",
+    "terms": [
+      "PDU — Power Distribution Unit"
+    ]
   },
   {
     "objective": "2.4",
     "front": "Patch panel",
-    "back": "Terminates and organizes permanent cabling"
+    "back": "Terminates and organizes permanent cabling",
+    "terms": []
   },
   {
     "objective": "2.4",
     "front": "Hot aisle",
-    "back": "Collects warm exhaust from equipment racks"
+    "back": "Collects warm exhaust from equipment racks",
+    "terms": []
   },
   {
     "objective": "3.1",
     "front": "Baseline",
-    "back": "Records normal behavior for later comparison"
+    "back": "Records normal behavior for later comparison",
+    "terms": []
   },
   {
     "objective": "3.1",
     "front": "Change approval",
-    "back": "Authorizes planned modifications before implementation"
+    "back": "Authorizes planned modifications before implementation",
+    "terms": []
   },
   {
     "objective": "3.1",
     "front": "IPAM",
-    "back": "Tracks address allocations and utilization"
+    "back": "Tracks address allocations and utilization",
+    "terms": [
+      "IPAM — IP Address Management"
+    ]
   },
   {
     "objective": "3.1",
     "front": "Logical diagram",
-    "back": "Shows VLANs subnets and routing relationships"
+    "back": "Shows VLANs subnets and routing relationships",
+    "terms": [
+      "VLAN — Virtual Local Area Network"
+    ]
   },
   {
     "objective": "3.2",
     "front": "SNMPv3",
-    "back": "Supports authenticated and encrypted management messages"
+    "back": "Supports authenticated and encrypted management messages",
+    "terms": [
+      "SNMPv3 — Simple Network Management Protocol version 3"
+    ]
   },
   {
     "objective": "3.2",
     "front": "Flow records",
-    "back": "Summarize conversations and traffic volume"
+    "back": "Summarize conversations and traffic volume",
+    "terms": []
   },
   {
     "objective": "3.2",
     "front": "Syslog",
-    "back": "Collects timestamped device event messages"
+    "back": "Collects timestamped device event messages",
+    "terms": []
   },
   {
     "objective": "3.2",
     "front": "Packet capture",
-    "back": "Records individual frames or packets for inspection"
+    "back": "Records individual frames or packets for inspection",
+    "terms": []
   },
   {
     "objective": "3.3",
     "front": "RPO",
-    "back": "Maximum tolerable data loss measured in time"
+    "back": "Maximum tolerable data loss measured in time",
+    "terms": [
+      "RPO — Recovery Point Objective"
+    ]
   },
   {
     "objective": "3.3",
     "front": "RTO",
-    "back": "Target time to restore a service"
+    "back": "Target time to restore a service",
+    "terms": [
+      "RTO — Recovery Time Objective"
+    ]
   },
   {
     "objective": "3.3",
     "front": "Hot site",
-    "back": "Recovery location with ready infrastructure"
+    "back": "Recovery location with ready infrastructure",
+    "terms": []
   },
   {
     "objective": "3.3",
     "front": "Cold site",
-    "back": "Recovery location requiring substantial setup"
+    "back": "Recovery location requiring substantial setup",
+    "terms": []
   },
   {
     "objective": "3.4",
     "front": "DHCP relay",
-    "back": "Forwards DHCP requests across routed boundaries"
+    "back": "Forwards DHCP requests across routed boundaries",
+    "terms": [
+      "DHCP — Dynamic Host Configuration Protocol"
+    ]
   },
   {
     "objective": "3.4",
     "front": "AAAA record",
-    "back": "Maps a hostname to an IPv6 address"
+    "back": "Maps a hostname to an IPv6 address",
+    "terms": [
+      "IPv6 — Internet Protocol version 6"
+    ]
   },
   {
     "objective": "3.4",
     "front": "PTR record",
-    "back": "Supports reverse DNS lookup"
+    "back": "Supports reverse DNS lookup",
+    "terms": [
+      "PTR — Pointer",
+      "DNS — Domain Name System"
+    ]
   },
   {
     "objective": "3.4",
     "front": "Router advertisement",
-    "back": "Communicates IPv6 prefixes and default router information"
+    "back": "Communicates IPv6 prefixes and default router information",
+    "terms": [
+      "IPv6 — Internet Protocol version 6"
+    ]
   },
   {
     "objective": "3.5",
     "front": "SSH",
-    "back": "Encrypted command-line remote administration"
+    "back": "Encrypted command-line remote administration",
+    "terms": [
+      "SSH — Secure Shell"
+    ]
   },
   {
     "objective": "3.5",
     "front": "Console",
-    "back": "Local management independent of production IP connectivity"
+    "back": "Local management independent of production IP connectivity",
+    "terms": [
+      "IP — Internet Protocol"
+    ]
   },
   {
     "objective": "3.5",
     "front": "API",
-    "back": "Programmatic access to management functions"
+    "back": "Programmatic access to management functions",
+    "terms": [
+      "API — Application Programming Interface"
+    ]
   },
   {
     "objective": "3.5",
     "front": "Jump host",
-    "back": "Controlled intermediary for administrative access"
+    "back": "Controlled intermediary for administrative access",
+    "terms": []
   },
   {
     "objective": "4.1",
     "front": "Least privilege",
-    "back": "Grants only permissions needed for a task"
+    "back": "Grants only permissions needed for a task",
+    "terms": []
   },
   {
     "objective": "4.1",
     "front": "MFA",
-    "back": "Requires authentication factors from different categories"
+    "back": "Requires authentication factors from different categories",
+    "terms": [
+      "MFA — Multifactor Authentication"
+    ]
   },
   {
     "objective": "4.1",
     "front": "PKI",
-    "back": "Uses certificates and trust chains to bind identities to keys"
+    "back": "Uses certificates and trust chains to bind identities to keys",
+    "terms": [
+      "PKI — Public Key Infrastructure"
+    ]
   },
   {
     "objective": "4.1",
     "front": "Encryption",
-    "back": "Protects confidentiality of data using cryptographic keys"
+    "back": "Protects confidentiality of data using cryptographic keys",
+    "terms": []
   },
   {
     "objective": "4.2",
     "front": "ARP poisoning",
-    "back": "Falsifies IPv4 neighbor mappings"
+    "back": "Falsifies IPv4 neighbor mappings",
+    "terms": [
+      "ARP — Address Resolution Protocol",
+      "IPv4 — Internet Protocol version 4"
+    ]
   },
   {
     "objective": "4.2",
     "front": "Rogue DHCP",
-    "back": "Supplies unauthorized client network settings"
+    "back": "Supplies unauthorized client network settings",
+    "terms": [
+      "DHCP — Dynamic Host Configuration Protocol"
+    ]
   },
   {
     "objective": "4.2",
     "front": "Evil twin",
-    "back": "Imitates a legitimate wireless access point"
+    "back": "Imitates a legitimate wireless access point",
+    "terms": []
   },
   {
     "objective": "4.2",
     "front": "DDoS",
-    "back": "Overwhelms resources using distributed traffic sources"
+    "back": "Overwhelms resources using distributed traffic sources",
+    "terms": [
+      "DDoS — Distributed Denial of Service"
+    ]
   },
   {
     "objective": "4.3",
     "front": "802.1X",
-    "back": "Controls port access through identity authentication"
+    "back": "Controls port access through identity authentication",
+    "terms": []
   },
   {
     "objective": "4.3",
     "front": "ACL",
-    "back": "Permits or denies traffic using defined match rules"
+    "back": "Permits or denies traffic using defined match rules",
+    "terms": [
+      "ACL — Access Control List"
+    ]
   },
   {
     "objective": "4.3",
     "front": "Screened subnet",
-    "back": "Isolates externally accessible services from internal networks"
+    "back": "Isolates externally accessible services from internal networks",
+    "terms": []
   },
   {
     "objective": "4.3",
     "front": "NAC",
-    "back": "Evaluates endpoint access policy and posture"
+    "back": "Evaluates endpoint access policy and posture",
+    "terms": [
+      "NAC — Network Access Control"
+    ]
   },
   {
     "objective": "5.1",
     "front": "Identify problem",
-    "back": "Collect symptoms scope and recent changes"
+    "back": "Collect symptoms scope and recent changes",
+    "terms": []
   },
   {
     "objective": "5.1",
     "front": "Test theory",
-    "back": "Use evidence to confirm or reject suspected cause"
+    "back": "Use evidence to confirm or reject suspected cause",
+    "terms": []
   },
   {
     "objective": "5.1",
     "front": "Verify functionality",
-    "back": "Confirm service restoration and check side effects"
+    "back": "Confirm service restoration and check side effects",
+    "terms": []
   },
   {
     "objective": "5.1",
     "front": "Document findings",
-    "back": "Record cause actions and outcome for future reference"
+    "back": "Record cause actions and outcome for future reference",
+    "terms": []
   },
   {
     "objective": "5.2",
     "front": "Wire map tester",
-    "back": "Detects incorrect conductor pin assignments"
+    "back": "Detects incorrect conductor pin assignments",
+    "terms": []
   },
   {
     "objective": "5.2",
     "front": "OTDR",
-    "back": "Locates optical fiber faults by reflected light"
+    "back": "Locates optical fiber faults by reflected light",
+    "terms": [
+      "OTDR — Optical Time-Domain Reflectometer"
+    ]
   },
   {
     "objective": "5.2",
     "front": "CRC errors",
-    "back": "Indicate frames failing integrity checks"
+    "back": "Indicate frames failing integrity checks",
+    "terms": [
+      "CRC — Cyclic Redundancy Check"
+    ]
   },
   {
     "objective": "5.2",
     "front": "Duplex mismatch",
-    "back": "Can cause collisions and poor throughput on Ethernet"
+    "back": "Can cause collisions and poor throughput on Ethernet",
+    "terms": []
   },
   {
     "objective": "5.3",
     "front": "DHCP exhaustion",
-    "back": "Prevents new clients obtaining leases when pool is full"
+    "back": "Prevents new clients obtaining leases when pool is full",
+    "terms": [
+      "DHCP — Dynamic Host Configuration Protocol"
+    ]
   },
   {
     "objective": "5.3",
     "front": "Wrong default gateway",
-    "back": "Prevents off-subnet access despite local connectivity"
+    "back": "Prevents off-subnet access despite local connectivity",
+    "terms": []
   },
   {
     "objective": "5.3",
     "front": "VLAN mismatch",
-    "back": "Places endpoints in unintended broadcast domains"
+    "back": "Places endpoints in unintended broadcast domains",
+    "terms": [
+      "VLAN — Virtual Local Area Network"
+    ]
   },
   {
     "objective": "5.3",
     "front": "Duplicate IP",
-    "back": "Causes conflicting address ownership and intermittent reachability"
+    "back": "Causes conflicting address ownership and intermittent reachability",
+    "terms": [
+      "IP — Internet Protocol"
+    ]
   },
   {
     "objective": "5.4",
     "front": "Latency",
-    "back": "Measures delay across a path"
+    "back": "Measures delay across a path",
+    "terms": []
   },
   {
     "objective": "5.4",
     "front": "Jitter",
-    "back": "Measures variation in packet delay"
+    "back": "Measures variation in packet delay",
+    "terms": []
   },
   {
     "objective": "5.4",
     "front": "Packet loss",
-    "back": "Measures packets failing to reach destination"
+    "back": "Measures packets failing to reach destination",
+    "terms": []
   },
   {
     "objective": "5.4",
     "front": "Congestion",
-    "back": "Occurs when offered traffic exceeds available forwarding capacity"
+    "back": "Occurs when offered traffic exceeds available forwarding capacity",
+    "terms": []
   },
   {
     "objective": "5.5",
     "front": "traceroute",
-    "back": "Reveals responding hops toward a destination"
+    "back": "Reveals responding hops toward a destination",
+    "terms": []
   },
   {
     "objective": "5.5",
     "front": "nslookup",
-    "back": "Queries DNS records"
+    "back": "Queries DNS records",
+    "terms": [
+      "DNS — Domain Name System"
+    ]
   },
   {
     "objective": "5.5",
     "front": "tcpdump",
-    "back": "Captures packets for protocol inspection"
+    "back": "Captures packets for protocol inspection",
+    "terms": []
   },
   {
     "objective": "5.5",
     "front": "ipconfig",
-    "back": "Displays Windows IP configuration"
+    "back": "Displays Windows IP configuration",
+    "terms": [
+      "IP — Internet Protocol"
+    ]
   }
 ]

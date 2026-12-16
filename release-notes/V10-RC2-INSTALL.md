@@ -1,0 +1,2 @@
+# v1.0 RC2 — Interactive Learning Lab
+Merge into the repository root after RC1. Only the lab HTML, JavaScript and flashcard JSON change. No storage or question bank changes. 100 existing flashcards, 17 IPv4 examples, 10 IPv6 examples, 16 guided performance scenarios. Examples cycle in each category. Test every category, feedback, retry, links and flashcard reveal locally. JavaScript syntax checked; browser/Jekyll acceptance testing pending. Guided scenarios are not live simulations. No upload/import or persistent lab scores.

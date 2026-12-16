@@ -1,0 +1,2 @@
+# Development package — not a website overlay
+60 original candidate questions and 240 rationales. Standalone HTML includes simplified guided exercises and six-question assessment with post-submit difficulty reporting. No production engine or historical data changes. Technical audit and browser testing pending. The study guide is generated from the JSON bank. No proprietary course material included.

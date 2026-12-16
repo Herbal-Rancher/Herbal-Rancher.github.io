@@ -1,0 +1,2 @@
+# RC6 Local Acceptance
+Extract over RC5 in repository root after backing up. Run bundle exec jekyll serve. Existing browser storage keys and bank unchanged. Remaining means unanswered including current question until selected. Objective accordions default closed; search and direct links open ancestors. Supplemental Markdown guides retained for later review. PDF choices include trend charts or tables only; CSV remains data-only. Distractor quality audit deferred, no question edits in this package. Browser and Jekyll verification pending.
