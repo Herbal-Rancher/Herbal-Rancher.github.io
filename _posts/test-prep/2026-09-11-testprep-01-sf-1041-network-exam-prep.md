@@ -35,6 +35,10 @@ status: active
 
 This is my focused study hub for the **SF 1041 Technology Engineer – Networks Core Exam** within my larger Test Prep system.
 
+**Technology Engineer – Associate (1041) · Networks Specialty · Eligible List C00087**
+
+[Official SF Technology Engineer Careers](https://careers.sf.gov/interest/tech/engineering/) · [SF 1041 Security Exam Prep](/security-portfolio/sf-1041-security-exam-prep/)
+
 The goal is not simply to answer practice questions correctly. This study system is designed to strengthen the networking knowledge, troubleshooting process, and technical reasoning needed to recognize **why** an answer is correct and why competing answers are not.
 
 The system combines targeted review, scenario-based practice, missed-question remediation, and timed simulation so that weak areas can be identified and deliberately strengthened.

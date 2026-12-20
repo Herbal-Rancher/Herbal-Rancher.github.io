@@ -32,3 +32,6 @@ body .page-content .prep-card h2 {border-bottom:1px solid var(--card-accent);pad
 .prep-button:hover {background:var(--card-accent);color:white;text-decoration:none}
 .prep-planned {font-style:italic}
 body .post-header:has(.post-title:empty) {display:none}
+
+body.hr-theme-wellness { --hr-accent:#A34D70; --hr-bright:#F0B5CE; }
+body .site-nav a[href*="/wellness/"] { border-bottom:2px solid #A34D70; }

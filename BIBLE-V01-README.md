@@ -1,0 +1,3 @@
+# Bible Center v0.1 installation
+Back up your repository. Copy Bible/ and assets/ into the existing Jekyll root, merging directories. Only Bible/index.markdown is replaced; the center and JS are new. Run bundle exec jekyll serve and open /bible-study/center/. Test opening a module, saving notes, reload, export/import and print. Notes are local to browser and origin; not synced or published. Existing posts and diagrams remain unchanged. No official Precept materials are copied into this patch. Additional book principles are pending. Browser and Jekyll runtime testing have not been performed.
+The Scripture Library uses the 66-book Protestant canon, with all 1,189 chapters selectable. Seven chapters have original starter prompts; others use the generic workspace.

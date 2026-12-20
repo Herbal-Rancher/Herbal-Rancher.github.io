@@ -28,6 +28,8 @@ Current learning journeys include:
 - **[BIBLE STUDY JOURNEY](/bible-study/)** — Exploring Scripture from Genesis through the Old and New Testaments to better understand biblical history, theology, and Christian faith.
 - **[TRADING JOURNEY](/trading/)** — Documenting my education in trading, stock market analysis, risk management, and long-term wealth building through structured learning, study notes, and practical application.
 
+- **[WELLNESS JOURNEY](/wellness/)** — Faith-centered fitness, nutrition, recipes and healthy aging.
+
 As my knowledge continues to grow, this portfolio will expand to include additional subjects, resources, and learning experiences.
 
 ## Why This Site Exists
@@ -54,6 +56,7 @@ If you're a California resident interested in technology careers, you may also w
   * [Study Diagrams](/network-portfolio/study-diagrams/)
 * [Security+](/security-portfolio/)
 * [Trading+](/trading/)
+* [Wellness](/wellness/)
 * [Bible Study](/bible-study/)
 * [About the Portfolio](/about/)
 

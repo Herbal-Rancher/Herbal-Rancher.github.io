@@ -1,121 +1,16 @@
 ---
 layout: page
-title: "Bible Study"
-
-category: bible-study
-category_display: Bible Study Journey
-
-content_type: index
-content_type_display: Study Index
-
+title: "Bible"
 permalink: /bible-study/
-
-status: active
 ---
-
-
----
----
----
-
-Welcome to my Bible Study journey. This is my lifelong-learning record of reading Scripture carefully, documenting what I observe, comparing Scripture with Scripture, asking and testing questions, and allowing the biblical text to refine my conclusions.
-
-Like my Network+ journey, these pages document **what I am learning and how I am learning it**. My goal is not to present myself as having every answer, but to leave a clear evidence trail that I—and other readers—can follow.
-
-I partner with **ChatGPT as an AI-assisted study and research partner** to explore questions, discover connections, examine context, challenge assumptions, and organize my developing studies. AI helps me investigate and think more deeply, but it is **a study partner—not an authority**.
-
-**Scripture remains my primary source and final reference point.** I return to the biblical text to test ideas, verify connections, seek truth and clarity, and revise my understanding when the evidence requires it.
-
-My approach is simple: **Observe carefully. Ask questions. Investigate. Compare Scripture with Scripture. Test interpretations. Follow the evidence. Seek truth. Remain willing to learn.**
-
-<div style="height: 3px; background: #f4b400; margin: 30px 0;"></div>
-
-## Inductive Bible Study
-
-
-My study process follows three foundational steps:
-
-- **Observation** — What does the text say?
-- **Interpretation** — What does the text mean in its context?
-- **Application** — How should what I have learned affect understanding, faith, and life?
-
-As deeper questions emerge, I may also trace original-language words, cross-references, repeated themes, covenant patterns, historical context, and connections later biblical writers make to earlier Scripture.
-
-Throughout these studies, I aim to distinguish:
-
-* **🟢 Explicit**
-* **🔵 Strong Biblical Connection**
-* **🟡 Inference**
-* **⚪ Open Question**
-* **🔴 Unsupported / Speculative**
-
-[**My Study Approach — Observation, Interpretation & Application**]({{ '/bible-study/study-methods/my-study-approach/' | relative_url }})
-
----
-
-## Old Testament
-
-### Pentateuch
-
-- [**Genesis --- בְּרֵאשִׁית : Bereshit — In the Beginning**](/bible-study/genesis/)
-    -  [Observation Study](/bible-study/genesis/observation/genesis-1/)
-    -  [Divine Speech & the Word of God Investigation](/bible-study/genesis/divine-speech/)
-    -  **Book Findings & Conclusions** — Upcoming
-- **Exodus — שְׁמוֹת --- Shemot — Names** — Upcoming
-- **Leviticus — וַיִּקְרָא --- Vayikra — And He Called** — Upcoming
-- **Numbers — בְּמִדְבַּר --- Bemidbar — In the Wilderness** — Upcoming
-- **Deuteronomy — דְּבָרִים --- Devarim — Words** — Upcoming
-
----
-
-## New Testament
-
-### Gospels
-
--   [**John**](/bible-study/john/)
-    -   [John 1 --- Observation Study](/bible-study/john/observation/john-1/)
-
-### Pauline Epistles
-
--   [**Philippians**](/bible-study/philippians/)
-    -   [Philippians 1 --- Observation Study](/bible-study/philippians/observation/philippians-1/)
-
----
-
-## How the Journey Is Organized
-
-**Bible Study → Testament → Book Group → Book → Study Series → Chapter
-Study → Book Conclusion**
-
-Each biblical book becomes its own learning journey. Chapter pages hold the
-detailed work; the book page keeps the larger story visible and becomes
-the final synthesis when the book is complete.
-
----
-
-## The Purpose of This Journey
-
-This is an ongoing study—not a finished statement of everything I believe.
-
-I want to read slowly enough to notice what is actually there, remain willing to revise my understanding when Scripture requires it, and document the journey honestly as I move from book to book.
-
-> **Observe first. Understand in context. Compare Scripture with Scripture. Test conclusions. Let the evidence lead.**
-
----
----
----
-
-## 🔗 Navigation
-
-* [Home](/)
-* [Network+ Portfolio](/network-portfolio/)
-  * [Formative Modules](/network-portfolio/formative-modules/)
-  * [Videos](/network-portfolio/videos/)
-  * [Study Diagrams](/network-portfolio/study-diagrams/)
-* [Trading+](/trading/)
-* **[BIBLE STUDY](/bible-study/)**
-* [About the Portfolio](/about/)
-
----
----
----
+<link rel="stylesheet" href="{{ '/assets/css/bible-center-v04.css' | relative_url }}">
+<div id="blc" markdown="0">
+<div class="bl-hero"><p>HERBAL RANCHER · BIBLE LEARNING</p><h2>Bible Learning &amp; Study Center</h2><p>Study • Discover • Reflect • Apply • Share</p><p>Open thou mine eyes, that I may behold wondrous things out of thy law. — Psalm 119:18 (KJV)</p></div>
+<h2>How would you like to study today?</h2><div class="bl-grid"><article class="bl-tile"><h3>Study a Bible Chapter</h3><p>Choose a book and chapter, then observe, interpret and apply Scripture.</p><a data-panel="library" href="#library">Choose a chapter</a></article><article class="bl-tile"><h3>Lectio Divina</h3><p>Choose a verse for quiet reading, meditation and prayer.</p><a data-panel="lectio" href="#lectio">Begin sacred reading</a></article><article class="bl-tile"><h3>Visio Divina</h3><p>Choose a nature scene and reflect prayerfully.</p><a data-panel="visual" href="#visual">Begin sacred seeing</a></article></div><p>★ Guided learning prompts are included with selected chapters. <a data-panel="modules" href="#modules">View prompts for the current chapter.</a></p><div class="bl-actions"><button id="bl-expand-all">Expand study boxes</button><button id="bl-close-all">Collapse all boxes</button></div>
+<p class="bl-kicker">Study • Discover • Reflect • Apply • Share · v0.4</p>
+<p>Scripture is the primary source. Prayer, careful inquiry and reflection support learning; impressions are not proof of textual meaning.</p>
+<details class="bl-panel" id="library"><summary>Scripture Library</summary><div class="bl-content"><p>Expand a testament, then a book, and select a chapter. Guided modules are marked ★; all other chapters open a reusable study workspace.</p><button id="bl-collapse">Collapse library</button><div id="bl-library"></div></div></details><details class="bl-panel" id="study"><summary>Enter a Different Passage (Optional)</summary><div class="bl-content"><label for="bl-module">Choose a guided chapter or enter your own reference</label><select id="bl-module"></select><label for="bl-custom">Custom passage (used when selected above)</label><input id="bl-custom" placeholder="e.g. Romans 8"><button id="bl-open">Open study</button><p id="bl-current" aria-live="polite"></p><p id="bl-status" aria-live="polite"></p></div></details>
+<details class="bl-panel" id="modules"><summary>Learning Modules</summary><div class="bl-content"><p>Read the passage in your Bible before answering. These original prompts are starting points, not official Precept lessons.</p><div id="bl-prompts"></div></div></details>
+<details class="bl-panel" id="workspace"><summary>Personal Study — Observe, Interpret, Apply</summary><div class="bl-content"><p>Notes save in this browser only, by passage. Export a backup before clearing browser data. Do not enter confidential information on shared devices.</p><label for="bl-text">Scripture excerpt or verse references (optional)</label><textarea id="bl-text" rows="4"></textarea><p>Edit or paste Scripture above, then select words in the reading area below. Editing Scripture clears inline marks for that passage to prevent incorrect offsets.</p><div id="bl-reading" tabindex="0" aria-label="Selectable Scripture reading area"></div><details><summary>Optional Scripture Marking Tools</summary><label for="bl-mark-kind">Marking category</label><select id="bl-mark-kind"></select><label for="bl-color">Category color</label><input type="color" id="bl-color"><label for="bl-symbol">Category symbol</label><input id="bl-symbol" maxlength="8"><button id="bl-style">Save category style</button><div id="bl-legend"></div><button id="bl-mark">Highlight selected Scripture</button><button id="bl-undo">Undo last highlight</button><button id="bl-clear">Clear inline highlights</button></details><div id="bl-fields"></div><button id="bl-export">Export study (JSON)</button><button id="bl-download">Download study (text)</button><button id="bl-print">Print study / save PDF</button></div></details>
+<details class="bl-panel" id="lectio"><summary>Lectio Divina — Sacred Reading</summary><div class="bl-content"><p>Choose a verse below, or read your current chapter and find a short passage that invites reflection. Read the surrounding verses for context. For a different passage, enter its reference and paste the text from your Bible.</p><label for="bl-verse-choice">Suggested verses (KJV)</label><select id="bl-verse-choice"><option value="">Choose a verse or use your own</option></select><label for="bl-lectio-reference">Verse reference</label><input id="bl-lectio-reference"><label for="bl-lectio-text">Verse for reflection</label><textarea id="bl-lectio-text" rows="3"></textarea><div id="bl-lectio-fields"></div></div></details><details class="bl-panel" id="visual"><summary>Visio Divina — Sacred Seeing</summary><div class="bl-content"><p>Choose a scene. Look slowly, notice details, connect your reflection with Scripture, then pray. Images are reflection aids, not biblical evidence.</p><div id="bl-gallery" class="bl-gallery"></div><figure id="bl-scene" hidden><img id="bl-scene-img" alt=""><figcaption id="bl-scene-caption"></figcaption></figure><div id="bl-visual-fields"></div></div></details><details class="bl-panel" id="teaching"><summary>Teaching Preparation (Optional)</summary><div class="bl-content" id="bl-teaching-fields"></div></details><details class="bl-panel" id="resources"><summary>Help &amp; Study Resources</summary><div class="bl-content"><p>Need help? Start with a chapter, read it in context, and use only the study sections you need. Notes are saved locally by passage. Download a copy before clearing browser data.</p><p><a href="https://www.precept.org/">Precept</a> · <a href="https://www.blueletterbible.org/">Blue Letter Bible</a></p><p>Independent educational resource. Not affiliated with Precept. Guided prompts are original educational starting points. Scripture is the primary source.</p></div></details></div>
+<script src="{{ '/assets/js/bible-center-v04.js' | relative_url }}" defer></script>

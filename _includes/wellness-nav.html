@@ -1,0 +1,7 @@
+<link rel="stylesheet" href="{{ '/assets/css/wellness.css' | relative_url }}">
+<nav class="w-nav" aria-label="Wellness">
+<a href="{{ '/wellness/' | relative_url }}"{% if page.url == '/wellness/' %} aria-current="page"{% endif %}>Wellness</a>
+<a href="{{ '/wellness/fitness/' | relative_url }}"{% if page.url == '/wellness/fitness/' %} aria-current="page"{% endif %}>Fitness Studio</a>
+<a href="{{ '/wellness/recipes/' | relative_url }}"{% if page.url == '/wellness/recipes/' %} aria-current="page"{% endif %}>Recipes</a>
+<a href="{{ '/wellness/education/' | relative_url }}"{% if page.url == '/wellness/education/' %} aria-current="page"{% endif %}>Health Education</a>
+</nav>
