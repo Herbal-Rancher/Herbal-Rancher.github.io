@@ -17,7 +17,7 @@
 .w :focus-visible,.w-nav a:focus-visible{outline:3px solid #b26183;outline-offset:3px}
 .w [tabindex="-1"]:focus{outline:none}
 .w :is(#session,#settings,#music,#library,#theater,#builderTitle,#programTitle){scroll-margin-top:1rem}
-.w-nav,.w .w-actions,.w .w-line,.w .w-options,.w #vidOpt,.w #playing,.w .alternatives,.w .playControls,.w .w-presets,.w #favBox{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.w-nav,.w .w-actions,.w .w-line,.w .w-options,.w #vidOpt,.w #playing,.w .alternatives,.w .playControls,.w #favBox{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .w-nav{margin:0 0 1.4rem}
 .w .w-line,.w #playing{justify-content:space-between}
 .w .shortcuts{display:grid;grid-template-columns:.88fr 1.08fr 1.26fr;gap:5px;margin:0 0 1rem;padding:5px;border-radius:15px;background:#f5e9ed}
@@ -40,9 +40,6 @@
 .w .timeInput{grid-template-columns:1fr auto 1fr;align-items:end;margin:.65rem 0 .5rem;gap:.4rem}
 .w .timeInput>span{font-size:1.4rem;line-height:43px;color:var(--wine)}
 .w .timeInput input{font-variant-numeric:tabular-nums}
-.w .w-presets{gap:.35rem;margin-bottom:1rem}
-.w .w-presets button{padding:.3rem .2rem;border-color:var(--line);font-size:.73rem;min-height:30px;flex:1 0 39px}
-.w .w-presets [aria-pressed=true]{border-color:var(--rose);background:#f5e0e9}
 .w .effortTitle{display:flex;justify-content:space-between;margin-bottom:.3rem}
 .w .effortTitle span,.w .note,.w #previewNote{color:var(--muted);font-size:.84rem;font-weight:450}
 .w #effort{grid-template-columns:repeat(3,1fr);gap:5px}
@@ -259,7 +256,6 @@ html.studio-wide{overflow:hidden}
  .w .builderTiming{grid-template-columns:repeat(2,minmax(0,1fr))}
  .w .configuration :is(button,select,input[type=number]),.w #session .playControls button,.w #music select,.w #library select{min-height:44px}
  .w .configuration select,.w #builder select,.w #builder input:not([type=checkbox]),.w .configuration input[type=number]{font-size:16px}
- .w .w-presets button{min-height:44px;font-size:.8rem}
  .w #sequence li>span{flex-basis:100%;font-size:.92rem}
  .w #sequence li>button{flex:1}
  .w #sequence li{gap:.4rem}
@@ -325,4 +321,173 @@ html.studio-wide{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
  .w #cueBeats .on{background:#55394d;color:#fff;box-shadow:none;border-color:transparent}
+}
+
+/* Workout soundtrack and independent video library */
+.w .shortcuts{grid-template-columns:1fr 1fr 1fr 1.45fr}
+.w .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w #music{border-top:1px solid var(--line);margin:.95rem 0 0;padding-top:.82rem;scroll-margin-top:1.2rem}
+.w #music h3{margin:0;font-size:1.02rem}
+.w #music #listen{min-height:38px;min-width:92px;padding:.42rem .65rem;font-size:.83rem}
+.w #music .soundField{margin:.45rem 0 .35rem}
+.w #musicPlan,.w #musicStatus,.w #groupNote,.w #mediaNote{margin:.4rem 0;font-size:.82rem;line-height:1.4}
+.w #musicPlan{color:var(--teal)}
+.w #musicStatus{color:var(--wine);font-weight:650}
+.w #musicStatus:empty,.w #bulkHint:empty,.w #mediaNote:empty{display:none}
+.w #syncControl,.w #presetLine{padding:.35rem 0}
+.w #soundOptions{border:0}
+.w #soundOptions summary{padding:.63rem 0;font-size:.86rem}
+.w #soundOptions label{margin:0 0 .75rem}
+.w #soundOptions .mix-slider{grid-template-columns:4.1rem 2rem 1fr}
+.w .versePick{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:.55rem;margin-top:.65rem}
+.w .versePick select{padding-inline:.45rem;margin:0;font-size:.92rem}
+.w #music #beatBar{margin-top:.5rem;gap:.3rem;padding:.5rem .7rem;border-radius:10px}
+.w #beatLabel{flex:auto;font-size:.79rem}
+.w #beatDots{gap:.32rem}
+.w #beatDots i{width:8px;height:8px}
+.w #videos{scroll-margin-top:.75rem}
+.w #videos #mediaNote{margin-top:.8rem}
+.w #videos>p:first-of-type{margin-top:0}
+.w .versePanel,.w #verse{background:#fbf0e6;border-radius:12px;padding:.8rem .85rem;text-align:center;color:#62223e;font:normal 1.12rem/1.35 Georgia,serif;margin:.65rem 0 0;box-shadow:inset 0 0 0 1px #ecd8c9}
+.w .versePanel>span{display:block;text-wrap:pretty}
+.w .versePanel strong{display:block;color:#784660;margin-top:.42rem;font:650 .76rem/1.35 system-ui;letter-spacing:.045em}
+.w .versePanel .reading{background:#ffe1a2;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
+.w #previewVerse{font-size:1rem;background:#fffaf4;margin-bottom:.7rem}
+.w #session.is-large #verse{font-size:clamp(1.14rem,2.7vmin,1.85rem)}
+.w #session.is-large #verse strong{font-size:clamp(.85rem,1.7vmin,1.1rem)}
+.w #playing{margin:0 0 .8rem}
+.w #playing button{min-height:38px}
+.w #soundStatus{flex:1 1 115px}
+.w #session.is-large:has(#verse:not([hidden])):has(#captionRail:not([hidden])) .w-stage{height:clamp(188px,34dvh,54vh);min-height:180px}
+.w #quickBox .sortLabel,.w #favBox .sortLabel{display:flex;align-items:center;gap:.35rem;font-size:.8rem;flex:none;color:var(--muted)}
+.w #quickBox .sortLabel select,.w #favBox .sortLabel select{width:auto;font-size:.84rem;margin:0;padding:.2rem .35rem;border:1px solid var(--line)}
+.w #quickBox .sortLabel select{height:34px;min-height:34px}
+.w #quickBox>.w-line{gap:.2rem;margin-top:.35rem}
+.w #favStatus{margin:0}
+.w #bulk{margin:.9rem 0 1.15rem;border:1px solid #9bbdb5;border-radius:14px;padding:.65rem 1rem 1rem;background:#f0f8f5;min-width:0}
+.w #bulk legend{padding:0 .45rem;font-weight:720;color:var(--teal);font-size:1rem}
+.w #bulk p{margin:.3rem 0 .65rem}
+.w #bulk .w-grid,.w #bulk .builderTiming{margin:.65rem 0}
+.w #bulk .w-actions{margin:.8rem 0 0}
+.w #bulkHint{font-size:.88rem;color:var(--teal);font-weight:630}
+.w #bulk input[type=checkbox]{accent-color:var(--teal)}
+.w #bulkApply{background:var(--teal);border-color:var(--teal)}
+.w #bulkApply:enabled:hover{background:#124639}
+.w .editPage #editTools{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:.55rem 0;z-index:2}
+.w #favBox{gap:.5rem}
+@container(max-width:720px){
+ .w #music #listen,.w #quickBox .sortLabel select,.w #playing button{min-height:44px}
+ .w #music #syncControl{min-height:40px;display:flex;align-items:center}
+ .w #music .versePick select{font-size:16px}
+ .w .shortcuts svg{display:none}
+ .w #bulk{padding:.6rem .75rem .85rem}
+ .w #bulk .w-actions button{flex:auto}
+ .w #verse{font-size:1.04rem}
+ .w #favBox .sortLabel{flex:1 1 100%}
+ .w #session .w-info{padding-block:.75rem}
+}
+@container(max-width:490px){
+ .w .shortcuts{grid-template-columns:1fr .76fr .85fr 1.25fr}
+ .w .shortcuts a{font-size:clamp(.72rem,3.35cqw,.86rem);padding:.34rem .1rem;min-height:48px}
+ .w #music .versePick{grid-template-columns:1fr;gap:.28rem}
+ .w #bulk :is(input,select){padding-inline:.4rem}
+ .w #bulk .w-actions{gap:.36rem}
+ .w #bulk .w-actions button{font-size:.82rem;padding-inline:.45rem}
+ .w #session .w-stage{min-height:168px}
+ .w #session .w-art canvas{height:180px}
+ .w #session #verse{font-size:1rem;padding:.65rem}
+ .w #session #verse strong{font-size:.72rem}
+}
+@media(max-width:520px){.w #session.is-large:has(#verse:not([hidden])):has(#captionRail:not([hidden])) .w-stage{height:auto;min-height:0}}
+@container(min-width:721px){.w #previewVerse{display:none}}
+@container(max-width:720px){.w #dashboard:has(#previewVerse:not([hidden])) #verse{display:none}}
+
+.w #orderHelp{margin:.45rem 0 .95rem;line-height:1.5}
+.w .optional{color:var(--muted);font-weight:450}
+.w #replaceLine{margin:.7rem 0}
+.w #bulkHint{overflow-wrap:anywhere}
+.w #toTimer{display:none}
+.w #music #syncControl{font-size:.84rem}
+.w #music #musicPlan{font-size:.82rem;line-height:1.45}
+.w #music #listen{min-height:42px}
+.w #music #beatBar:not([hidden]){margin-bottom:.55rem}
+.w #music #beatBar[hidden]{display:none}
+.w #bulk legend{color:#1d514b}
+.w .versePanel .reading{color:#48162d;background:#ffdfa1}
+.w #quickBox .sortLabel select,.w #favBox .sortLabel select{max-width:100%}
+.w #quickBox .sortLabel{margin-left:auto}
+.w #playing #retryPlay{background:var(--wine);color:#fff}
+.w #playing #retryPlay:hover{background:#571936}
+@container(min-width:721px){.w .nameBar{grid-template-columns:1.25fr minmax(155px,.62fr) 1fr}}
+@container(max-width:720px){
+ .w #toTimer{display:inline-flex;min-height:40px;padding:.4rem 0 .5rem;border:0;background:none;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+ .w #quickBox .sortLabel{margin-left:0}
+ .w #bulk .builderTiming{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* v0.11 • Everyday settings */
+.w .configuration{background:#fcf7f7}
+.w .dayHead{margin-bottom:.7rem}
+.w .routineLine{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.w .routineLine #showFav{background:none;border:none;min-height:36px;padding:.2rem .25rem;font-size:.84rem}
+.w #showFav svg{width:16px;height:16px}
+.w #showFav[aria-expanded=true]{background:#f3e2e8}
+.w #showFav[aria-expanded=true] svg{fill:currentColor}
+.w #quickBox{background:white;border:1px solid var(--line);padding:.7rem;border-radius:12px;margin:.3rem 0 .8rem}
+.w .timeInput{margin:.85rem 0 1rem;gap:.55rem}
+.w .timeInput input{font-size:1.08rem}
+.w #timeError{margin:-.4rem 0 .6rem;color:#982746;font-size:.84rem}
+.w #effort button{border:1px solid var(--line);background:#fff;line-height:1.25}
+.w #effort [aria-pressed=true]{color:white;border-color:var(--wine);background:var(--wine)}
+.w .configuration .alternatives{margin:.95rem 0 1rem;gap:.5rem;display:grid;grid-template-columns:1.35fr 1fr}
+.w .alternatives button{padding:.55rem .2rem;border-color:#dfc8d2;min-height:44px;gap:.3rem}
+.w .alternatives svg{width:17px;height:17px}
+.w .configuration .extras{border-top:1px solid #e4d3da}
+.w .extras>details,.w .extras>#music{margin:0;padding:0;border:0;border-bottom:1px solid #e4d3da}
+.w .extras>details>summary{gap:.52rem;min-height:53px;padding:.65rem .15rem;display:flex;flex-wrap:nowrap;font-size:.89rem}
+.w .extras>details>summary>span{flex:auto}
+.w .extras>details>summary>small{font-weight:500;font-size:.78rem;color:var(--teal);text-align:right}
+.w .extras>details>summary>svg{width:18px;height:18px}
+.w .extras>details[open]{padding-bottom:.65rem}
+.w .extras>details[open]>summary{color:#5a1131}
+.w .extras>details>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.w #music h3{font-size:.88rem;color:var(--ink)}
+.w #session.isReady :is(.statusLine,#progress){display:none}
+.w #session.isReady #verse{margin-top:1rem}
+.w #session.isReady .playControls{margin-top:1rem}
+.w #session .w-tag{font-size:.86rem;letter-spacing:.035em}
+.w #customSetup{padding:.85rem 0 0}
+.w #settings #coachChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container(max-width:720px){
+ .w .configuration .alternatives{margin:.7rem 0 .8rem}
+ .w .extras>details>summary{min-height:46px;padding:.5rem .1rem}
+ .w .timeInput{margin:.6rem 0 .75rem}
+ .w .dayHead{margin-bottom:.55rem}
+ .w #settings #coachChoices{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+ .w #dashboard .configuration{padding-block:1rem}
+ .w #session.isReady .playControls{position:static;border-top:none;padding:0}
+}
+@container(max-width:330px){
+ .w .extras>details>summary{font-size:.82rem;gap:.42rem}
+ .w .extras>details>summary>small{font-size:.72rem}
+ .w .alternatives button{font-size:.79rem}
+ .w .alternatives svg{width:15px}
+}
+.w #quickBox #emptyFav{margin:0;line-height:1.5}
+.w .configuration .routineLine{margin-top:-.35rem}
+@container(max-width:720px){
+ .w #session.isReady:not(.is-large){display:flex;flex-direction:column}
+ .w #session.isReady:not(.is-large) .playControls{order:-3;margin:0 0 .75rem}
+ .w .configuration .routineLine #showFav{min-height:38px}
+}
+
+.w #mixDeck{margin:1rem 0;border-top:1px solid #dfc7d0;padding-top:.8rem;max-width:100%;min-width:0;text-align:left}
+.w #mixDeck h3{font-size:1rem;margin:0}
+.w #mixFrame iframe{border:0;width:100%;display:block;aspect-ratio:16/9;min-height:200px;border-radius:10px;margin:10px auto;background:#251720}
+.w .jumpWorkout{display:none}
+@container(max-width:720px){
+ .w #dashboard #session{grid-row:1;grid-column:1;border-radius:18px 18px 0 0}
+ .w #dashboard .configuration{grid-row:2;grid-column:1;border-radius:0 0 18px 18px;border-top:1px solid #e0c9d1;border-bottom:0}
+ .w #dashboard .jumpWorkout{display:block;text-align:center;padding:.6rem;font-weight:700;font-size:.9rem;color:#802343}
+ .w #choices{scroll-margin-top:1rem}
 }

@@ -1,0 +1,9 @@
+Bible Study v0.6 source acknowledgments
+
+King James Version (1769) and American Standard Version (1901): Scrollmapper Bible Databases, https://github.com/scrollmapper/bible_databases/tree/master/formats/json . See LICENSE.txt (MIT for the project). Bible translations are public domain in the United States.
+World English Bible (Protestant), downloaded from https://ebible.org/Scriptures/engwebp_vpl.zip . Public domain, https://ebible.org/study/content/texts/engwebp/about.html . Preserved its verse addresses, including the doxology at Romans 14:24–26. Empty verses in source translations remain identified as unavailable. Differences in reference numbering are possible. WEB Romans references are mapped to the alternate location when displaying and opening related passages.
+ESV passage links lead to https://www.esv.org/ . No ESV text or access key is distributed.
+
+Cross-reference dataset: OpenBible.info, 2026-12-14, https://www.openbible.info/labs/cross-references/ and https://a.openbible.info/data/cross-references.zip . CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . 344799 source records, converted into numerical address ranges (including votes) for local lookup. The app groups and filters the records and deduplicates identical destination ranges for a selected passage. It is not a classification of prophecies or doctrines. The original app visualization was built for Herbal Rancher. Inspiration: Christoph Römhild and Chris Harrison, BibleViz, https://www.chrisharrison.net/index.php/Visualizations/BibleViz .
+
+Nature photographs retained from v0.5: Unsplash image IDs are the six JPG filenames. Source URI is https://images.unsplash.com/photo- followed by the filename without .jpg. Automatic image descriptions written for Herbal Rancher.

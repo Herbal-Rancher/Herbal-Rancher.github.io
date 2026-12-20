@@ -7,32 +7,34 @@ hr_theme: wellness
 {% include wellness-nav.html %}
 <div id="wellness-studio" class="w">
  <noscript>Enable JavaScript for the workout timer, music and illustrated coaches.</noscript>
- <div class="shortcuts" role="group" aria-label="Studio sections">
+ <div class="shortcuts" role="group" aria-label="Studio Sections">
   <a id="goWorkout" href="#settings" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Workout</a>
-  <a id="goMusic" href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>Workout Music</a>
+  <a id="goMusic" href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>Music</a>
+  <a id="goVideos" href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3Z"/></svg>Videos</a>
   <a id="goLibrary" href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v14H5zM8 21h12M2 7v14h2M10 7l5 3-5 3Z"/></svg>Movement Library</a>
  </div>
  <div id="settings">
   <div id="home">
    <div id="dashboard">
-    <div class="configuration">
-     <div class="w-line dayHead"><h2>Today’s workout</h2><span id="programFlag" hidden></span></div>
-     <div class="alternatives"><button id="openBuilder">Build a workout</button><button id="openPrograms">Programs</button></div>
-     <div id="quickBox" hidden>
-      <label>★ My favorite workouts<select id="quickFav" aria-describedby="favStatus"></select></label>
-      <p class="note" id="favStatus" role="status"></p>
+    <div class="configuration" id="choices" tabindex="-1">
+     <div class="w-line dayHead"><h2>Today’s Workout</h2><span id="programFlag" hidden></span></div>
+     <div class="routineLine"><label for="routine">Routine</label>
+      <button id="showFav" aria-controls="quickBox" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 5 1.4 7-6.2-3.5L5.8 21.4l1.4-7L2 9.4l7-.8Z"/></svg>Favorites</button>
      </div>
-     <label>Routine<select id="routine"></select></label>
+     <div id="quickBox" hidden>
+      <p id="emptyFav" class="note" role="status">Use Build a Workout to create a routine, then choose Save Favorite. Your workouts will appear here.</p>
+      <label id="pickFav">Saved Workouts<select id="quickFav" aria-describedby="favStatus"></select></label>
+      <div id="sortFavLine" class="w-line"><p class="note" id="favStatus" role="status"></p><label class="sortLabel">Sort By<select id="quickSort"><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option><option value="order">Custom Order</option><option value="new">Newest Added</option><option value="old">Oldest Added</option></select></label></div>
+     </div>
+     <select id="routine"></select>
      <div id="standardSetup">
       <div class="timeInput">
-       <label>Minutes<input id="minutes" type="number" min="0" max="99" inputmode="numeric" value="15" placeholder="00"></label>
+       <label>Minutes<input id="minutes" aria-describedby="timeError" type="number" min="0" max="99" inputmode="numeric" value="15" placeholder="00"></label>
        <span>:</span>
-       <label>Seconds<input id="seconds" type="number" min="0" max="59" inputmode="numeric" value="00" placeholder="00"></label>
+       <label>Seconds<input id="seconds" aria-describedby="timeError" type="number" min="0" max="59" inputmode="numeric" value="00" placeholder="00"></label>
       </div>
-      <div class="w-presets" aria-label="Quick duration in minutes" role="group">
-       <button data-min="5">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="20">20 min</button><button data-min="30">30 min</button>
-      </div>
-      <div class="effortTitle" id="effortLabel">Effort <span>Work / recovery</span></div>
+      <div id="timeError" role="status" hidden></div>
+      <div class="effortTitle" id="effortLabel">Effort <span>Work / Recovery</span></div>
       <div id="effort" role="group" aria-labelledby="effortLabel">
        <button id="light" aria-pressed="false">Light<small>20s / 40s</small></button>
        <button id="moderate" aria-pressed="true">Moderate<small>40s / 20s</small></button>
@@ -42,16 +44,41 @@ hr_theme: wellness
      <div id="customSetup" hidden>
       <strong id="customDuration"></strong>
       <p class="note" id="customTiming"></p>
-      <button id="editSequence">Edit this sequence</button>
+      <button id="editSequence">Edit This Sequence</button>
      </div>
-     <label class="soundField">Workout music<select id="sound">
-      <option value="auto">Match my effort</option>
-      <option value="silent">No music</option>
-      <option value="choose">Choose a track or video…</option>
-     </select></label>
-     <div id="musicPlan" class="note"></div>
+     <div class="alternatives"><button id="openBuilder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Build a Workout</button><button id="openPrograms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2"/></svg>Programs</button></div>
+     <div class="extras">
+     <details id="music" tabindex="-1"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M9 9l11-2M8 17a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0m12-2a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0"/></svg><span>Music &amp; Scripture</span><small id="soundLabel"></small></summary>
+      <div class="w-line"><h3 id="musicHeading">Soundtrack</h3><button id="listen" type="button">▶ Preview</button></div>
+      <label class="soundField"><span class="srOnly">Soundtrack for This Workout</span><select id="sound" aria-describedby="musicPlan"></select></label>
+      <label id="syncControl" hidden><input type="checkbox" id="syncBeat" checked> Match Workout BPM</label>
+      <a id="toMix" href="#mixDeck" hidden>Go to YouTube Player</a><div id="musicPlan" class="note"></div>
+      <div id="beatBar" hidden><span id="beatLabel"></span><span id="beatDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <p id="musicStatus" class="note" role="status"></p>
+      <div class="versePanel" id="previewVerse" hidden><span></span><strong></strong></div>
+      <label class="versePick">Scripture
+       <select id="scripture"><option value="read">Show &amp; Read Aloud</option><option value="show">Show Only</option><option value="off">Off</option></select>
+      </label>
+      <details id="soundOptions">
+       <summary>Volume &amp; Music Defaults</summary>
+       <label class="mix-slider">Music <output id="musicLevel">65%</output><input id="musicVolume" type="range" min="0" max="100" value="65"></label>
+       <label class="mix-slider">Readings <output id="verseLevel">90%</output><input id="verseVolume" type="range" min="0" max="100" value="90"></label>
+       <label>Change Verses<select id="spacing"><option value="24">Every 24 Beats</option><option value="48" selected>Every 48 Beats</option><option value="96">Every 96 Beats</option></select></label>
+       <p class="note">Choose No Music for voices alone. Set instruction volume in Coach &amp; Voice.</p>
+       <label>Default for Favorites<select id="groupSound"></select></label>
+       <p class="note" id="groupNote" role="status">Applies to workouts saved with “Use Favorites Default”.</p>
+      </details>
+      <a id="toTimer" href="#session">Back to Workout</a>
+     </details>
+     <details id="coachOptions"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span>Coach &amp; Voice</span><small id="coachLabel"></small></summary>
+      <div id="coachChoices" role="group" aria-label="Choose an Instructor"></div><label hidden>Instructor<select id="instructor"><option>Grace</option><option>Sofia</option><option>Mei</option><option>Elizabeth</option><option>Priya</option><option>Leilani</option></select></label>
+      <div class="w-options"><label><input type="checkbox" id="voice" checked> Exercise Instructions</label><label><input type="checkbox" id="motion" checked> Animate Coach</label></div>
+      <label>Coach Display<select id="displayMode"><option>Show Each Exercise</option><option>Always Walk</option></select></label>
+      <label>Animation Speed<select id="demoRate"><option value="1">Normal</option><option value="0.5">Half Speed</option></select></label>
+      <label class="mix-slider">Instructions <output id="coachLevel">85%</output><input type="range" id="coachVolume" min="0" max="100" value="85"></label>
+     </details>
      <details id="energySetup">
-      <summary id="weightLabel">Add weight for calorie estimates</summary>
+      <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M7 9q5-5 10 0M12 12l2-4"/></svg><span>Calorie Estimates</span><small id="weightLabel"></small></summary>
       <div class="weightFields">
        <label>Weight<input id="mass" type="number" inputmode="decimal" step="any" min="0" placeholder="Optional" autocomplete="off"></label>
        <label>Unit<select id="unit"><option value="lb">lb</option><option value="kg">kg</option></select></label>
@@ -59,25 +86,20 @@ hr_theme: wellness
       </div>
       <p id="weightNote" class="note"></p>
      </details>
-     <details id="coachOptions"><summary id="coachLabel">Coach &amp; preferences</summary>
-      <div id="coachChoices" role="group" aria-label="Choose an instructor"></div><label hidden>Instructor<select id="instructor"><option>Grace</option><option>Sofia</option><option>Mei</option><option>Elizabeth</option><option>Priya</option><option>Leilani</option></select></label>
-      <div class="w-options"><label><input type="checkbox" id="voice"> English coaching</label><label><input type="checkbox" id="scripture" checked> Scripture</label><label><input type="checkbox" id="motion" checked> Animate coach</label></div>
-      <label>Coach display<select id="displayMode"><option>Show each exercise</option><option>Always walk</option></select></label>
-      <label>Animation speed<select id="demoRate"><option value="1">Normal</option><option value="0.5">Half speed</option></select></label>
-      <label class="mix-slider">Voice <output id="coachLevel">85%</output><input type="range" id="coachVolume" min="0" max="100" value="85"></label>
-     </details>
+     </div>
+     <a class="jumpWorkout" href="#session">↑ Back to Workout</a>
     </div>
     <div id="session" tabindex="-1">
      <div class="w-line sessionHead"><div><div id="planTitle"></div><div id="planStats"></div></div>
-      <div class="viewTools"><button id="captions" aria-pressed="true" aria-label="Coaching captions" title="Coaching captions">CC</button>
-      <button id="stageLarge" aria-label="Enlarge workout" title="Enlarge workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Expand</span></button></div>
+      <div class="viewTools"><button id="captions" aria-pressed="true" aria-label="Coaching Captions" title="Coaching Captions">CC</button>
+      <button id="stageLarge" aria-label="Enlarge Workout" title="Enlarge Workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Expand</span></button></div>
      </div>
      <div class="w-stage">
-      <div class="w-art"><canvas id="walker" width="600" height="720" role="img" aria-label="Exercise demonstration"></canvas><span id="coach"></span></div>
+      <div class="w-art"><canvas id="walker" width="600" height="720" role="img" aria-label="Exercise Demonstration"></canvas><span id="coach"></span></div>
       <div class="w-info">
-       <div class="w-tag"><span id="phase">READY</span><span id="phaseDetail"></span></div>
-       <div id="movement" aria-live="off">Warm-up</div>
-       <div id="clock" role="timer" aria-label="Interval remaining">02:00</div>
+       <div class="w-tag"><span id="phase">Ready</span><span id="phaseDetail"></span></div>
+       <div id="movement" aria-live="off">Warm-Up</div>
+       <div id="clock" role="timer" aria-label="Interval Remaining">02:00</div>
        <p id="instruction"></p><div id="next"></div>
       </div>
      </div>
@@ -85,39 +107,49 @@ hr_theme: wellness
       <div id="cueSentence" role="status" aria-atomic="true"></div>
       <div id="cueBeats" aria-hidden="true"><span id="word0"></span><span id="word1"></span><span id="word2"></span><span id="word3"></span></div>
      </div>
+     <div class="versePanel" id="verse" aria-live="polite" aria-atomic="true"><span></span><strong></strong></div>
      <div class="w-line statusLine"><b id="status"></b><span id="remaining"></span></div>
-     <progress id="progress" max="1" value="0" aria-label="Session progress"></progress>
+     <progress id="progress" max="1" value="0" aria-label="Session Progress"></progress>
+     <div id="playing" hidden class="w-line"><span id="soundStatus" role="status"></span><button id="muteBeat">Mute</button><button id="retryPlay" hidden>Retry Audio</button></div>
      <div id="energy" class="energy">
-      <div><span id="nowLabel">Burned so far</span><strong id="burned">—</strong></div>
-      <div><span id="finishLabel">Projected finish</span><strong id="forecast">—</strong></div>
-      <p id="energyHint"></p><button id="addWeight">Add weight</button>
+      <div><span id="nowLabel">Burned So Far</span><strong id="burned">—</strong></div>
+      <div><span id="finishLabel">Projected Finish</span><strong id="forecast">—</strong></div>
+      <p id="energyHint"></p><button id="addWeight">Add Weight</button>
      </div>
      <div id="recap" hidden role="status"><strong id="summaryTitle"></strong><p id="summaryDetails"></p></div>
      <div class="playControls">
-      <button id="start" class="w-primary">Start workout</button>
+      <button id="start" class="w-primary">Start Workout</button>
       <button id="pause" class="w-primary" hidden disabled>Pause</button>
-      <button id="end" hidden disabled>Finish early</button>
+      <button id="end" hidden disabled>Finish Early</button>
       <button id="reset">Reset</button>
      </div>
-     <div id="playing" hidden class="w-line"><span id="soundStatus"></span><button id="muteBeat">Mute</button><button id="retryPlay" hidden>Play music</button></div>
-     <details id="outline"><summary id="outlineLabel">View workout</summary><ol id="intervalList"></ol></details>
+     <a class="jumpWorkout" href="#choices">Workout Settings ↓</a>
+     <section id="mixDeck" hidden tabindex="-1">
+      <div class="w-line"><h3 id="mixName"></h3><button id="closeMix">Close Mix</button></div>
+      <div id="mixFrame"></div>
+      <p class="note">Press Play and adjust volume in YouTube. Pause the mix separately. <a id="mixLink" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+     </section>
+     <details id="outline"><summary id="outlineLabel">View Workout</summary><ol id="intervalList"></ol></details>
     </div>
    </div>
-   <p id="verse"></p>
+
   </div>
   <div id="builder" class="editPage" hidden>
-   <button class="back" id="cancelBuild">← Back to workout</button>
-   <h2 tabindex="-1" id="builderTitle">Build a workout</h2>
+   <button class="back" id="cancelBuild">← Back to Workout</button>
+   <h2 tabindex="-1" id="builderTitle">Build a Workout</h2>
    <div id="favBox" hidden>
-    <label>Saved workouts<select id="favorites"></select></label>
-    <button id="loadFav">Open to edit</button><button id="deleteFav">Delete</button>
+    <label>Saved Workouts<select id="favorites"></select></label>
+    <label class="sortLabel">Sort By<select id="favSort"><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option><option value="order">Custom Order</option><option value="new">Newest Added</option><option value="old">Oldest Added</option></select></label>
+    <button id="loadFav">Open to Edit</button><button id="deleteFav">Delete</button>
    </div>
    <div class="nameBar">
-    <label>Workout name<input type="text" id="favName" maxlength="50" placeholder="Name it to save a favorite" autocomplete="off"></label>
-    <label>Music at start<select id="builderSound"></select></label>
+    <label>Workout Name<input type="text" id="favName" maxlength="50" placeholder="Name it to save a favorite" autocomplete="off"></label>
+     <label>Sort Order <span class="optional">(Optional)</span><input type="number" min="1" max="9999" step="1" id="favOrder" inputmode="numeric" placeholder="1–9999" aria-describedby="orderHelp"></label>
+     <label>Music at Start<select id="builderSound"></select></label>
    </div>
+   <p class="note" id="orderHelp">Name A–Z sorts numbered names like 01. Monday and 02. Tuesday. Choose Custom Order to use the sort numbers instead.</p>
    <div id="composeBox">
-    <h3>Add an exercise</h3>
+    <h3>Add an Exercise</h3>
     <div class="w-grid">
      <label>Surface<select id="buildSurface"><option>Floor</option><option>Rebounder</option></select></label>
      <label>Exercise<select id="buildMove"></select></label>
@@ -128,73 +160,85 @@ hr_theme: wellness
      <label>Recovery (sec)<input type="number" inputmode="numeric" id="buildRest" min="0" max="300" value="20"></label>
      <label>Beat (BPM)<input type="number" inputmode="numeric" id="buildBpm" min="70" max="160" value="110"></label>
     </div>
-    <div class="w-line"><button id="addMove">+ Add exercise</button><span class="note" id="buildTempo"></span></div>
+    <div class="w-line"><button id="addMove">+ Add Exercise</button><span class="note" id="buildTempo"></span></div>
    </div>
-   <div class="w-line" id="sequenceHeading"><h3 id="seqTitle" tabindex="-1">Your sequence</h3><button id="editAll">Edit all</button></div>
-   <p id="editTip" class="note" hidden>Change any field below. Use preset times to reset work, recovery and BPM for the selected effort.</p>
+   <div class="w-line" id="sequenceHeading"><h3 id="seqTitle" tabindex="-1">Your Sequence</h3><button id="editAll">Edit All</button></div>
+   <fieldset id="bulk" hidden>
+    <legend>Change All Exercises</legend>
+    <p class="note">Choose one or more fields. Leave the others blank to keep their current values.</p>
+    <div class="w-grid">
+     <label>Surface<select id="allSurface"><option value="">Keep Current</option><option value="0">Floor</option><option value="1">Rebounder</option></select></label>
+     <label>Exercise<select id="allMove"></select></label>
+    </div>
+    <div class="builderTiming">
+     <label>Effort<select id="allEffort"><option value="">Keep Current</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="high">High</option></select></label>
+     <label>Work (sec)<input type="number" inputmode="numeric" id="allWork" min="1" max="600" placeholder="Keep"></label>
+     <label>Recovery (sec)<input type="number" inputmode="numeric" id="allRest" min="0" max="300" placeholder="Keep"></label>
+     <label>Beat (BPM)<input type="number" inputmode="numeric" id="allBpm" min="70" max="160" placeholder="Keep"></label>
+    </div>
+    <label id="replaceLine" hidden>Replacement Exercise<select id="allReplace"></select></label>
+    <label id="presetLine" hidden><input type="checkbox" id="allPreset"> <span id="presetText"></span></label>
+    <p id="bulkHint" role="status"></p>
+    <div class="w-actions"><button id="bulkApply" class="w-primary">Apply to All</button><button id="bulkClear">Clear Fields</button><button id="bulkUndo" hidden>Undo Last Change</button></div>
+   </fieldset>
+   <p id="editTip" class="note" hidden>Review individual exercises below. Done Editing keeps your changes in this draft.</p>
    <ol id="sequence"></ol>
-   <div id="editTools" class="w-actions" hidden><button id="commitRows" class="w-primary">Done editing</button><button id="cancelEdit">Cancel edits</button></div>
-   <div class="w-line" id="roundOptions"><label>Rounds <input type="number" id="rounds" inputmode="numeric" min="1" max="99" value="1"></label><label><input type="checkbox" id="edges" checked> 1 min warm-up + 1 min cool-down</label></div>
+   <div id="editTools" class="w-actions" hidden><button id="commitRows" class="w-primary">Done Editing</button><button id="cancelEdit">Cancel Edits</button></div>
+   <div class="w-line" id="roundOptions"><label>Rounds <input type="number" id="rounds" inputmode="numeric" min="1" max="99" value="1"></label><label><input type="checkbox" id="edges" checked> 1-Minute Warm-Up + 1-Minute Cool-Down</label></div>
    <div id="listInfo" role="status"></div>
    <p id="buildNote" role="status"></p>
-   <div class="w-actions" id="saveActions"><button class="w-primary" id="applyList">Use this sequence</button><button id="saveFav">Save favorite</button><button id="saveCopy" hidden>Save a copy</button><button id="emptyList">New workout</button></div>
+   <div class="w-actions" id="saveActions"><button class="w-primary" id="applyList">Use This Sequence</button><button id="saveFav">Save Favorite</button><button id="saveCopy" hidden>Save a Copy</button><button id="emptyList">New Workout</button></div>
   </div>
   <div id="challenges" class="editPage" hidden>
-   <button class="back" id="cancelPrograms">← Back to workout</button>
+   <button class="back" id="cancelPrograms">← Back to Workout</button>
    <h2 id="programTitle" tabindex="-1">Programs</h2>
-   <label>Choose your program<select id="program"><option value="28">28 days</option><option value="90">90 days</option></select></label>
+   <label>Choose Your Program<select id="program"><option value="28">28 Days</option><option value="90">90 Days</option></select></label>
    <p id="dayInfo"></p><progress id="daysBar" value="0" max="28" aria-label="Program progress"></progress>
-   <div class="w-actions"><button id="chooseDay" class="w-primary">Use this workout</button><button id="markDay">Mark day complete</button><button id="undoDay">Undo last day</button></div>
+   <div class="w-actions"><button id="chooseDay" class="w-primary">Use This Workout</button><button id="markDay">Mark Day Complete</button><button id="undoDay">Undo Last Day</button></div>
    <p class="note">Six workouts and a rest day repeat weekly. Return here to mark each day complete. Progress stays in this browser.</p>
    <p id="programNote" role="status"></p>
   </div>
  </div>
- <details id="music" class="panel">
-  <summary>Workout Music</summary>
-  <div id="groupSettings">
-   <label>Music for all favorites<select id="groupSound"></select></label>
-   <p class="note" id="groupNote" role="status">Used by every workout set to Follow favorites. You can pick a different track for one workout.</p>
-  </div>
-  <h3>Choose a track or video</h3>
+ <details id="videos" class="panel">
+  <summary>Follow-Along Videos &amp; YouTube</summary>
+  <p class="note">YouTube mixes play alongside your workout. Starting a Praise &amp; Power video pauses the timer. Press Resume to continue afterward.</p>
   <div class="w-grid media-select">
    <label>Collection<select id="collection">
-    <option value="pace">Walking &amp; running beats</option>
-    <option value="originals">Studio instrumentals</option>
-    <option value="praise">Praise &amp; Power · Videos</option>
-    <option value="christian">Christian Amapiano</option>
-    <option value="dance">Amapiano Dance</option>
+    <option value="praise">Praise &amp; Power · Studio Videos</option>
+    <option value="christian">Christian Amapiano · YouTube</option>
+    <option value="dance">Amapiano Dance · YouTube</option>
    </select></label>
-   <label><span id="selectionLabel">Beat</span><select id="track"></select></label>
+   <label><span id="selectionLabel">Video</span><select id="track"></select></label>
   </div>
-  <label id="syncControl"><input type="checkbox" id="syncBeat" checked> Match this track to my workout pace</label>
-  <p id="musicStatus" class="note" role="status"></p>
-  <div class="w-actions"><button id="loadMusic" class="w-primary">Load selected</button><button id="stopMusic" disabled>Stop</button><a id="external" hidden target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+  <div class="w-actions"><button id="loadMusic" class="w-primary">Play Video</button><button id="stopMusic" hidden>Close Video</button><a id="external" hidden target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+  <p class="note" id="mediaNote" role="status"></p>
   <div id="theater" hidden>
-   <div class="w-line" id="filmBar" hidden><strong id="filmName"></strong><button id="filmLarge">Full screen</button></div>
+   <div class="w-line" id="filmBar" hidden><strong id="filmName"></strong><button id="filmLarge">Full Screen</button></div>
    <div id="musicPlayer"></div>
-   <div id="filmCaptions" hidden><button id="filmCC" aria-pressed="true" aria-label="Inline video captions">CC</button><span id="filmText"></span></div>
+   <div id="filmCaptions" hidden><button id="filmCC" aria-pressed="true" aria-label="Inline Video Captions">CC</button><span id="filmText"></span></div>
    <div id="vidOpt" hidden>
-    <label><input type="checkbox" id="trackFilm"> I’m exercising along with this video</label>
-    <label id="filmEffortField" hidden>My video effort<select id="filmEffort"><option value="light">Light</option><option value="moderate" selected>Moderate</option><option value="high">High</option></select></label>
+    <label><input type="checkbox" id="trackFilm"> Track My Video Workout</label>
+    <label id="filmEffortField" hidden>My Video Effort<select id="filmEffort"><option value="light">Light</option><option value="moderate" selected>Moderate</option><option value="high">High</option></select></label>
    </div>
    <div class="energy" id="vidReadout" hidden>
-    <div><span>Video so far</span><strong id="vNow">—</strong></div>
-    <div><span id="vEndLabel">Projected finish</span><strong id="vEnd">—</strong></div>
+    <div><span>Video So Far</span><strong id="vNow">—</strong></div>
+    <div><span id="vEndLabel">Projected Finish</span><strong id="vEnd">—</strong></div>
     <p id="vidNote"></p>
    </div>
   </div>
-  <div id="beatBar" hidden><span id="beatLabel"></span><span id="beatDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-  <label id="mixControl" class="mix-slider" hidden>Music volume <output id="musicLevel">65%</output><input id="musicVolume" type="range" min="0" max="100" value="65"></label>
-  <p class="note" id="mediaNote" role="status"></p>
-  <a href="#session" id="backToTimer">Back to workout ↑</a>
+  <a href="#session" id="backToTimer">Back to Workout ↑</a>
   <div id="mediaPaths" hidden
    data-posterrebound="{{ '/assets/video/rejoice-and-rebound.jpg' | relative_url }}"
    data-rebound="{{ '/assets/video/rejoice-and-rebound.mp4' | relative_url }}"
    data-posterjoy="{{ '/assets/video/move-with-joy.jpg' | relative_url }}"
-   data-joy="{{ '/assets/video/move-with-joy.mp4' | relative_url }}"
+   data-joy="{{ '/assets/video/move-with-joy.mp4' | relative_url }}?v=010"
    data-posterwalk="{{ '/assets/video/strength-for-today.jpg' | relative_url }}"
-   data-walk="{{ '/assets/video/strength-for-today.mp4' | relative_url }}"
+   data-walk="{{ '/assets/video/strength-for-today.mp4' | relative_url }}?v=010"
    data-captions="{{ '/assets/video/rejoice-en.vtt' | relative_url }}"
+   data-walkcc="{{ '/assets/video/walk-en.vtt' | relative_url }}"
+   data-joycc="{{ '/assets/video/joy-en.vtt' | relative_url }}"
+   data-coaching="{{ '/assets/audio/coach-en.mp3' | relative_url }}"
+   data-readings="{{ '/assets/audio/scripture-kjv.mp3' | relative_url }}"
    data-original="{{ '/assets/audio/strength-for-today.mp3' | relative_url }}"
    data-rejoice="{{ '/assets/audio/rejoice.mp3' | relative_url }}"
    data-light="{{ '/assets/audio/pace-90.mp3' | relative_url }}"
@@ -207,34 +251,35 @@ hr_theme: wellness
   <p>Choose Floor or Rebounder to practice. Side step is available on both surfaces.</p>
  <div class="w-grid library-filter"><label>Surface<select id="surface"><option>Floor</option><option>Rebounder</option></select></label><label>Movement<select id="practiceMove"></select></label></div>
  <div class="w-stage">
- <div class="w-art"><canvas id="practice" width="600" height="720" role="img" aria-label="Movement preview"></canvas></div>
+ <div class="w-art"><canvas id="practice" width="600" height="720" role="img" aria-label="Movement Preview"></canvas></div>
  <div class="w-info">
  <div class="w-tag" id="gear"></div>
  <div id="practiceTitle"></div>
  <p id="practiceCue"></p><p id="practiceTip"></p>
  </div></div>
- <div class="w-actions"><button type="button" id="preview" class="w-primary">Play demo</button><button type="button" id="prevMove">Previous</button><button type="button" id="nextMove">Next</button><a id="return" href="#settings">Back to workout ↑</a></div>
+ <div class="w-actions"><button type="button" id="preview" class="w-primary">Play Demo</button><button type="button" id="prevMove">Previous</button><button type="button" id="nextMove">Next</button><a id="return" href="#settings">Back to Workout ↑</a></div>
  <p id="previewNote" role="status"></p>
  </details>
- <details id="studioHelp" class="help"><summary>How the Studio works</summary>
-  <p>Select a favorite to load the entire workout, then press Start workout. To make one, open Build a workout, add exercises, name it and save. Choose Edit on a row or Edit all. Done editing changes the draft. Update favorite saves changes under the same entry. Save a copy makes a new entry.</p>
-  <p>Use the Workout Music section to set one soundtrack for favorites. A favorite can follow this choice or use its own. Matched beats follow each exercise. Studio mix plays both local instrumentals in turn. Audio starts when you press Start workout. If your device requests another tap, press Play music. Videos require their own Play button.</p>
-  <p>CC shows the coach’s words and a four-beat cue. The highlight follows the local audio or, in silence, the timer. Reduced motion keeps the words still. In Rejoice &amp; Rebound, CC follows the recorded voice. Use YouTube’s own captions where provided.</p>
-  <p>Choose a routine, set the timer, pick an effort and press Start workout. Empty time fields count as zero. Enter a total from 00:01 to 99:59. Each guided routine includes a warm-up and cool-down of up to two minutes each. The final interval adjusts to fit.</p>
-  <p>To design your own workout, add movements, set rounds and select Use this sequence. Custom Workout shows the exact times above the timer, including any warm-up and cool-down you selected. Edit the sequence to change them. Switching between floor and rebounder pauses the clock for setup. Saved favorites and programs stay in this browser when local storage is available.</p>
+ <details id="studioHelp" class="help"><summary>How the Studio Works</summary>
+  <p>Open Favorites beside Routine and select a saved workout, then press Start Workout. To make one, open Build a Workout, add exercises, name it and save. Choose Edit on a row or Edit All. Done Editing changes the draft. Update Favorite saves changes under the same entry. Save a Copy makes a new entry.</p>
+  <p>Open Music &amp; Scripture to choose a track. For the instructor and narration settings, open Coach &amp; Voice. Preview plays a one-minute sample with more frequent verses. It uses the first exercise pace if matching is on. Start Workout begins from the first beat, including the warm-up. With Match Workout BPM on, warm-up, recovery and cool-down use 90 BPM. Turn it off for the track’s listed tempo. Studio Mix alternates Strength for Today and Rejoice &amp; Rebound.</p>
+  <p>Exercise Instructions in Coach &amp; Voice reads the movement and cue first. Short intervals may fit only the name. Scripture rotates through 16 KJV verses in the gaps between cues. The words light up as you hear them. Both voices keep a steady pace while Studio music softens underneath. Choose Show Only to read quietly or No Music to hear voices alone.</p>
+  <p>CC shows coaching and a four-beat count. Several beats can make one repetition. In Videos, CC shows the recorded words from Studio Videos. YouTube supplies its own captions and controls.</p>
+  <p>Use Edit All to set any combination of fields, then Apply to All and review the rows. Effort alone preserves timing unless you check its preset. If a move is unavailable on the new surface, choose a replacement before applying. Undo Last Change restores the previous rows. Cancel Edits restores the draft.</p>
+  <p>Choose a routine, enter minutes and seconds, pick an effort and press Start Workout. Empty time fields count as zero. Enter a total from 00:01 to 99:59. Each guided routine includes a warm-up and cool-down of up to two minutes each. The final interval adjusts to fit.</p>
+  <p>To design your own workout, add movements, set rounds and select Use This Sequence. Custom Workout shows the exact times above the timer, including any warm-up and cool-down you selected. Edit the sequence to change them. Switching between floor and rebounder pauses the clock for setup. Saved favorites and programs stay in this browser when local storage is available.</p>
   <p>Light uses 20 seconds of work and 40 of recovery. Moderate uses 40 and 20. High uses 50 and 10. In the builder, effort supplies default timing and tempo. You can edit each value independently, including 70–160 BPM. Each movement keeps its own timing. For example, two 40-second exercises with 20 seconds of recovery each take 02:00, or 04:00 with the warm-up and cool-down checked.</p>
-  <p>Match my effort pairs work intervals with 90, 110 or 130 beats per minute. Warm-up, recovery and cool-down use 90 BPM. Choose a track under Workout Music to match an instrumental to your effort or keep its original tempo. You can select the 160 BPM running track manually. The animated coach uses multiple beats per repetition. Follow a comfortable pace and keep good form.</p>
-  <p>Praise &amp; Power videos run at their recorded pace and pause the guided workout. Their optional estimates are separate. YouTube has its own playback controls. Select Expand on the timer or Full screen on a video. Use Exit or Escape to return.</p>
+  <p>Praise &amp; Power videos run at their recorded pace and pause the guided workout. Their optional estimates are separate. Select a YouTube mix under Music &amp; Scripture and press Play in its player. YouTube needs internet and controls its own pace and volume. Select Expand on the timer or Full Screen on a video. Use Exit or Escape to return.</p>
   <p>The coaches are simplified illustrations. Begin gently. Stop for chest pain, dizziness, unusual breathlessness or new weakness. Ask a clinician about vigorous activity if you have cardiovascular risk factors or persistent symptoms.</p>
  </details>
- <details id="estimateHelp" class="help"><summary>How calorie estimates work</summary>
-  <p>Enter your weight in lb or kg for estimates. Weight stays on this page. Burned so far and Projected finish show estimated active calories above rest. At the end, total calories include resting energy. Pausing excludes that time. Changing weight updates the entire estimate.</p>
+ <details id="estimateHelp" class="help"><summary>How Calorie Estimates Work</summary>
+  <p>Open Calorie Estimates and enter your weight in lb or kg. Weight stays on this page. Burned So Far and Projected Finish show estimated active calories above rest. At the end, total calories include resting energy. Pausing excludes that time. Changing weight updates the entire estimate.</p>
   <p>Each work interval uses its selected effort. The timer adds the warm-up, recovery and cool-down separately. A metabolic equivalent (MET) represents a multiple of resting energy use. We estimate total kcal as MET × body weight in kg × hours. Active kcal subtracts 1 MET before multiplication.</p>
-  <p>For Light, Moderate and High respectively, approximate METs are 2.8 / 3.8 / 7.5 for calisthenics, 2.8 / 4.8 / 6.5 for dynamic steps, 2.3 / 2.8 / 3.5 for smaller movements, 2.5 / 3.5 / 4.5 for gentle bouncing, and 2.5 / 4 / 6 for follow-along videos. Warm-up and cool-down use 2.5 and active recovery uses 2.0.</p>
+  <p>For Light, Moderate and High respectively, approximate METs are 2.8 / 3.8 / 7.5 for calisthenics, 2.8 / 4.8 / 6.5 for dynamic steps, 2.3 / 2.8 / 3.5 for smaller movements, 2.5 / 3.5 / 4.5 for gentle bouncing, and 2.5 / 4 / 6 for follow-along videos. Warm-Up and cool-down use 2.5 and active recovery uses 2.0.</p>
   <p>These are rough matches, especially for rebounding and videos. The Studio cannot measure exertion. Music speed alone never changes calories. See the <a href="https://pacompendium.com/conditioning-exercise/" target="_blank" rel="noopener noreferrer">2024 Adult Compendium</a> and <a href="https://pacompendium.com/unite-conversions/" target="_blank" rel="noopener noreferrer">MET conversions</a>.</p>
  </details>
 </div>
 <script defer src="{{ '/assets/js/praise-videos.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/wellness-tracks.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/wellness-walk.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/wellness.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/wellness.js' | relative_url }}?v=012"></script>

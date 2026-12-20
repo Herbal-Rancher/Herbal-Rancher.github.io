@@ -1,3 +1,0 @@
-# Wellness v0.1 installation
-
-Back up or commit your current repository. Extract this overlay into the repository root, not _site or _documents. Existing files updated: _config.yml, index.markdown, assets/css/hr-signature.css. Restart Jekyll using `bundle exec jekyll serve` and visit /wellness/. Test navigation and timer controls before publishing. No personal medical results included. Only squat has a schematic animated prototype; other movements have text cues. Browser voice is optional and not beat synchronized. Original recordings and full exercise videos are planned. JavaScript syntax checked; full Jekyll build and browser playback not tested here.

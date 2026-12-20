@@ -1,27 +1,23 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+const titleName=name=>name.replace(/(^|[ -])([a-z])/g,(_,space,letter)=>space+letter.toUpperCase());
 const routines={'Full body':['Squat','Wall push-up','Cross-body knee lift','Calf raise','March'],'Legs & glutes':['Squat','Supported reverse lunge','Calf raise','Standing hip extension','March'],'Arms & back':['Wall push-up','Shoulder blade squeeze','Arm circles','Wall shoulder tap','March'],'Core & waist':['Cross-body knee lift','Standing abdominal brace','Wall shoulder tap','Standing knee lift','March'],'Aerobic':['March','Step jack','Shadowboxing','Side step','Standing knee lift'],'Rebounding':['Health bounce','Rebounder march','Heel dig','Side step','Health bounce']};
-const cues={'Squat':'Sit hips back, knees track toes; stand and exhale.','Wall push-up':'Hands on wall, bend elbows, press away.','Cross-body knee lift':'Lift opposite knee toward elbow without pulling neck.','Calf raise':'Rise onto toes with support, lower slowly.','Supported reverse lunge':'Hold a stable support, step back and bend gently.','Standing hip extension':'Hold support, extend leg back without arching.','Shoulder blade squeeze':'Draw shoulder blades gently together.','Arm circles':'Small controlled circles, shoulders relaxed.','Wall shoulder tap':'Hands on wall, alternate lifting one hand.','Standing abdominal brace':'Gently brace abdomen while breathing normally.','Standing knee lift':'Alternate lifting knees with control.','March':'Alternate steps at a comfortable pace.','Step jack':'Step sideways and raise arms as comfortable.','Shadowboxing':'Alternate gentle forward punches, elbows soft.','Side step':'Step side to side with control.','Health bounce':'Feet stay on mat, soft knees, light handlebar grip.','Rebounder march':'Alternate small steps on mat, use support.','Heel dig':'Tap alternate heels forward gently.'};Object.keys(routines).forEach(n=>$('routine').add(new Option(n,n)));
+const cues={'Squat':'Sit hips back, knees track toes; stand and exhale.','Wall push-up':'Hands on wall, bend elbows, press away.','Cross-body knee lift':'Lift opposite knee toward elbow without pulling neck.','Calf raise':'Rise onto toes with support, lower slowly.','Supported reverse lunge':'Hold a stable support, step back and bend gently.','Standing hip extension':'Hold support, extend leg back without arching.','Shoulder blade squeeze':'Draw shoulder blades gently together.','Arm circles':'Small controlled circles, shoulders relaxed.','Wall shoulder tap':'Hands on wall, alternate lifting one hand.','Standing abdominal brace':'Gently brace abdomen while breathing normally.','Standing knee lift':'Alternate lifting knees with control.','March':'Alternate steps at a comfortable pace.','Step jack':'Step sideways and raise arms as comfortable.','Shadowboxing':'Alternate gentle forward punches, elbows soft.','Side step':'Step side to side with control.','Health bounce':'Feet stay on mat, soft knees, light handlebar grip.','Rebounder march':'Alternate small steps on mat, use support.','Heel dig':'Tap alternate heels forward gently.'};Object.keys(routines).forEach(n=>$('routine').add(new Option(titleName(n),n)));
 const tracks=window.wellnessTracks;
-const settings=['quickFav','routine','minutes','seconds','openBuilder','openPrograms','editSequence','light','moderate','high'].map($);
+const settings=['showFav','quickFav','routine','minutes','seconds','openBuilder','openPrograms','editSequence','light','moderate','high'].map($);
 const pad=n=>String(n).padStart(2,'0');
 const fmt=n=>pad(Math.floor(n/60))+':'+pad(n%60);
-const verses=['I can do all things through Christ which strengtheneth me. — Philippians 4:13 KJV','This is the day which the LORD hath made; we will rejoice and be glad in it. — Psalm 118:24 KJV','Let every thing that hath breath praise the LORD. Praise ye the LORD. — Psalm 150:6 KJV'];
-const presets=document.querySelectorAll('#settings [data-min]');
-presets.forEach(button=>button.onclick=()=>{
- if(isCustom())return;
- $('minutes').value=button.dataset.min;$('seconds').value='00';state='ready';build();
-});
+const readings=[{"ref": "Philippians 4:13", "parts": [["I can do all things", 0.27, 1.2875], ["through Christ which strengtheneth me.", 1.8275, 2.20429]]}, {"ref": "Psalm 118:24", "parts": [["This is the day which the LORD hath made;", 4.30179, 1.96004], ["we will rejoice and be glad in it.", 6.53183, 1.95083]]}, {"ref": "Psalm 150:6", "parts": [["Let every thing that hath breath praise the LORD.", 8.75267, 2.21729], ["Praise ye the LORD.", 11.23996, 0.88767]]}, {"ref": "Psalm 56:3", "parts": [["What time I am afraid,", 12.39762, 1.29563], ["I will trust in thee.", 13.96325, 1.18921]]}, {"ref": "1 Thessalonians 5:16", "parts": [["Rejoice evermore.", 15.42246, 1.17433]]}, {"ref": "Psalm 23:1", "parts": [["The LORD is my shepherd;", 16.86679, 1.54142], ["I shall not want.", 18.67821, 1.03025]]}, {"ref": "Psalm 119:105", "parts": [["Thy word is a lamp unto my feet,", 19.97846, 1.85504], ["and a light unto my path.", 22.1035, 1.57958]]}, {"ref": "1 John 4:19", "parts": [["We love him,", 23.95308, 0.77442], ["because he first loved us.", 24.9975, 1.90329]]}, {"ref": "Psalm 46:1", "parts": [["God is our refuge and strength,", 27.17079, 1.93467], ["a very present help in trouble.", 29.37546, 1.86213]]}, {"ref": "Psalm 121:2", "parts": [["My help cometh from the LORD,", 31.50758, 1.53921], ["which made heaven and earth.", 33.31679, 1.43333]]}, {"ref": "1 Thessalonians 5:17", "parts": [["Pray without ceasing.", 35.02013, 1.27633]]}, {"ref": "Psalm 37:5", "parts": [["Commit thy way unto the LORD;", 36.56646, 1.33387], ["trust also in him;", 38.17033, 1.24362], ["and he shall bring it to pass.", 39.68396, 1.68779]]}, {"ref": "Psalm 100:2", "parts": [["Serve the LORD with gladness:", 41.64175, 1.50533], ["come before his presence with singing.", 43.41708, 1.94258]]}, {"ref": "Psalm 34:1", "parts": [["I will bless the LORD at all times:", 45.62967, 1.93325], ["his praise shall continually be in my mouth.", 47.83292, 2.63121]]}, {"ref": "Psalm 136:1", "parts": [["O give thanks unto the LORD;", 50.73412, 1.41683], ["for he is good:", 52.42096, 0.80858], ["for his mercy endureth for ever.", 53.49954, 2.13683]]}, {"ref": "Psalm 150:2", "parts": [["Praise him for his mighty acts:", 55.90637, 1.61158], ["praise him according to his excellent greatness.", 57.78796, 2.4725]]}];
 let state='ready',plan=[],total=0,index=0,elapsed=0,origin=0,timer,last=-1,frame,walk=0,prev;
 const draw=window.createWellnessWalker($('walker'));
 const tips={
  'Squat':['Floor','Sit back with your feet planted. Use a shallow bend if needed.'],
  'Wall push-up':['Wall','Keep your body in one line. Step closer to make it easier.'],
  'Cross-body knee lift':['Floor','Alternate sides. Bring the opposite elbow toward the knee without forcing contact.'],
- 'Calf raise':['Stable support','Keep the balls of your feet planted and lower both heels slowly.'],
+ 'Calf raise':['Stable Support','Keep the balls of your feet planted and lower both heels slowly.'],
  'March':['Floor','Swing the opposite arm as each foot lifts.'],
- 'Supported reverse lunge':['Stable support','Alternate legs. Keep your front foot planted and use a short step.'],
- 'Standing hip extension':['Stable support','Move from your hip. Keep the movement small and alternate legs.'],
+ 'Supported reverse lunge':['Stable Support','Alternate legs. Keep your front foot planted and use a short step.'],
+ 'Standing hip extension':['Stable Support','Move from your hip. Keep the movement small and alternate legs.'],
  'Shoulder blade squeeze':['Floor','Keep your elbows bent. Release gently after each squeeze.'],
  'Arm circles':['Floor','Make small circles in both directions. Lower your arms if needed.'],
  'Wall shoulder tap':['Wall','Lift one hand toward the opposite shoulder, replace it and switch sides. Keep your hips steady.'],
@@ -41,8 +37,8 @@ let names=[],lastRoutine='';
 function listSurface(i,preferred){
  surface.selectedIndex=i;names=groups[i];library.replaceChildren();
  names.forEach(n=>{
-  const gear=tips[n][0],extra=['Wall','Stable support'].includes(gear)?' · '+gear:'';
-  library.add(new Option(n+extra,n));
+  const gear=tips[n][0],extra=['Wall','Stable Support'].includes(gear)?' · '+gear:'';
+  library.add(new Option(titleName(n+extra),n));
  });
  pick(names.includes(preferred)?preferred:names[0]);
 }
@@ -77,7 +73,7 @@ function renderDemo(){
  demo(previewTime,$('instructor').selectedIndex,'work',n,matMove(n));
 }
 function stopPreview(){
- cancelAnimationFrame(previewFrame);previewFrame=null;previewLast=null;$('preview').textContent='Play demo';
+ cancelAnimationFrame(previewFrame);previewFrame=null;previewLast=null;$('preview').textContent='Play Demo';
 }
 function previewTick(now){
  if(previewLast!=null)previewTime+=Math.min(now-previewLast,100)/1000*rate(library.value)*Number($('demoRate').value);
@@ -85,8 +81,8 @@ function previewTick(now){
 }
 function pick(n){
  stopPreview();library.value=n;previewTime=still(n);
- $('practiceTitle').textContent=n;const gear=tips[n][0];
- $('gear').textContent=(surface.value+(['Wall','Stable support'].includes(gear)?' · '+gear:'')).toUpperCase();
+ $('practiceTitle').textContent=titleName(n);const gear=tips[n][0];
+ $('gear').textContent=(surface.value+(['Wall','Stable Support'].includes(gear)?' · '+gear:''));
  $('practiceTip').textContent=n==='Side step'?(matMove()?'Keep steps small and centered on the mat.':'Step to one side and return, then switch sides.'):tips[n][1];$('practiceCue').textContent=cues[n];
  $('practice').setAttribute('aria-label',n+' movement illustration');renderDemo();
 }
@@ -94,7 +90,7 @@ $('preview').onclick=()=>{
  if(state==='running')return;
  pauseVideo();
  if(previewFrame!=null){stopPreview();return}
- $('preview').textContent='Pause demo';previewFrame=requestAnimationFrame(previewTick);
+ $('preview').textContent='Pause Demo';previewFrame=requestAnimationFrame(previewTick);
 };
 library.onchange=()=>pick(library.value);
 $('nextMove').onclick=()=>pick(names[(library.selectedIndex+1)%names.length]);
@@ -104,11 +100,15 @@ $('motion').checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('motion').onchange=motion;$('instructor').onchange=()=>{paint();renderDemo();coachLabel()};
 $('displayMode').onchange=()=>{walk=0;paint()};
 const synth=window.speechSynthesis;
-$('coachVolume').oninput=()=>{$('coachLevel').textContent=$('coachVolume').value+'%';if(Number($('coachVolume').value)===0)synth?.cancel()};
-
-if(!synth){$('voice').disabled=true;$('voice').parentElement.append(' (unavailable)')}
+const coaching={"Squat": [[0.3, 0.4104583333333333], [0.977125, 3.457625]], "Wall push-up": [[4.701416666666667, 0.8358333333333333], [5.803916666666667, 2.841625]], "Cross-body knee lift": [[8.912208333333334, 1.2875], [10.466375, 3.143666666666667]], "Calf raise": [[13.876708333333333, 0.8623333333333333], [15.005708333333333, 2.9585833333333333]], "Supported reverse lunge": [[18.230958333333334, 1.81225], [20.309875, 3.4676666666666667]], "Standing hip extension": [[24.044208333333334, 1.7505833333333334], [26.061458333333334, 3.0801666666666665]], "Shoulder blade squeeze": [[29.408291666666667, 1.34175], [31.016708333333334, 2.017375]], "Arm circles": [[33.30075, 0.93475], [34.50216666666667, 3.170541666666667]], "Wall shoulder tap": [[37.939375, 1.3034166666666667], [39.509458333333335, 3.052625]], "Standing abdominal brace": [[42.82875, 1.6822083333333333], [44.777625, 2.5905833333333335]], "Standing knee lift": [[47.634875, 1.0504583333333333], [48.952, 2.2915]], "March": [[51.51016666666667, 0.5303333333333333], [52.30716666666667, 2.6827083333333333]], "Step jack": [[55.256541666666664, 0.8700416666666667], [56.39325, 2.83075]], "Shadowboxing": [[59.49066666666667, 1.27575], [61.03308333333333, 3.0855]], "Side step": [[64.38525, 0.9198333333333333], [65.57175, 2.2133333333333334]], "Health bounce": [[68.05175, 0.89225], [69.21066666666667, 3.493916666666667]], "Rebounder march": [[72.97125, 1.2235416666666667], [74.46145833333334, 2.96725]], "Heel dig": [[77.695375, 0.6404166666666666], [78.60245833333333, 2.327625]], "warm-up1": [[81.19675, 0.70775], [82.17116666666666, 2.5633333333333335]], "warm-up0": [[85.00116666666666, 0.70775], [85.97558333333333, 2.2765833333333334]], "recovery1": [[88.51883333333333, 0.6530833333333333], [89.43858333333333, 1.955375]], "recovery0": [[91.660625, 0.6530833333333333], [92.580375, 1.8954166666666667]], "cool-down1": [[94.74245833333333, 0.803125], [95.81225, 1.7082916666666668]], "cool-down0": [[97.78720833333334, 0.803125], [98.857, 2.6319166666666667]]};
+$('coachVolume').oninput=()=>{
+ $('coachLevel').textContent=$('coachVolume').value+'%';
+ if(!+$('coachVolume').value)synth?.cancel();
+ muted=false;updateGains();resetDucking(playback);soundPhase();
+};
 function speak(msg){
  captionSpeech(msg);
+ if(state==='running'||muted)return;
  if(!synth||!$('voice').checked||Number($('coachVolume').value)===0)return;
  synth.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang='en-US';u.volume=Number($('coachVolume').value)/100;
  const english=synth.getVoices().filter(v=>/^en[-_]|^en$/i.test(v.lang));
@@ -118,13 +118,10 @@ function speak(msg){
  u.onend=()=>{if(token===captionToken)releaseSpoken()};
  synth.speak(u);
 }
-$('voice').onchange=()=>{if(!$('voice').checked){synth?.cancel();releaseSpoken()}else if(state==='running')speak(plan[index].name+'. '+plan[index].cue)};
-function scripture(){
- $('verse').hidden=!$('scripture').checked;
- $('verse').textContent=verses[Math.floor(elapsed/60000)%verses.length];
-}
-$('scripture').onchange=scripture;
-
+$('voice').onchange=()=>{
+ if(!$('voice').checked){synth?.cancel();releaseSpoken()}
+ saveListening();updateGains();resetDucking(playback);
+};
 // A single work prescription feeds the timer, music, coach and calorie estimate.
 const profile={
  light:{label:'Light',work:20,rest:40,bpm:90,id:'light'},
@@ -143,7 +140,7 @@ function suggest(work,rest){
  return ratio<.5?'light':ratio>.75?'high':'moderate';
 }
 function coachLabel(){
- $('coachLabel').textContent='Coach & preferences · '+$('instructor').value;
+ $('coachLabel').textContent=$('instructor').value;
  const options=$('coachChoices').children;
  for(let i=0;i<options.length;i++)options[i].setAttribute('aria-pressed',String(i===$('instructor').selectedIndex));
 }
@@ -168,6 +165,7 @@ function go(id){
  el.scrollIntoView({block:'start'});
 }
 function page(id){
+ if(id!=='home'){favoritesVisible(false);if(playback?.preview)pauseAudio(true);pauseVideo()}
  for(const k of ['home','builder','challenges'])$(k).hidden=k!==id;
  stopPreview();
  if(id==='home')$('settings').scrollIntoView({block:'start'});
@@ -218,19 +216,21 @@ function updateEnergy(force=false){
  if(!force&&key===lastEnergy)return;
  lastEnergy=key;
  const burned=energyAt(sec),end=energyAt(total);
- $('nowLabel').textContent=finished?'Active calories':'Burned so far';
- $('finishLabel').textContent=finished?'Total incl. rest':'Projected finish';
+ $('nowLabel').textContent=finished?'Active Calories':'Burned So Far';
+ $('finishLabel').textContent=finished?'Total Incl. Rest':'Projected Finish';
  $('burned').textContent=kg?kcal(burned.active):'—';
  $('forecast').textContent=kg?kcal(finished?burned.gross:end.active):'—';
  $('addWeight').hidden=!!kg||largeBox===$('session');
  $('energyHint').textContent=!kg?'Weight is optional.':finished?'Estimated kcal. Total includes resting energy for the elapsed workout.':'Estimated active kcal above rest';
  $('recap').hidden=!finished;
  if(finished){
-  $('summaryTitle').textContent=early?'Workout ended early':'Workout complete';
+  $('summaryTitle').textContent=early?'Workout Ended Early':'Workout Complete';
   $('summaryDetails').textContent=fmt(Math.floor(sec))+' elapsed · '+fmt(Math.floor(burned.work))+' exercise · '+fmt(Math.floor(sec)-Math.floor(burned.work))+' warm-up, recovery & cool-down';
  }
  $('weightNote').textContent=(!kg&&($('mass').value||$('mass').validity.badInput))?'Enter a valid positive weight in the selected unit.':'Weight stays on this page and isn’t saved.';
- $('weightLabel').textContent=kg?'Calorie estimates on · Edit weight':'Add weight for calorie estimates';
+ $('weightLabel').textContent=kg?'On':'Add Weight';
+ $('energy').hidden=!kg;
+ $('session').classList.toggle('isReady',state==='ready');
  showFilmEnergy();
 }
 $('mass').oninput=$('filmEffort').onchange=()=>updateEnergy(true);
@@ -250,7 +250,7 @@ function showFilmEnergy(){
  const finish=v.seconds+(v.ended?0:Math.max(0,v.duration-v.node.currentTime)/(v.node.playbackRate||1));
  $('vNow').textContent=kg?kcal(v.seconds*factor):'—';
  $('vEnd').textContent=kg?kcal(finish*factor):'—';
- $('vEndLabel').textContent=v.ended?'Final active':'Projected finish';
+ $('vEndLabel').textContent=v.ended?'Final Active':'Projected Finish';
  $('vidNote').textContent=kg?'Estimated active calories for the video only · '+fmt(Math.floor(v.seconds))+' tracked':'Add your weight under Workout to see estimates.';
 }
 function attachFilm(node,id){
@@ -277,11 +277,11 @@ function attachFilm(node,id){
   if(captionsOn)videoFrame=node.requestVideoFrameCallback(frame);
  }
  function watch(){
-  if(id==='rebound'&&captionsOn&&videoFrame===null&&node.requestVideoFrameCallback)
+  if(captionsOn&&videoFrame===null&&node.requestVideoFrameCallback)
    videoFrame=node.requestVideoFrameCallback(frame);
  }
  v.watch=watch;
- node.onplaying=()=>{sample();watch()};
+ node.addEventListener('playing',()=>{sample();watch()});
  node.onseeking=()=>{v.mark=null};node.onseeked=sample;
  node.onwaiting=()=>{sample();v.mark=null};
  node.onended=()=>{v.ended=true;sample();v.mark=null};
@@ -307,19 +307,48 @@ let appliedOptions=null,quickTime=['15','00'],draftSource=null,liveFavorite=null
 let editors=[],editBackup=null;
 const bpmFor=r=>Number.isInteger(r.bpm)&&r.bpm>=70&&r.bpm<=160?r.bpm:profile[levelOf(r)].bpm;
 const copyRows=rows=>rows.map(r=>({...r,level:levelOf(r),bpm:bpmFor(r)}));
-const normalize=f=>({name:f.name||'',rounds:Number.isInteger(f.rounds)&&f.rounds>=1&&f.rounds<=99?f.rounds:1,edges:f.edges!==false,sound:f.sound||'inherit'});
+const orderOf=f=>Number.isInteger(f.order)&&f.order>0&&f.order<=9999?f.order:null;
+const normalize=f=>({name:f.name||'',order:orderOf(f),rounds:Number.isInteger(f.rounds)&&f.rounds>=1&&f.rounds<=99?f.rounds:1,edges:f.edges!==false,sound:f.sound||'inherit'});
 function customSeconds(rows,opts){return durationOf(rows)*opts.rounds+(opts.edges?120:0)}
-function refreshFavorites(pos=0){
+const sortKey='hr.wellness.favoriteSort.v10';
+let sortMode='name';
+try{const saved=localStorage.getItem(sortKey);if(['name','reverse','order','new','old'].includes(saved))sortMode=saved}catch{}
+const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+function orderedFavorites(){
+ return favorites.map((f,i)=>({f,i})).sort((x,y)=>{
+  if(sortMode==='order'){
+   const diff=(orderOf(x.f)??Infinity)-(orderOf(y.f)??Infinity);
+   if(diff)return diff;
+  }
+  if(sortMode==='old')return x.i-y.i;
+  if(sortMode==='new')return y.i-x.i;
+  return (sortMode==='reverse'?-1:1)*collator.compare(x.f.name.trim(),y.f.name.trim())||x.i-y.i;
+ });
+}
+for(const id of ['quickSort','favSort'])$(id).onchange=()=>{
+ sortMode=$(id).value;
+ try{localStorage.setItem(sortKey,sortMode)}catch{}
+ refreshFavorites(Number($('favorites').value));
+};
+function favoritesVisible(open){
+ $('quickBox').hidden=!open;
+ $('showFav').setAttribute('aria-expanded',String(open));
+}
+$('showFav').onclick=()=>{favoritesVisible($('quickBox').hidden);if(!$('quickBox').hidden&&favorites.length)$('quickFav').focus()};
+function refreshFavorites(pos=null){
+ $('quickSort').value=$('favSort').value=sortMode;
  const picker=$('quickFav');
- $('favBox').hidden=$('quickBox').hidden=!favorites.length;
+ $('favBox').hidden=$('pickFav').hidden=$('sortFavLine').hidden=!favorites.length;
+ $('emptyFav').hidden=!!favorites.length;
+ if(!favorites.length)favoritesVisible(false);
  $('favorites').replaceChildren();picker.replaceChildren();
- picker.add(new Option('Choose a saved workout…',''));
- favorites.forEach((f,i)=>{
-  const text=f.name+' · '+fmt(customSeconds(f.rows,normalize(f)));
+ picker.add(new Option('Choose a Saved Workout…',''));
+ orderedFavorites().forEach(({f,i})=>{
+  const text=(sortMode==='order'&&orderOf(f)?orderOf(f)+' · ':'')+f.name+' · '+fmt(customSeconds(f.rows,normalize(f)));
   $('favorites').add(new Option(text,String(i)));picker.add(new Option(text,String(i)));
  });
- if(favorites.length)$('favorites').selectedIndex=Math.min(pos,favorites.length-1);
- else $('favorites').add(new Option('No favorites yet',''));
+ if(favorites.length){if(pos!=null&&favorites[pos])$('favorites').value=String(pos)}
+ else $('favorites').add(new Option('No Favorites Yet',''));
  $('loadFav').disabled=$('deleteFav').disabled=!favorites.length;
  paintFavorite();
 }
@@ -331,7 +360,7 @@ function paintFavorite(){
 function refillBuild(){
  const s=$('buildSurface').selectedIndex;
  $('buildMove').replaceChildren();
- for(const name of groups[s])$('buildMove').add(new Option(name,name));
+ for(const name of groups[s])$('buildMove').add(new Option(titleName(name),name));
 }
 function setBuildLevel(){
  const p=profile[$('buildEffort').value];
@@ -342,27 +371,29 @@ function showTempo(){
  $('buildTempo').textContent='Set your own timing and beat, or use the effort preset.';
 }
 function draftOptions(){
- return {rounds:$('rounds').valueAsNumber,edges:$('edges').checked,name:$('favName').value.trim(),sound:$('builderSound').value};
+ return {order:$('favOrder').value===''?null:$('favOrder').valueAsNumber,rounds:$('rounds').valueAsNumber,edges:$('edges').checked,name:$('favName').value.trim(),sound:$('builderSound').value};
 }
 function setOptions(opts){
- $('rounds').value=opts.rounds;$('edges').checked=opts.edges;$('favName').value=opts.name;
+ $('favOrder').value=opts.order??'';$('rounds').value=opts.rounds;$('edges').checked=opts.edges;$('favName').value=opts.name;
  $('builderSound').value=opts.sound;if(!$('builderSound').value)$('builderSound').value='inherit';
 }
 function info(){
  const opt=draftOptions(),rows=workingRows(),sum=customSeconds(rows,opt);
  const valid=Number.isInteger(opt.rounds)&&opt.rounds>=1&&opt.rounds<=99;
  const validRows=rows.every(completeRow);
- const bad=!valid||!rows.length||!validRows||sum>5999;
- $('listInfo').textContent=!rows.length?'Add a movement to begin.':!valid?'Choose 1 to 99 whole rounds.':!validRows?'Use whole seconds, 1–600 for work, 0–300 for recovery and 70–160 BPM.':sum>5999?'Reduce rounds or exercise times to fit 99:59.':
+ const badOrder=!$('favOrder').validity.valid;
+ const bad=badOrder||!valid||!rows.length||!validRows||sum>5999;
+ $('listInfo').textContent=badOrder?'Enter a sort number from 1 to 9999 or leave it blank.':!rows.length?'Add a movement to begin.':!valid?'Choose 1 to 99 whole rounds.':!validRows?'Use whole seconds, 1–600 for work, 0–300 for recovery and 70–160 BPM.':sum>5999?'Reduce rounds or exercise times to fit 99:59.':
  fmt(sum)+' total · '+fmt(durationOf(rows))+' × '+opt.rounds+(opt.rounds===1?' round':' rounds')+(opt.edges?' + 02:00 warm-up and cool-down':'');
- $('commitRows').disabled=bad;
+ $('commitRows').disabled=bad||pendingBulk();
+ if(pendingBulk())$('listInfo').textContent='Apply the selected fields or clear them before finishing.';
  $('saveFav').disabled=$('saveCopy').disabled=$('applyList').disabled=bad||!!editBackup;
  $('editAll').disabled=!rows.length;
  return !bad;
 }
 const completeRow=r=>validRow(r)&&levels.includes(r.level)&&Number.isInteger(r.bpm)&&r.bpm>=70&&r.bpm<=160;
 function rowText(r){
- return r.name+' · '+(r.surface?'Rebounder':'Floor')+' · '+profile[r.level].label+' · '+r.work+'s work / '+r.rest+'s recovery · '+bpmFor(r)+' BPM';
+ return titleName(r.name)+' · '+(r.surface?'Rebounder':'Floor')+' · '+profile[r.level].label+' · '+r.work+'s work / '+r.rest+'s recovery · '+bpmFor(r)+' BPM';
 }
 function field(box,title,control,i){
  const label=document.createElement('label');label.textContent=title;
@@ -383,16 +414,16 @@ function editor(li,r,i){
  const a=document.createElement('div'),b=document.createElement('div');a.className='w-grid';b.className='builderTiming';
  panel.append(a);panel.append(b);
  const surf=pickField(a,'Surface',[['0','Floor'],['1','Rebounder']],r.surface,i);
- const move=pickField(a,'Exercise',groups[r.surface].map(n=>[n,n]),r.name,i);
+ const move=pickField(a,'Exercise',groups[r.surface].map(n=>[n,titleName(n)]),r.name,i);
  const level=pickField(b,'Effort',levels.map(n=>[n,profile[n].label]),r.level,i);
  const work=numberField(b,'Work (sec)',r.work,1,600,i);
  const rest=numberField(b,'Recovery (sec)',r.rest,0,300,i);
  const bpm=numberField(b,'Beat (BPM)',r.bpm,70,160,i);
- const preset=document.createElement('button');preset.textContent='Use preset times';panel.append(preset);
- preset.setAttribute('aria-label','Use preset times for exercise '+(i+1));
+ const preset=document.createElement('button');preset.textContent='Use Preset Times';panel.append(preset);
+ preset.setAttribute('aria-label','Use Preset Times for exercise '+(i+1));
  surf.onchange=()=>{
   const keep=move.value,items=groups[Number(surf.value)];
-  move.replaceChildren();items.forEach(n=>move.add(new Option(n,n)));
+  move.replaceChildren();items.forEach(n=>move.add(new Option(titleName(n),n)));
   if(items.includes(keep))move.value=keep;info();
  };
  move.onchange=info;
@@ -404,7 +435,7 @@ function editor(li,r,i){
   before=level.value;info();
  };
  preset.onclick=()=>{const p=profile[level.value];work.value=p.work;rest.value=p.rest;bpm.value=p.bpm;info()};
- editors[i]={surf,move,work,rest,bpm,level};
+ editors[i]={surf,move,work,rest,bpm,level,setLevel:v=>{before=level.value=v}};
 }
 function workingRows(){
  return draft.map((r,i)=>{
@@ -413,6 +444,104 @@ function workingRows(){
    rest:e.rest.value===''&&!e.rest.validity.badInput?0:e.rest.valueAsNumber,bpm:e.bpm.valueAsNumber};
  });
 }
+// The bulk form edits only the visible draft. Saved rows remain unchanged until Save.
+const bulkIds=['allSurface','allMove','allEffort','allWork','allRest','allBpm'];
+const bulkNumbers=[['allWork','work',1,600],['allRest','rest',0,300],['allBpm','bpm',70,160]];
+let lastBulk=null;
+function bulkMoves(){
+ const el=$('allMove'),keep=el.value,s=$('allSurface').value;
+ const replace=$('allReplace');replace.replaceChildren();
+ if(s!==''){
+  for(const n of groups[Number(s)])replace.add(new Option(titleName(n),n));
+  replace.value=s==='1'?'Rebounder march':'March';
+ }
+ el.replaceChildren(new Option('Keep Current',''));
+ for(const n of s===''?Object.keys(cues):groups[Number(s)])el.add(new Option(titleName(n),n));
+ if([...el.options].some(o=>o.value===keep))el.value=keep;
+}
+function pendingBulk(){
+ return editBackup?.which===-1&&bulkIds.some(k=>$(k).value!==''||$(k).validity?.badInput);
+}
+function resetBulk(message=''){
+ for(const id of bulkIds)$(id).value='';
+ $('allPreset').checked=false;bulkMoves();bulkCheck(message);
+}
+function bulkPlan(){
+ const rows=workingRows(),s=$('allSurface').value,name=$('allMove').value,level=$('allEffort').value;
+ const overrides={};
+ for(const [id,key,min,max] of bulkNumbers){
+  const field=$(id),v=field.valueAsNumber;
+  if(field.value===''&&!field.validity.badInput)continue;
+  if(!Number.isInteger(v)||v<min||v>max)return {error:'Enter a whole number from '+min+' to '+max+' for '+({work:'work',rest:'recovery',bpm:'BPM'})[key]+'.'};
+  overrides[key]=v;
+ }
+ let swapped=0,moved=0;const incompatible=new Set();
+ const next=rows.map(row=>{
+  const r={...row};
+  if(s!=='')r.surface=Number(s);
+  if(name){
+   r.name=name;
+   if(!groups[r.surface].includes(name))r.surface=1-r.surface;
+  }
+  if(!groups[r.surface].includes(r.name)){
+   incompatible.add(r.name);r.name=$('allReplace').value;swapped++;
+  }
+  if(r.surface!==row.surface)moved++;
+  if(level){
+   r.level=level;
+   if($('allPreset').checked){
+    const {work,rest,bpm}=profile[level];Object.assign(r,{work,rest,bpm});
+   }
+  }
+  return Object.assign(r,overrides);
+ });
+ let note='';
+ if(swapped)note='Replace '+swapped+(swapped===1?' exercise':' exercises')+' ('+[...incompatible].join(', ')+') with '+$('allReplace').value+'. Compatible moves stay the same. ';
+ if(name&&s===''&&moved)note=moved+(moved===1?' exercise switches':' exercises switch')+' to '+(groups[0].includes(name)?'Floor':'Rebounder')+' for '+name+'. ';
+ const duration=customSeconds(next,draftOptions());
+ if(next.every(completeRow)&&Number.isInteger(duration))note+='New total · '+fmt(duration)+(duration>5999?' (over 99:59)':'');
+ return {rows:next,note,swapped};
+}
+function bulkCheck(message=''){
+ if(editBackup?.which!==-1)return;
+ const p=profile[$('allEffort').value];
+ $('presetLine').hidden=!p;
+ if(!p)$('allPreset').checked=false;
+ else $('presetText').textContent='Also use '+p.work+'s work, '+p.rest+'s recovery and '+p.bpm+' BPM. Typed values take priority.';
+ const pending=pendingBulk(),proposal=bulkPlan();
+ $('replaceLine').hidden=!proposal.swapped;
+ $('bulkHint').textContent=message||proposal.error||(pending?proposal.note:'');
+ $('bulkApply').disabled=!pending||!!proposal.error;
+ $('bulkApply').textContent='Apply to All ('+draft.length+')';
+ $('bulkClear').disabled=!pending;$('bulkUndo').hidden=!lastBulk;
+ info();
+}
+function writeEditors(rows){
+ rows.forEach((r,i)=>{
+  const e=editors[i];
+  e.surf.value=String(r.surface);e.move.replaceChildren();
+  for(const n of groups[r.surface])e.move.add(new Option(titleName(n),n));
+  e.move.value=r.name;e.setLevel(r.level);
+  for(const k of ['work','rest','bpm'])e[k].value=Number.isFinite(r[k])?r[k]:'';
+ });
+}
+for(const id of bulkIds){
+ const check=()=>{if(id==='allSurface')bulkMoves();bulkCheck()};
+ $(id).onchange=check;if($(id).tagName==='INPUT')$(id).oninput=check;
+}
+$('allReplace').onchange=$('allPreset').onchange=()=>bulkCheck();
+$('bulkClear').onclick=()=>resetBulk();
+$('bulkApply').onclick=()=>{
+ if(!pendingBulk())return;
+ const proposal=bulkPlan();if(proposal.error){bulkCheck();return}
+ lastBulk=workingRows();writeEditors(proposal.rows);resetBulk('Applied to '+draft.length+(draft.length===1?' exercise.':' exercises.')+' Review below, then choose Done Editing.');
+};
+$('bulkUndo').onclick=()=>{
+ if(!lastBulk)return;
+ writeEditors(lastBulk);lastBulk=null;resetBulk('Restored the rows from before the last change.');
+};
+$('sequence').addEventListener('input',()=>{if(pendingBulk())bulkCheck()});
+$('sequence').addEventListener('change',()=>{if(pendingBulk())bulkCheck()});
 function editRows(which){
  if(!draft.length||editBackup)return;
  editBackup={which,opts:draftOptions()};renderDraft();
@@ -420,11 +549,12 @@ function editRows(which){
 }
 function renderDraft(){
  const seq=$('sequence'),editing=!!editBackup;seq.replaceChildren();editors=[];$('buildNote').textContent='';
+ lastBulk=null;$('bulk').hidden=editBackup?.which!==-1;
  $('editTip').hidden=$('editTools').hidden=!editing;
  $('editAll').hidden=$('saveActions').hidden=$('composeBox').hidden=editing;
  $('favBox').hidden=editing||!favorites.length;
- $('seqTitle').textContent=editing?'Edit your sequence':'Your sequence';
- $('saveFav').textContent=draftSource?'Update favorite':'Save favorite';
+ $('seqTitle').textContent=editing?'Edit Your Sequence':'Your Sequence';
+ $('saveFav').textContent=draftSource?'Update Favorite':'Save Favorite';
  $('saveCopy').hidden=!draftSource;
  draft.forEach((r,i)=>{
   const li=document.createElement('li');seq.append(li);
@@ -445,6 +575,7 @@ function renderDraft(){
    li.append(button);
   }
  });
+ if(!$('bulk').hidden)resetBulk();
  info();
 }
 $('editAll').onclick=()=>editRows(-1);
@@ -453,9 +584,9 @@ $('cancelEdit').onclick=()=>{
  setOptions(editBackup.opts);editBackup=null;renderDraft();go('seqTitle');
 };
 $('commitRows').onclick=()=>{
- if(!editBackup||!info())return;
+ if(!editBackup||pendingBulk()||!info())return;
  draft=workingRows();editBackup=null;renderDraft();go('seqTitle');
- $('buildNote').textContent='Edits applied. Use this sequence now or save it to favorites.';
+ $('buildNote').textContent='Edits applied. Use This Sequence now or save it to favorites.';
 };
 function loadDraft(rows,opts,source=null){
  draft=copyRows(rows);editBackup=null;draftSource=source;
@@ -465,7 +596,7 @@ function openBuilder(edit){
  if(locked())return;
  if(edit&&applied.length){
   loadDraft(applied,appliedOptions,liveFavorite);
-  if(liveFavorite)$('favorites').selectedIndex=favorites.indexOf(liveFavorite);
+  if(liveFavorite)$('favorites').value=String(favorites.indexOf(liveFavorite));
  }
  if(!draft.length){$('buildEffort').value=effort;setBuildLevel()}
  page('builder');
@@ -491,7 +622,7 @@ $('quickFav').onchange=()=>{
  if(locked()||$('quickFav').value===''){paintFavorite();return}
  const idx=Number($('quickFav').value),f=favorites[idx];if(!f)return;
  if(activate(f.rows,f,f,false)){
-  $('favorites').selectedIndex=idx;
+  $('favorites').value=String(idx);favoritesVisible(false);
   $('outline').open=false;go('session');
  }else $('favStatus').textContent='Open this favorite in the builder and shorten it to 99:59 or less.';
 };
@@ -507,7 +638,7 @@ $('addMove').onclick=()=>{
 };
 $('buildSurface').onchange=refillBuild;
 $('buildEffort').onchange=setBuildLevel;
-$('rounds').oninput=$('edges').onchange=info;
+$('favOrder').oninput=$('rounds').oninput=$('edges').onchange=()=>pendingBulk()?bulkCheck():info();
 $('emptyList').onclick=()=>{
  if(draft.length&&!confirm('Clear the current draft and start a new workout? Saved favorites will stay available.'))return;
  loadDraft([],{});go('favName');
@@ -530,16 +661,16 @@ function saveDraft(asCopy){
  favorites[idx]=saved;draftSource=saved;$('favName').value=opts.name;
  const kept=persist();
  refreshFavorites(idx);renderDraft();activate(saved.rows,saved,saved,false);
- $('buildNote').textContent=kept?'Saved and loaded in Today’s workout. Return to start, or keep editing.':'Loaded for this visit. Browser storage is unavailable.';
+ $('buildNote').textContent=kept?'Saved and loaded in Today’s Workout. Return to start, or keep editing.':'Loaded for this visit. Browser storage is unavailable.';
 }
 $('saveFav').onclick=()=>saveDraft(false);
 $('saveCopy').onclick=()=>saveDraft(true);
 $('loadFav').onclick=()=>{
- const f=favorites[$('favorites').selectedIndex];if(!f)return;
+ const f=favorites[Number($('favorites').value)];if(!f)return;
  loadDraft(f.rows,f,f);editRows(-1);
 };
 $('deleteFav').onclick=()=>{
- const i=$('favorites').selectedIndex,removed=favorites[i];
+ const i=Number($('favorites').value),removed=favorites[i];
  if(removed&&confirm('Remove the saved favorite “'+removed.name+'”?')){
   if(removed===draftSource)draftSource=null;
   if(removed===liveFavorite)liveFavorite=null;
@@ -550,7 +681,7 @@ $('deleteFav').onclick=()=>{
 const cycle=['Legs & glutes','Aerobic','Core & waist','Arms & back','Rebounding','Full body','Rest'];
 function dayView(){
  const length=Number($('program').value),d=challenge[length],finished=d>=length;
- $('dayInfo').textContent=finished?'Program complete!':('Day '+(d+1)+' of '+length+' · '+cycle[d%7]);
+ $('dayInfo').textContent=finished?'Program complete!':('Day '+(d+1)+' of '+length+' · '+titleName(cycle[d%7]));
  $('daysBar').max=length;$('daysBar').value=d;
  $('chooseDay').hidden=finished||cycle[d%7]==='Rest';$('chooseDay').disabled=locked();
  $('markDay').disabled=finished;$('undoDay').disabled=!d;
@@ -582,9 +713,9 @@ function setOutline(rows,mixed,edge){
  const list=$('intervalList');list.replaceChildren();
  const line=txt=>{const li=document.createElement('li');li.textContent=txt;list.append(li)};
  const rounds=mixed?appliedOptions.rounds:1;
- $('outlineLabel').textContent=mixed?'Your sequence · '+rounds+(rounds===1?' round':' rounds'):'View workout order';
+ $('outlineLabel').textContent=mixed?'Your Sequence · '+rounds+(rounds===1?' round':' rounds'):'View Workout Order';
  $('outline').hidden=!plan.length;
- if(edge)line(fmt(edge)+' · Warm-up');
+ if(edge)line(fmt(edge)+' · Warm-Up');
  if(mixed){
   rows.forEach(r=>line(rowText(r)));
   if(rounds>1)line('Repeat exercises for '+rounds+' rounds in total.');
@@ -592,13 +723,13 @@ function setOutline(rows,mixed,edge){
   for(let i=0;i<plan.length;i++){
    const s=plan[i];if(s.kind!=='work')continue;
    const r=plan[i+1];
-   line(s.name+' · '+s.n+'s work'+(r?.kind==='recovery'?' / '+r.n+'s recovery':''));
+   line(titleName(s.name)+' · '+s.n+'s work'+(r?.kind==='recovery'?' / '+r.n+'s recovery':''));
   }
  }
- if(edge)line(fmt(edge)+' · Cool-down');
+ if(edge)line(fmt(edge)+' · Cool-Down');
 }
 function build(){
- stopPreview();early=false;switching=false;
+ stopPreview();if(playback?.preview)pauseAudio(true);early=false;switching=false;
  const mixed=isCustom(),level=profile[effort],name=$('routine').value;
  $('session').classList.toggle('hasCustom',mixed);
  $('standardSetup').hidden=mixed;$('customSetup').hidden=!mixed;
@@ -613,12 +744,15 @@ function build(){
  total=mins*60+sec;plan=[];index=0;elapsed=0;last=-1;walk=0;
  const bad=!Number.isInteger(mins)||!Number.isInteger(sec)||mins<0||mins>99||sec<0||sec>59;
  $('start').disabled=bad||total===0;
- $('planTitle').textContent=mixed&&appliedOptions.name?custom+' · '+appliedOptions.name:name;
- $('start').textContent='Start workout';
- presets.forEach(b=>b.setAttribute('aria-pressed',String(!mixed&&Number(b.dataset.min)*60===total)));
+ $('timeError').hidden=!$('start').disabled||mixed;
+ $('timeError').textContent=bad?'Use whole minutes (0–99) and seconds (0–59).':total===0?'Enter at least one second.':'';
+ for(const id of ['minutes','seconds'])$(id).setAttribute('aria-invalid',String(!$(id).validity.valid));
+ if(appliedOptions)$('routine').querySelector('option[value="Custom Workout"]').textContent=appliedOptions.name||custom;
+ $('planTitle').textContent=mixed&&appliedOptions.name?custom+' · '+appliedOptions.name:titleName(name);
+ $('start').textContent='Start Workout';
  refreshMusicPlan();
  if($('start').disabled){
-  total=0;$('phaseDetail').textContent='';$('phase').textContent='READY';$('movement').textContent=bad?'Check duration':'Set a duration';$('clock').textContent='00:00';
+  total=0;$('phaseDetail').textContent='';$('phase').textContent='Ready';$('movement').textContent=bad?'Check Duration':'Set a Duration';$('clock').textContent='00:00';
   $('instruction').textContent=bad?'Use whole minutes from 0 to 99 and seconds from 0 to 59.':'Enter minutes or seconds. A blank field counts as zero.';
   $('status').textContent='00:00 / 00:00';$('next').textContent='';$('remaining').textContent='';$('progress').value=0;
   $('planStats').textContent='00:00';$('outline').hidden=true;updateEnergy(true);paintCaptions();motion();return;
@@ -648,7 +782,7 @@ function build(){
   left-=span;
  }
  add('cool-down','Cool-down',mat?'Slow your bounce gradually.':'Slow your steps and relax your shoulders.',edge);
- setOutline(rows,mixed,edge);update();motion();updateEnergy(true);
+ setOutline(rows,mixed,edge);showSound();update();motion();updateEnergy(true);
 }
 
 function update(){
@@ -657,14 +791,14 @@ function update(){
  if(key!==last){
   if(last===-1||String(last).split('-').pop()!==String(index))walk=0;
   paint();
-  $('phase').textContent=state==='ready'?'READY':finished?'FINISHED':state==='paused'?'PAUSED':s.kind.toUpperCase();
-  $('phaseDetail').textContent=!finished&&!switching&&s.kind==='work'?' · '+profile[s.level].label.toUpperCase():'';
-  $('movement').textContent=finished?(early?'Workout ended':'Workout complete'):switching?(s.mat?'Switch to rebounder':'Switch to floor'):s.name;
+  $('phase').textContent=state==='ready'?'Ready':finished?'Finished':state==='paused'?'Paused':titleName(s.kind);
+  $('phaseDetail').textContent=!finished&&!switching&&s.kind==='work'?' · '+profile[s.level].label:'';
+  $('movement').textContent=finished?(early?'Workout Ended':'Workout Complete'):switching?(s.mat?'Switch to Rebounder':'Switch to Floor'):titleName(s.name);
   $('instruction').textContent=finished?'Well done. Take a moment to rest.':switching?'Get into position, then press Resume.':s.cue;
-  $('next').textContent=finished?'':next?'Up next · '+(s.mat!==next.mat?(next.mat?'Rebounder · ':'Floor · '):'')+next.name+' · '+fmt(next.n):'Final interval';
+  $('next').textContent=finished?'':next?'Up Next · '+(s.mat!==next.mat?(next.mat?'Rebounder · ':'Floor · '):'')+titleName(next.name)+' · '+fmt(next.n):'Final Interval';
   $('previewNote').textContent=state==='running'?'Pause your workout to play a demo.':'';
   if(state==='running')speak(s.name+'. '+s.cue);
-  if(finished)speak(early?'Workout ended. Well done.':'Workout complete. Well done.');
+  if(finished)speak(early?'Workout Ended. Well done.':'Workout Complete. Well done.');
   last=key;
  }
  $('clock').textContent=fmt(finished?0:s.end-seconds);
@@ -674,19 +808,20 @@ function update(){
 }
 function lock(on){
  $('preview').disabled=on;$('end').disabled=!on;dayView();
- presets.forEach(b=>b.disabled=on);settings.forEach(e=>e.disabled=on);
+ settings.forEach(e=>e.disabled=on);
  $('start').disabled=on;$('start').hidden=on;$('pause').disabled=!on;
  $('end').hidden=$('pause').hidden=!on;
  $('pause').textContent='Pause';
- if(state==='done')$('start').textContent='Start again';
+ if(state==='done')$('start').textContent='Start Again';
 }
 function finish(endedEarly){
+ unmountMix();
  clearInterval(timer);stopPreview();early=endedEarly;switching=false;state='done';
  pauseAudio(true);lock(false);motion();update();updateEnergy(true);
 }
 function tick(){
  if(state!=='running')return;
- elapsed=Math.min(total*1000,performance.now()-origin);
+ elapsed=Math.min(total*1000,sessionTime());
  while(index<plan.length-1&&elapsed>=plan[index].end*1000){
   const old=plan[index++];if(old.mat!==plan[index].mat){
    elapsed=old.end*1000;clearInterval(timer);state='paused';switching=true;
@@ -698,17 +833,17 @@ function tick(){
  update();
 }
 function run(){
- switching=false;pauseVideo();stopPreview();
- state='running';origin=performance.now()-elapsed;lock(true);tick();
+ switching=false;synth?.cancel();pauseVideo();stopPreview();mountMix();
+ state='running';origin=performance.now()-elapsed;lock(true);playAudio();tick();
  if(state!=='running')return;
- playAudio();motion();timer=setInterval(tick,100);
+ motion();timer=setInterval(tick,60);
 }
 $('start').onclick=()=>{
  if(locked())return;
- if(audioNode()?.paused)audioNode().currentTime=0;
+ pauseAudio(true);muted=false;rotation=nextRotation;
  state='ready';build();
  if(!plan.length)return;
- $('outline').open=false;run();go('session');
+ favoritesVisible(false);$('outline').open=false;run();advanceReadingStart();go('session');
 };
 $('pause').onclick=()=>{
  if(state==='paused'){run();return}
@@ -721,9 +856,9 @@ $('end').onclick=()=>{
  if(state==='running')tick();
  if(locked())finish(true);
 };
-$('reset').onclick=()=>{clearInterval(timer);synth?.cancel();pauseAudio(true);state='ready';lock(false);build()};
+$('reset').onclick=()=>{unmountMix();rotation=nextRotation;clearInterval(timer);synth?.cancel();pauseAudio(true);state='ready';lock(false);build()};
 $('routine').onchange=()=>{
- if(!isCustom()&&lastRoutine===custom)restoreTime();
+ favoritesVisible(false);if(!isCustom()&&lastRoutine===custom)restoreTime();
  programDay=null;state='ready';$('outline').open=isCustom();
  if(isCustom())adoptSound(appliedOptions.sound);else leaveFavorite();build();
 };
@@ -740,13 +875,13 @@ const youtubeChoices=group=>group.ids.map((id,i)=>({id,title:group.name+' '+(i+1
 const catalog={
  praise:[
   {id:'rebound',title:'Rejoice & Rebound',type:'video',info:'Rebounder · 4:00',captions:true},
-  {id:'joy',title:'Move with Joy',type:'video',info:'Floor · 2:00'},
-  {id:'walk',title:'Strength for Today',type:'video',info:'Floor · 2:00'}
+  {id:'joy',title:'Move with Joy',type:'video',info:'Floor · 2:00',captions:true},
+  {id:'walk',title:'Strength for Today',type:'video',info:'Floor · 2:00',captions:true}
  ],
  pace:[
-  {id:'light',title:'Light walk',bpm:90},
-  {id:'medium',title:'Moderate walk',bpm:110},
-  {id:'fast',title:'Fast walk',bpm:130},
+  {id:'light',title:'Light Walk',bpm:90},
+  {id:'medium',title:'Moderate Walk',bpm:110},
+  {id:'fast',title:'Fast Walk',bpm:130},
   {id:'run',title:'Running',bpm:160}
  ],
  originals:[
@@ -757,291 +892,626 @@ const catalog={
  dance:youtubeChoices(tracks[1])
 };
 
-// A local track can be queued before starting, or loaded for an immediate preview.
-let media=null,loaded=null,mode='auto',beatFrame=null,previousBeat=-1,match=true;
-const selected=()=>catalog[collection.value][track.selectedIndex];
-const audioNode=()=>media?.tagName==='AUDIO'?media:null;
-const paceNow=()=>locked()?(plan[index]?.bpm||90):plannedBpm();
+// A selection always identifies the soundtrack. Browsing videos never changes it.
 const localAudio=[...catalog.pace,...catalog.originals];
 const byTrack=id=>localAudio.find(x=>x.id===id);
 const plannedBpm=()=>isCustom()&&applied.length?bpmFor(applied[0]):profile[effort].bpm;
-const nearestBeat=bpm=>catalog.pace.slice(0,3).reduce((a,b)=>Math.abs(b.bpm-bpm)<Math.abs(a.bpm-bpm)?b:a);
+const nearestBeat=bpm=>catalog.pace.reduce((a,b)=>Math.abs(b.bpm-bpm)<Math.abs(a.bpm-bpm)?b:a);
 const multiEffort=()=>isCustom()&&applied.some(r=>bpmFor(r)!==plannedBpm());
 const soundtrackKey='hr.wellness.favoriteSound.v9';
-const soundOptions=[['auto','Match each exercise'],['mix','Studio mix · both tracks'],['original','Strength for Today'],['rejoice','Rejoice & Rebound'],['silent','No music']];
+const streams=[...catalog.christian,...catalog.dance];
+const streamFor=(id=mode)=>streams.find(t=>t.id===id);
+const soundOptions=[['auto','Auto · Match Each Exercise'],['mix','Studio Mix · Both Originals'],
+ ...localAudio.map(t=>[t.id,t.title+' · '+t.bpm+' BPM']),...streams.map(t=>[t.id,t.title]),['silent','No Music']];
 const validSound=item=>soundOptions.some(([key])=>key===item);
-let queued=null,sharedChoice='auto',followingGroup=false;
+let mode='auto',match=true,sharedChoice='auto',followingGroup=false,muted=false;
+const preferencesKey='hr.wellness.listening.v10';
+const verseStartKey='hr.wellness.verseStart.v10';
+let rotation=0,nextRotation=0;
+try{
+ const offset=Number(localStorage.getItem(verseStartKey));
+ if(Number.isInteger(offset)&&offset>=0&&offset<readings.length)rotation=nextRotation=offset;
+}catch{}
+function advanceReadingStart(){
+ if($('scripture').value==='off'||!currentScore().verses.length)return;
+ nextRotation=(rotation+1)%readings.length;
+ try{localStorage.setItem(verseStartKey,String(nextRotation))}catch{}
+}
+function saveListening(){
+ try{localStorage.setItem(preferencesKey,JSON.stringify({coach:$('voice').checked,scripture:$('scripture').value,spacing:$('spacing').value}))}catch{}
+}
 function initMusicOptions(){
- try{const pref=localStorage.getItem(soundtrackKey);if(validSound(pref))sharedChoice=pref}catch{}
- $('builderSound').add(new Option('Follow favorites','inherit'));
- for(const [key,label] of soundOptions){
-  $('groupSound').add(new Option(label,key));$('builderSound').add(new Option(label,key));
+ try{
+  const pref=localStorage.getItem(soundtrackKey);if(validSound(pref))sharedChoice=pref;
+  const prefs=JSON.parse(localStorage.getItem(preferencesKey)||'{}');
+  if(typeof prefs.coach==='boolean')$('voice').checked=prefs.coach;
+  if(['read','show','off'].includes(prefs.scripture))$('scripture').value=prefs.scripture;
+  if(['24','48','96'].includes(prefs.spacing))$('spacing').value=prefs.spacing;
+ }catch{}
+ $('builderSound').add(new Option('Use Favorites Default','inherit'));
+ for(const id of ['sound','groupSound','builderSound']){
+  const options=$(id);
+  for(const [title,keys] of [['',['auto']],['Walking & Running',['light','medium','fast','run']],['Studio Originals',['original','rejoice','mix']],['YouTube Mixes',streams.map(t=>t.id)],['',['silent']]]){
+   const group=title?document.createElement('optgroup'):options;
+   if(title){group.label=title;options.append(group)}
+   for(const key of keys)group.append(new Option(soundOptions.find(x=>x[0]===key)[1],key));
+  }
  }
  $('groupSound').value=sharedChoice;
 }
+function selection(){
+ if(mode==='auto')return nearestBeat(plannedBpm());
+ if(mode==='mix')return catalog.originals[0];
+ return byTrack(mode)||streamFor()||{title:'No Music'};
+}
 function showSound(){
- const s=$('sound');
- s.replaceChildren();
- const pace=multiEffort()?'by exercise':plannedBpm()+' BPM';
- for(const [key,label] of soundOptions)s.add(new Option(key==='auto'?'Match effort · '+pace:label,key));
- if(mode==='chosen'&&loaded)s.add(new Option(loaded.title+(loaded.bpm&&match?' · matched':''),'chosen'));
- if(mode==='queued'&&queued)s.add(new Option(queued.title+(match?' · matched':''),'queued'));
- s.add(new Option('More music & videos…','choose'));s.value=mode;
- const video=mode==='chosen'&&loaded?.type;
- $('musicPlan').textContent=video?'Video selected. Press Play under Workout Music.':
-  mode==='silent'?'Music off. The visual beat still follows your pace.':
-  (followingGroup?'Favorites · ':'')+'Starts with workout'+(match?' · '+(multiEffort()?'follows each exercise':plannedBpm()+' BPM during work'):' · original tempo');
+ const p=selection(),silent=mode==='silent',yt=!!streamFor(),preview=playback?.preview;
+ $('sound').value=mode;$('syncBeat').checked=match;
+ $('verseVolume').disabled=$('scripture').value!=='read';
+ $('musicVolume').disabled=silent||yt;
+ $('toMix').hidden=!yt;
+ $('spacing').disabled=$('scripture').value==='off';
+ $('syncControl').hidden=mode==='auto'||silent||yt;
+ $('listen').hidden=locked()||silent||yt;
+ $('listen').textContent=preview?'■ Stop':'▶ Preview';
+ $('listen').setAttribute('aria-label',preview?'Stop Preview':'Preview Soundtrack');
+ const ease=plan.some(r=>r.kind!=='work')&&plannedBpm()!==90;
+ const tempo=multiEffort()?'BPM changes with each exercise.':plannedBpm()+' BPM for work.'+(ease?' 90 BPM for easier intervals.':'');
+ $('musicPlan').textContent=(followingGroup?'Favorites default. ':'')+
+  (yt?'Press Play in YouTube. The workout keeps its own pace.':silent?'Music off. Instructions and Scripture use their own controls.':
+  (locked()?'':preview?(match?'Preview at '+plannedBpm()+' BPM. ':'Preview. '): 'Starts with your workout. ')+(match?(preview?'':tempo):'Fixed at '+p.bpm+' BPM.'));
+ $('musicStatus').textContent=audioIssue;
+ const desc=yt?'YouTube':silent?'No Music':mode==='auto'?'Auto':mode==='mix'?'Mix':p.bpm+' BPM';
+ $('soundLabel').textContent=preview?'Preview':desc+' · '+(({read:'Voice',show:'Text',off:'Off'})[$('scripture').value]);
 }
-function setSound(choice,follow=false){
- followingGroup=follow;
- unload();queued=null;mode=validSound(choice)?choice:'auto';match=mode!=='silent';
- const item=mode==='mix'?catalog.originals[0]:byTrack(mode);
- if(mode!=='silent'){
-  collection.value=item?'originals':'pace';
-  refresh(item?.id||nearestBeat(plannedBpm()).id);$('syncBeat').checked=true;
+function refreshMusicPlan(){
+ if(videoSession&&!$('trackFilm').checked)$('filmEffort').value=plannedLevel();
+ score=null;showSound();soundPhase();
+}
+let lastStudio='auto';
+function unmountMix(){
+ $('mixFrame').replaceChildren();$('mixDeck').hidden=true;
+}
+function mountMix(){
+ const item=streamFor();
+ if(!item){unmountMix();return}
+ if($('mixFrame').firstElementChild?.dataset.id===item.id)return;
+ pauseVideo();
+ const node=document.createElement('iframe');
+ node.dataset.id=item.id;node.title=item.title;
+ node.referrerPolicy='strict-origin-when-cross-origin';
+ node.allow='encrypted-media; picture-in-picture; fullscreen';node.allowFullscreen=true;
+ node.src='https://www.youtube-nocookie.com/embed/'+item.id;
+ $('mixName').textContent=item.title;
+ $('mixLink').href='https://www.youtube.com/watch?v='+item.id;
+ $('mixFrame').replaceChildren(node);$('mixDeck').hidden=false;
+}
+$('closeMix').onclick=()=>{setSound(lastStudio);go('session')};
+$('toMix').onclick=()=>mountMix();
+function musicIds(id,grid){
+ if(streamFor(id)||id==='silent')return [];
+ if(id==='auto')return [...new Set(grid.marks.map(m=>nearestBeat(m.bpm).id))];
+ return id==='mix'?['original','rejoice']:[id];
+}
+async function swapMusic(p){
+ const token=p.swap=Symbol(),id=mode,track=selection(),grid=makeScore();
+ for(const key of ['verses','first','speech','coach'])grid[key]=p.grid[key];
+ p.mode='loading';audioIssue='';
+ for(const node of p.sources)if(node.isMusic){node.stop();node.disconnect()}
+ try{
+  await Promise.all(musicIds(id,grid).map(async key=>p.audio[key]=await getBuffer(key)));
+  if(playback!==p||p.swap!==token)return;
+  p.position=secondsFor(p);p.mode=id;p.track=track;p.grid=score=grid;
+  scheduleSong(p);
+ }catch{
+  if(playback!==p||p.swap!==token)return;
+  p.mode='silent';audioIssue='Track unavailable. Choose another or retry.';
  }
- showSound();if(state==='running'&&mode!=='silent')playAudio();
+ showSound();soundPhase();
 }
+function setSound(choice,follow=false,followTempo=true){
+ const preview=!!playback?.preview;
+ if(state==='running')tick();
+ const active=state==='running'&&playback?.started&&!preview;
+ if(!active)pauseAudio(true);
+ if(!streamFor())lastStudio=mode;
+ mode=validSound(choice)?choice:'auto';
+ followingGroup=follow;match=mode==='auto'||followTempo;
+ mountMix();
+ if(active)swapMusic(playback);
+ else{
+  muted=false;score=null;
+  if(state==='running')playAudio();
+  else if(preview&&mode!=='silent'&&!streamFor())playAudio(true);
+ }
+ showSound();soundPhase();scripture();
+}
+
 function adoptSound(value){
- const shared=!validSound(value);
- setSound(shared?sharedChoice:value,shared);
+ const shared=!validSound(value);setSound(shared?sharedChoice:value,shared);
 }
 function leaveFavorite(){
  if(followingGroup){followingGroup=false;showSound()}
 }
-function queueTrack(){
- const item=selected();
- if(!item?.bpm||locked())return;
- const sync=$('syncBeat').checked;
- if(loaded?.id===item.id&&mode==='chosen')return;
- if(media&&!media.paused)return;
- unload();queued=item;match=sync;mode='queued';followingGroup=false;
- $('stopMusic').disabled=false;
- showSound();$('mediaNote').textContent='Ready for Start workout. Load selected to preview.';
+
+// Integrate the tempo changes once. The count, poses, phrase onsets, loops and
+// music all use this continuous, invertible map between seconds and beats.
+function atOrBefore(rows,t,key){
+ let lo=0,hi=rows.length;
+ while(lo+1<hi){const mid=(lo+hi)>>1;if(rows[mid][key]<=t)lo=mid;else hi=mid}
+ return rows[lo];
 }
-function ensureSound(){
- if(media)return;
- if(mode==='queued'&&queued){$('syncBeat').checked=match;loadItem(queued,false);return}
- const item=mode==='mix'?catalog.originals[0]:byTrack(mode);
- if(item)loadItem(item,true,mode);
-}
-function nextMix(node){
- if(node!==media||mode!=='mix'||state==='done')return;
- const next=catalog.originals[loaded.id==='original'?1:0];
- loaded=next;node.src=paths[next.id];node.setAttribute('aria-label',next.title);
- node.currentTime=0;node.playbackRate=paceNow()/next.bpm;
- if(collection.value==='originals'){track.value=next.id;previewChoice()}
- soundPhase();
- if(state!=='paused')playAudio();
+function makeScore(preview=false){
+ const track=selection(),fixed=track&&!match?track.bpm:null;
+ const rows=preview||!plan.length?[{n:preview?60:1,bpm:plannedBpm()}]:plan;
+ const marks=[];let time=0,beats=0;
+ for(const row of rows){
+  const bpm=fixed||row.bpm;
+  if(marks.at(-1)?.bpm!==bpm)marks.push({time,beats,bpm});
+  time+=row.n;beats+=row.n*bpm/60;
+ }
+ const beatAt=t=>{const m=atOrBefore(marks,t,'time');return m.beats+(t-m.time)*m.bpm/60};
+ const timeAt=b=>{const m=atOrBefore(marks,b,'beats');return m.time+(b-m.beats)*60/m.bpm};
+ const tempo=t=>atOrBefore(marks,t,'time').bpm;
+ const offset=['auto','light','medium','fast','run','original','rejoice','mix'].indexOf(mode);
+ const first=(rotation+Math.max(0,offset)*3)%readings.length;
+ const gap=preview?20:Number($('spacing').value);
+ const verses=[],coach=[];
+ for(const row of preview?[]:plan){
+  const cue=coaching[row.kind==='work'?row.name:row.kind+Number(row.mat)];
+  if(!cue)continue;
+  let from=row.end-row.n+.045;
+  const parts=[];
+  for(const [offset,duration] of cue){
+   const end=from+duration;
+   if(end>row.end-.05)break;
+   parts.push({offset,duration,from,end});from=end+.2;
+  }
+  if(parts.length)coach.push({coach:true,from:parts[0].from,end:parts.at(-1).end,parts});
+ }
+ let ci=0;
+ for(let beat=4;beat<beats;){
+  const v=readings[(first+verses.length)%readings.length],parts=[];
+  const from=timeAt(beat);
+  let at=from;
+  for(const [text,offset,duration] of v.parts){
+   parts.push({text,offset,duration,from:at,end:at+duration});at+=duration+.19;
+  }
+  const end=parts.at(-1).end;
+  if(end>time)break;
+  while(ci<coach.length&&coach[ci].end+.45<=from)ci++;
+  if(ci<coach.length&&end+.45>coach[ci].from){
+   beat=Math.max(beat+1,Math.ceil(beatAt(coach[ci].end+.46)));continue;
+  }
+  verses.push({v,from,end,parts});
+  beat=Math.max(beat+gap,Math.ceil(beatAt(end+.5)));
+ }
+ const speech=[...coach,...verses].sort((a,b)=>a.from-b.from);
+ return {time,beats,marks,beatAt,timeAt,tempo,verses,coach,speech,first};
 }
 
-function refreshMusicPlan(){
- if(mode==='auto'){
-  const p=nearestBeat(plannedBpm());
-  if(loaded&&loaded.id!==p.id&&!locked()){unload();}
-  if(!$('music').open||collection.value==='pace'){collection.value='pace';refresh(p.id)}
-  match=true;
+let score=null,ctx=null,playback=null,audioIssue='',pulseFrame=null;
+const buffers=new Map();
+const currentScore=()=>playback?.grid||(score??=makeScore());
+function secondsFor(p){
+ if(!p.started)return p.position;
+ return Math.min(p.grid.time,Math.max(p.position,ctx.currentTime-p.zero));
+}
+function sessionTime(){
+ return playback&&!playback.preview?secondsFor(playback)*1000:Math.max(elapsed,performance.now()-origin);
+}
+const nowInSong=()=>playback?secondsFor(playback):state==='running'?sessionTime()/1000:elapsed/1000;
+const currentBeat=()=>currentScore().beatAt(nowInSong());
+function advancePose(n){
+ const natural=n?rate(n):.76;
+ const stride=natural>.64?2:natural>.36?4:8;
+ walk=currentBeat()*Number($('demoRate').value)/stride;
+}
+function verseAt(t,grid=currentScore()){
+ if(!grid.verses.length)return null;
+ return atOrBefore(grid.verses,t,'from');
+}
+function verseSpeaking(){
+ const p=playback;
+ if(!p||!p.read||!p.voice||muted||!+$('verseVolume').value)return false;
+ const t=nowInSong(),v=verseAt(t);
+ return v&&t>=v.from-.09&&t<v.end;
+}
+function scripture(){
+ const preview=!!playback?.preview,t=nowInSong(),grid=currentScore();
+ const active=verseAt(t,grid),v=active?.v||readings[grid.first];
+ const live=state==='running'||preview;
+ const highlight=live&&active?active.parts.findIndex(x=>x.from<=t&&t<x.end):-1;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const speaking=verseSpeaking();
+ if(speaking&&synth?.speaking){synth.cancel();releaseSpoken()}
+ for(const id of ['verse','previewVerse']){
+  const box=$(id);
+  box.hidden=$('scripture').value==='off'||(id==='previewVerse'&&!preview);
+  if(box.hidden)continue;
+  const line=box.children[0],ref=box.children[1];
+  if(box.dataset.ref!==v.ref){
+   box.dataset.ref=v.ref;line.replaceChildren();
+   v.parts.forEach(([text],i)=>{
+    const span=document.createElement('span');span.textContent=(i?' ':'')+text;line.append(span);
+   });
+   ref.textContent=v.ref+' · KJV';
+  }
+  for(let k=0;k<line.children.length;k++)line.children[k].classList.toggle('reading',!reduced&&k===highlight);
+  box.classList.toggle('voiced',!!speaking);
  }
- if(videoSession&&!$('trackFilm').checked)$('filmEffort').value=plannedLevel();
- showSound();soundPhase();
 }
-function pauseVideo(){if(media?.tagName==='VIDEO')media.pause()}
-function clearBeat(){
- cancelAnimationFrame(beatFrame);beatFrame=null;previousBeat=-1;
+
+// Decode on demand, once per recording. The output mixer shares a single
+// context, resumed synchronously from Start, Resume, Preview or Retry.
+function getBuffer(id){
+ if(buffers.has(id))return buffers.get(id);
+ const task=(async()=>{
+  const url=paths[id];
+  const res=await fetch(url);
+  if(!res.ok)throw Error('Audio unavailable');
+  const data=await res.arrayBuffer();
+  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  let decoder=ctx;
+  if(Decoder)try{decoder=new Decoder(2,1,24000)}catch{}
+  const buffer=await decoder.decodeAudioData(data);
+  if(!buffer||!buffer.duration)throw Error('Empty audio');
+  return buffer;
+ })();
+ buffers.set(id,task);task.catch(()=>{if(buffers.get(id)===task)buffers.delete(id)});
+ return task;
+}
+function makeGain(dest,value=1){
+ const gain=ctx.createGain();gain.gain.value=value;gain.connect(dest);return gain;
+}
+function updateGains(){
+ const p=playback;if(!p?.master)return;
+ const t=ctx.currentTime;
+ p.coachGain.gain.setTargetAtTime($('voice').checked?+$('coachVolume').value/100:0,t,.01);
+ p.master.gain.setTargetAtTime(muted?0:1,t,.008);
+ p.music.gain.setTargetAtTime(Number($('musicVolume').value)/100,t,.015);
+ p.narration.gain.setTargetAtTime(Number($('verseVolume').value)/100,t,.015);
+}
+function halt(p){
+ if(!p)return;
+ clearTimeout(p.unlockCheck);clearTimeout(p.timeout);clearInterval(p.watch);
+ if(p.master)p.master.disconnect();
+ for(const node of p.sources){try{node.stop();node.disconnect()}catch{}}
+ p.sources.clear();
+}
+function pauseAudio(clear){
+ const p=playback;playback=null;halt(p);
+ cancelAnimationFrame(pulseFrame);pulseFrame=null;
+ if(clear)audioIssue='';
+ if(state==='running')origin=performance.now()-elapsed;
+ $('previewVerse').hidden=$('beatBar').hidden=$('retryPlay').hidden=true;
  $('beatDots').removeAttribute('data-index');
+ if(clear)$('playing').hidden=true;
+ showSound();
 }
-function pulseBeat(a,bpm){
- if(a===media&&state==='running')beatWords();
- if(media!==a||a.paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const count=Math.floor(a.currentTime*bpm/60)%4;
- if(count!==previousBeat){$('beatDots').dataset.index=String(count);previousBeat=count}
- beatFrame=requestAnimationFrame(()=>pulseBeat(a,bpm));
+function audioFailure(p,msg){
+ if(playback!==p)return;
+ if(!p.preview&&p.started)elapsed=secondsFor(p)*1000;
+ if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'){
+  const previous=ctx;ctx=null;try{previous.close().catch(()=>{})}catch{}
+ }
+ pauseAudio(false);audioIssue=msg;
+ showSound();soundPhase();scripture();
+}
+function sourceFor(p,key,dest){
+ const s=ctx.createBufferSource();s.isMusic=key!=='readings'&&key!=='coaching';s.buffer=p.audio[key];s.connect(dest);p.sources.add(s);
+ s.onended=()=>{p.sources.delete(s);s.disconnect()};
+ return s;
+}
+const trackBeats=t=>t.id==='original'?224:t.id==='rejoice'?448:128;
+// Auto mode uses a native groove at 90, 110, 130 and 160 BPM. At a custom
+// tempo, choose the closest loop. Preserve the beat position through changes.
+function scheduleAuto(p){
+ const g=p.grid,now=secondsFor(p);
+ while(p.nextMark<g.marks.length){
+  const i=p.nextMark,m=g.marks[i],end=g.marks[i+1]?.time??g.time;
+  if(end<=now){p.nextMark++;continue}
+  if(m.time>now+75)break;
+  const start=Math.max(now,m.time),item=nearestBeat(m.bpm),when=p.zero+start;
+  const fade=makeGain(p.duck,0),s=sourceFor(p,item.id,fade);
+  const secondsPerBeat=Math.min(60/item.bpm,s.buffer.duration/128);
+  s.loop=true;s.loopEnd=128*secondsPerBeat;
+  s.playbackRate.value=m.bpm*secondsPerBeat/60;
+  const ramp=Math.min(.015,(end-start)/4);
+  fade.gain.setValueAtTime(0,when);
+  fade.gain.linearRampToValueAtTime(1,when+ramp);
+  fade.gain.setValueAtTime(1,p.zero+end-ramp);
+  fade.gain.linearRampToValueAtTime(0,p.zero+end);
+  s.start(when,(g.beatAt(start)%128)*secondsPerBeat);s.stop(p.zero+end);
+  const cleanup=s.onended;
+  s.onended=()=>{cleanup();fade.disconnect()};
+  p.nextMark++;
+ }
+}
+function scheduleSong(p){
+ if(p.mode==='silent'||streamFor(p.mode))return;
+ if(p.mode==='auto'){p.nextMark=0;scheduleAuto(p);return}
+ const g=p.grid,b=g.beatAt(p.position),mix=p.mode==='mix';
+ let base=mix?Math.floor(b/672)*672:0;
+ let item=p.track;
+ if(mix&&b-base>=224){base+=224;item=byTrack('rejoice')}
+ while(base<g.beats-1e-6){
+  const start=Math.max(p.position,g.timeAt(base)),limit=mix?Math.min(g.time,g.timeAt(base+trackBeats(item))):g.time;
+  if(start>=limit-1e-6)break;
+  const s=sourceFor(p,item.id,p.duck);
+  const duration=trackBeats(item)*60/item.bpm;
+  // Use the musical length, excluding any MP3 padding, for every loop.
+  s.loop=true;s.loopEnd=Math.min(s.buffer.duration,duration);
+  const ratio=duration>s.buffer.duration?s.buffer.duration/duration:1;
+  const relative=ratio/item.bpm;
+  s.playbackRate.setValueAtTime(g.tempo(start)*relative,p.zero+start);
+  for(const mark of g.marks)if(mark.time>start&&mark.time<limit)
+   s.playbackRate.setValueAtTime(mark.bpm*relative,p.zero+mark.time);
+  const offset=(Math.max(0,g.beatAt(start)-base)%trackBeats(item))*60*relative;
+  s.start(p.zero+start,offset);s.stop(p.zero+limit);
+  if(!mix)break;
+  base+=trackBeats(item);item=byTrack(item.id==='original'?'rejoice':'original');
+ }
+}
+function resetDucking(p){
+ if(!p?.started)return;
+ const now=ctx.currentTime;
+ p.duck.gain.cancelScheduledValues(now);
+ p.duck.gain.setValueAtTime(1,now);
+ p.duckNext=0;
+ queueDucking(p);
+}
+function queueDucking(p){
+ if(!p.started)return;
+ const t=secondsFor(p),list=p.grid.speech,level=p.duck.gain;
+ p.duckNext??=0;
+ while(p.duckNext<list.length&&list[p.duckNext].from<t+75){
+  const v=list[p.duckNext++];
+  if(v.coach?(!p.audio.coaching||!$('voice').checked||!+$('coachVolume').value):(!p.voice||!+$('verseVolume').value))continue;
+  if(v.end<=t)continue;
+  const down=Math.max(t,v.from-.13);
+  if(t>=v.from)level.setValueAtTime(.32,p.zero+t);
+  else{
+   level.setValueAtTime(1,p.zero+down);
+   level.linearRampToValueAtTime(.32,p.zero+v.from);
+  }
+  level.setValueAtTime(.32,p.zero+v.end);
+  level.linearRampToValueAtTime(1,p.zero+v.end+.28);
+ }
+}
+function queueReadings(p){
+ if(!p.started)return;
+ queueDucking(p);
+ const t=secondsFor(p),g=p.grid;
+ while(p.next<g.speech.length&&g.speech[p.next].from<t+75){
+  const v=g.speech[p.next++];
+  if(v.coach?!p.audio.coaching:!p.voice)continue;
+  if(v.end<=t)continue;
+  for(const part of v.parts){
+   if(part.end<=t)continue;
+   const from=Math.max(part.from,t),skip=from-part.from;
+   const s=v.coach?sourceFor(p,'coaching',p.coachGain):sourceFor(p,'readings',p.narration);
+   s.playbackRate.value=1;
+   s.start(p.zero+from,part.offset+skip,part.duration-skip);
+  }
+ }
+}
+function watchAudio(p){
+ if(playback!==p||!p.started)return;
+ const t=secondsFor(p);
+ if(p.preview&&t>=p.grid.time){pauseAudio(true);scripture();return}
+ if(ctx.state!=='running'||ctx.currentTime===p.lastTime){
+  if(performance.now()-p.lastWall>1800){
+   audioFailure(p,p.preview?'Preview interrupted. Tap Preview to restart.':'Sound interrupted. Tap Retry Audio.');return;
+  }
+ }else{p.lastTime=ctx.currentTime;p.lastWall=performance.now()}
+ if(p.mode==='auto')scheduleAuto(p);
+ queueReadings(p);
+ if(p.preview){scripture();soundPhase()}
+}
+function pulseAudio(p){
+ if(playback!==p||!p.started)return;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(p.preview)$('beatDots').dataset.index=String(Math.floor(currentBeat())%4);
+  else beatWords();
+  scripture();
+  pulseFrame=requestAnimationFrame(()=>pulseAudio(p));
+ }
+}
+function playAudio(preview=false,previewPosition=0){
+
+ if(preview)pauseVideo();
+ if(playback)pauseAudio(true);
+ audioIssue='';
+ const grid=preview?makeScore(true):currentScore();
+ const p=playback={preview,position:preview?previewPosition:elapsed/1000,grid,mode,track:selection(),
+  sources:new Set(),audio:{},read:$('scripture').value==='read',started:false,next:0};
+ showSound();soundPhase();
+ p.timeout=setTimeout(()=>{
+  if(playback===p&&!p.started){
+   buffers.clear();audioFailure(p,p.preview?'Slow connection. Tap Preview to try again.':'Music is taking too long to load. Tap Retry Audio.');
+  }
+ },10000);
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!ctx||ctx.state==='closed')ctx=new Audio({latencyHint:'interactive'});
+  // Prime playback on the originating tap, before network or decoder work.
+  const resume=ctx.resume();
+  p.unlockCheck=setTimeout(()=>{
+   if(playback===p&&!p.started&&ctx?.state!=='running'){
+    audioFailure(p,p.preview?'Sound is paused by your browser. Tap Preview to enable it.':'Sound is paused by your browser. Tap Retry Audio to enable it.');
+   }
+  },850);
+  const prime=ctx.createBufferSource();
+  prime.buffer=ctx.createBuffer(1,1,ctx.sampleRate);prime.connect(ctx.destination);
+  prime.onended=()=>prime.disconnect();prime.start();
+  const ids=musicIds(mode,grid);
+  const tasks=ids.map(async id=>{p.audio[id]=await getBuffer(id)});
+  if(!preview)tasks.push(getBuffer('coaching').then(b=>p.audio.coaching=b,()=>p.audio.coaching=null));
+  if(p.read)tasks.push(getBuffer('readings').then(b=>{p.voice=p.audio.readings=b},()=>{p.voice=null}));
+  Promise.all([resume,...tasks]).then(()=>{
+   if(playback!==p)return;
+   if(ctx.state!=='running')throw Error('Audio suspended');
+   clearTimeout(p.unlockCheck);clearTimeout(p.timeout);
+   if(p.read&&!p.voice)audioIssue='Readings unavailable. Showing text only.';
+   if(!preview&&!p.audio.coaching)audioIssue+=' Instructions unavailable. Use captions or retry.';
+   p.master=makeGain(ctx.destination,muted?0:1);
+   p.music=makeGain(p.master,Number($('musicVolume').value)/100);
+   p.narration=makeGain(p.master,Number($('verseVolume').value)/100);
+   p.coachGain=makeGain(p.master,$('voice').checked?+$('coachVolume').value/100:0);
+   p.duck=makeGain(p.music);
+   p.zero=ctx.currentTime+.045-p.position;
+   p.lastTime=ctx.currentTime;p.lastWall=performance.now();
+   scheduleSong(p);p.started=true;queueReadings(p);
+   p.watch=setInterval(()=>{try{watchAudio(p)}catch{audioFailure(p,'Sound stopped. Try again.')}},100);
+   showSound();soundPhase();pulseAudio(p);
+  }).catch(()=>audioFailure(p,p.preview?'Audio didn’t load. Tap Preview to try again.':'Audio didn’t load. Tap Retry Audio.'));
+ }catch{audioFailure(p,'Audio unavailable. Open in a browser and retry.')}
 }
 function soundPhase(){
- const a=audioNode();
- $('playing').hidden=!a||!locked();
- if(!a||!loaded)return;
- const bpm=match?paceNow():loaded.bpm,ratio=bpm/loaded.bpm;
- if(Math.abs(a.playbackRate-ratio)>.0001)a.playbackRate=ratio;
- const label=bpm+' BPM'+(match?' · Matched':' · Original');
- $('beatLabel').textContent=loaded.title+' · '+label;
- $('soundStatus').textContent=label;
- $('muteBeat').textContent=a.muted?'Unmute':'Mute';
+ const p=playback,pre=!!p?.preview;
+ $('playing').hidden=!locked();
+ $('beatBar').hidden=!pre;
+ if(!locked()&&!pre)return;
+ const g=currentScore(),t=nowInSong();
+ const item=mode==='auto'?nearestBeat(g.tempo(t)):mode==='mix'?catalog.originals[Number(g.beatAt(t)%672>=224)]:selection();
+ const label=item.title+(streamFor()?' · Workout ':' · ')+g.tempo(t)+' BPM';
+ const status=state==='paused'?'Paused · '+label:audioIssue?audioIssue:
+  p&&!p.started?'Preparing '+item.title+'…':label+(muted?' · Muted':(!+$('musicVolume').value?' · Music volume 0%':'')+(p?.read&&!+$('verseVolume').value?' · Readings 0%':''));
+ const output=$(pre?'beatLabel':'soundStatus');
+ if(output.textContent!==status)output.textContent=status;
+ $('retryPlay').hidden=!audioIssue||state!=='running';
+ $('muteBeat').hidden=!p?.started||pre;
+ $('muteBeat').textContent=(muted?'Unmute':'Mute')+(streamFor()||mode==='silent'?' Voices':'');
 }
-function advancePose(n,now){
- const a=audioNode(),demoSpeed=Number($('demoRate').value);
- const natural=n?rate(n):.76;
- if(a&&!a.paused&&match&&loaded?.bpm){
-  // Use the media playhead to avoid drift. One repetition may span several beats.
-  const stride=natural>.64?2:natural>.36?4:8;
-  walk=(a.currentTime*loaded.bpm/60)*demoSpeed/stride;
- }else if(prev!=null){
-  const multiplier=plan[index]?.kind==='work'?paceNow()/110:1;
-  walk+=Math.min(100,now-prev)/1000*natural*multiplier*demoSpeed;
+$('listen').onclick=()=>{
+ if(locked()||mode==='silent')return;
+ if(playback?.preview){pauseAudio(true);scripture();return}
+ muted=false;playAudio(true);
+};
+$('sound').onchange=()=>setSound($('sound').value);
+$('syncBeat').onchange=()=>setSound(mode,false,$('syncBeat').checked);
+$('groupSound').onchange=()=>{
+ sharedChoice=$('groupSound').value;
+ let saved=false;
+ try{localStorage.setItem(soundtrackKey,sharedChoice);saved=true}catch{}
+ $('groupNote').textContent=(saved?'Saved in this browser. ':'For this visit only. ')+'Applies to workouts saved with “Use Favorites Default”.';
+ if(isCustom()&&followingGroup)setSound(sharedChoice,true);
+};
+$('retryPlay').onclick=()=>{if(state==='running'){tick();if(state==='running'){muted=false;playAudio()}}};
+$('muteBeat').onclick=()=>{muted=!muted;updateGains();soundPhase()};
+for(const key of ['music','verse'])$(key+'Volume').oninput=()=>{
+ $(key+'Level').textContent=$(key+'Volume').value+'%';
+ muted=false;updateGains();if(key==='verse')resetDucking(playback);soundPhase();
+};
+$('scripture').onchange=$('spacing').onchange=()=>{
+ saveListening();
+ const preview=!!playback?.preview;
+ if(state==='running')tick();
+ const pos=preview?secondsFor(playback):0;
+ pauseAudio(true);score=null;
+ if(state==='running'||preview){
+  playAudio(preview,pos);
  }
+ scripture();soundPhase();
+};
+
+// A video has its own player. Opening or closing it never replaces the soundtrack.
+let film=null,filmItem=null;
+const selected=()=>catalog[collection.value][track.selectedIndex];
+function pauseVideo(){
+ if(film?.tagName==='IFRAME')closeFilm();
+ else if(film&&!film.paused)film.pause();
 }
-function pauseAudio(rewind){
- $('retryPlay').hidden=true;
- const a=audioNode();if(!a)return;
- a.pause();if(rewind)a.currentTime=0;
-}
-function playAudio(){
- ensureSound();
- if(mode==='auto'&&!audioNode()){
-  const item=nearestBeat(plannedBpm());
-  loadItem(item,true);
- }
- const a=audioNode();if(!a)return;
- soundPhase();
- function blocked(){
-  if(media===a&&state==='running'){$('retryPlay').hidden=false;$('mediaNote').textContent='Press Play music by the timer to enable audio.'}
- }
- $('retryPlay').hidden=true;try{a.play()?.catch(blocked)}catch{blocked()}
-}
-function unload(){
- $('filmCaptions').hidden=$('retryPlay').hidden=true;
+function closeFilm(){
  if(largeBox===$('theater'))exitLarge();
- videoSession=null;clearBeat();
- const old=media;media=loaded=null;
- if(old&&old.tagName!=='IFRAME'){
-  old.onplay=old.onpause=old.onended=old.onvolumechange=old.onerror=null;
-  old.pause();old.removeAttribute('src');old.load();
- }
+ const old=film;videoSession=film=filmItem=null;
+ if(old&&old.tagName!=='IFRAME'){old.pause();old.removeAttribute('src');old.load()}
  player.replaceChildren();
- for(const id of ['theater','filmBar','vidOpt','vidReadout','beatBar','mixControl','playing'])$(id).hidden=true;
- $('trackFilm').checked=false;$('stopMusic').disabled=true;$('loadMusic').disabled=false;
- $('mediaNote').textContent='';
+ for(const id of ['theater','filmCaptions','vidOpt','vidReadout','stopMusic'])$(id).hidden=true;
+ $('trackFilm').checked=false;$('loadMusic').hidden=false;$('mediaNote').textContent='';
 }
-function stop(){
- followingGroup=false;queued=null;unload();mode='silent';showSound();$('mediaNote').textContent='Music off.';
-}
-function previewChoice(){
+function videoChoice(){
+ closeFilm();
  const item=selected(),link=$('external');
  const published=(window.herbalRancherVideos||[]).find(v=>item.type==='video'&&v.title===item.title);
  const yt=item.type==='youtube'?item.id:published?.id;
  link.hidden=!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt);
  if(!link.hidden)link.href='https://www.youtube.com/watch?v='+yt;
  else link.removeAttribute('href');
- $('syncControl').hidden=!item.bpm;
- $('loadMusic').disabled=loaded?.id===item.id;
- $('musicStatus').textContent=item.type==='video'?'Follow along at the video’s own pace. Playing it pauses the timer.':
-  item.type==='youtube'?'Use the YouTube player for playback. The timer and the mix run independently.':
-  $('syncBeat').checked?'The beat follows each effort and eases to 90 BPM between exercises.':'Keep the original '+item.bpm+' BPM. Audio starts and pauses with the timer.';
+ $('loadMusic').textContent=item.type==='youtube'?'Use Mix in Workout':'▶ Play Video';
+ $('mediaNote').textContent=item.type==='youtube'?'Use this mix, then press Play in YouTube. Your workout continues.':'Includes spoken Scripture and English captions.';
 }
-function refresh(preferred){
+function videoList(preferred){
  const group=collection.value;
- $('selectionLabel').textContent=({praise:'Video',pace:'Beat',originals:'Instrumental',dance:'Mix',christian:'Mix'})[group];
+ $('selectionLabel').textContent=group==='praise'?'Studio Video':'YouTube Mix';
  track.replaceChildren();
- for(const item of catalog[group]){
-  const detail=item.info||(item.bpm?item.bpm+' BPM':'');
-  track.add(new Option(item.title+(detail?' · '+detail:''),item.id));
- }
+ for(const item of catalog[group])track.add(new Option(item.title+(item.info?' · '+item.info:''),item.id));
  if(catalog[group].some(item=>item.id===preferred))track.value=preferred;
- $('syncBeat').checked=selected().id===loaded?.id?match:selected().id!=='run';
- previewChoice();
+ videoChoice();
 }
-function loadItem(item,automatic=false,source=null){
- const sync=automatic||$('syncBeat').checked;
- unload();mode=source||(automatic?'auto':'chosen');loaded=item;match=!!item.bpm&&sync;
- const type=item.type||'audio',node=document.createElement(type==='youtube'?'iframe':type);
- media=node;
+function giveVideoFocus(){
+ unmountMix();
+ if(state==='running')$('pause').onclick();
+ if(playback?.preview)pauseAudio(true);
+ stopPreview();synth?.cancel();
+}
+function openFilm(play){
+ const item=selected();
+ if(item.type==='youtube'){
+  closeFilm();page('home');setSound(item.id);go('mixDeck');return;
+ }
+ closeFilm();filmItem=item;
+ const node=film=document.createElement('video');
  node.setAttribute('aria-label',item.title);
- $('theater').hidden=false;
- if(item.type){$('filmBar').hidden=false;$('filmName').textContent=item.title}
- if(type==='youtube'){
-  node.src='https://www.youtube-nocookie.com/embed/'+item.id;
-  node.title=item.title;node.referrerPolicy='strict-origin-when-cross-origin';
-  node.allow='encrypted-media; picture-in-picture; fullscreen';node.allowFullscreen=true;
-  $('mediaNote').textContent='If the mix won’t play here, open it on YouTube.';
- }else{
-  node.controls=true;node.preload='metadata';node.src=paths[item.id];
-  node.onerror=()=>{if(media===node){
-   $('mediaNote').textContent='This file could not load. Check the Studio media and try again.';
-   $('loadMusic').disabled=false;
-  }};
-  if(type==='video'){
-   attachFilm(node,item.id);filmWords(node,item.id);node.playsInline=true;node.poster=paths['poster'+item.id];
-   if(item.captions){
-    const cc=document.createElement('track');cc.kind='captions';cc.srclang='en';cc.label='English';cc.src=paths.captions;node.append(cc);
-   }
-   node.onplay=()=>{
-    if(media!==node)return;
-    if(videoSession?.ended){videoSession.ended=false;videoSession.seconds=0;videoSession.mark=null;showFilmEnergy()}
-    if(state==='running')$('pause').onclick();
-    stopPreview();synth?.cancel();
-   };
-   $('mediaNote').textContent=item.captions?'English coaching, spoken Scripture and optional captions.':'Instrumental with on-screen coaching and Scripture.';
-  }else{
-   node.loop=mode!=='mix';node.volume=Number($('musicVolume').value)/100;node.preservesPitch=true;
-   $('mixControl').hidden=false;$('beatBar').hidden=false;
-   node.onvolumechange=()=>{
-    if(media!==node)return;
-    const level=Math.round(node.volume*100);$('musicLevel').textContent=level+'%';$('musicVolume').value=level;
-   };
-   node.onplay=()=>{$('retryPlay').hidden=true;clearBeat();pulseBeat(node,loaded.bpm)};
-   node.onpause=clearBeat;node.onended=()=>{clearBeat();if(node===media&&mode==='mix')nextMix(node)};
-   $('mediaNote').textContent='Press Play to listen now, or start your workout.';
-  }
+ $('theater').hidden=$('filmBar').hidden=$('stopMusic').hidden=false;
+ $('filmName').textContent=item.title;$('loadMusic').hidden=true;
+ {
+  node.controls=true;node.preload='metadata';node.playsInline=true;
+  node.poster=paths['poster'+item.id];node.src=paths[item.id];
+  attachFilm(node,item.id);filmWords(node,item.id);
+  const cc=document.createElement('track');
+  cc.kind='captions';cc.srclang='en';cc.label='English';cc.src=paths[item.id==='rebound'?'captions':item.id+'cc'];node.append(cc);
+  node.onerror=()=>{if(film===node){$('mediaNote').textContent='Video unavailable. Check the Studio media and try again.';$('loadMusic').hidden=false}};
+  node.onplaying=()=>{
+   if(film!==node||node.paused)return;
+   if(videoSession?.ended){videoSession.ended=false;videoSession.seconds=0;videoSession.mark=null;showFilmEnergy()}
+   giveVideoFocus();
+  };
  }
  player.append(node);
- $('stopMusic').disabled=false;previewChoice();showSound();soundPhase();
+ if(play&&item.type==='video'){
+  node.play()?.catch(()=>{if(film===node)$('mediaNote').textContent='Press Play in the video to start.'});
+ }
+ $('theater').scrollIntoView({block:'nearest'});
 }
-$('sound').onchange=()=>{
- const choice=$('sound').value;
- if(choice==='choose'){$('sound').value=mode;openPanel('music');return}
- if(validSound(choice))setSound(choice);
-};
-$('groupSound').onchange=()=>{
- sharedChoice=$('groupSound').value;
- let saved=false;
- try{localStorage.setItem(soundtrackKey,sharedChoice);saved=true}catch{}
- $('groupNote').textContent=(saved?'Saved in this browser. ':'For this visit only. ')+'Applies to all workouts set to Follow favorites.';
- if(isCustom()&&followingGroup)setSound(sharedChoice,true);
-};
-$('retryPlay').onclick=()=>{if(state==='running')playAudio()};
-
-$('syncBeat').onchange=()=>{
- const item=selected();
- if(item.bpm&&item.id===loaded?.id){
-  followingGroup=false;
-  match=$('syncBeat').checked;mode='chosen';media.loop=true;showSound();soundPhase();
- }else if(item.bpm)queueTrack();
- previewChoice();
-};
-$('muteBeat').onclick=()=>{if(audioNode()){media.muted=!media.muted;soundPhase()}};
-$('musicVolume').oninput=()=>{
- const n=Number($('musicVolume').value);$('musicLevel').textContent=n+'%';
- if(audioNode())media.volume=n/100;
-};
-collection.onchange=()=>{refresh();queueTrack()};
-track.onchange=()=>{$('syncBeat').checked=selected().id===loaded?.id?match:selected().id!=='run';previewChoice();queueTrack()};
-$('loadMusic').onclick=()=>{
- const item=selected();followingGroup=false;loadItem(item);
- if(item.bpm&&state==='running')playAudio();
- if(item.type)$('theater').scrollIntoView({block:'nearest'});
-};
-$('stopMusic').onclick=stop;
+collection.onchange=()=>videoList();
+track.onchange=videoChoice;
+$('external').onclick=()=>{if(selected().type==='youtube'){setSound(selected().id);unmountMix()}else giveVideoFocus()};
+$('loadMusic').onclick=()=>openFilm(true);
+$('stopMusic').onclick=()=>{closeFilm();videoChoice()};
 function initialSelection(){
  const id=new URLSearchParams(location.search).get('track');
  const key=Object.keys(catalog).find(k=>catalog[k].some(t=>t.id===id));
- collection.value=key||'pace';refresh(id||'medium');
- if(key){loadItem(selected());openPanel('music')}
- else if(location.hash==='#videos'){collection.value='praise';refresh();openPanel('music')}
- else if(['#library','#music'].includes(location.hash))openPanel(location.hash.slice(1));
+ const movie=key&&['praise','christian','dance'].includes(key);
+ collection.value=movie?key:'praise';videoList(id);
+ if(movie){openPanel('videos');if(key==='praise')openFilm(false)}
+ else if(key){setSound(id,false,true);openPanel('music')}
+ else if(['#library','#music','#videos'].includes(location.hash))openPanel(location.hash.slice(1));
 }
 
 let largeBox=null,returnButton=null;
 function setLarge(box,button){
  largeBox=box;returnButton=button;$('addWeight').hidden=true;
  box.classList.add('is-large');document.documentElement.classList.add('studio-wide');
- button.textContent='Exit';button.setAttribute('aria-label','Exit large view');
- button.title='Exit large view';button.focus();
+ button.textContent='Exit';button.setAttribute('aria-label','Exit Large View');
+ button.title='Exit Large View';button.focus();
 }
 function cleanLarge(){
  if(!largeBox)return;
  const b=returnButton;
- if(b===$('stageLarge')){b.innerHTML=expandIcon;b.setAttribute('aria-label','Enlarge workout');b.title='Enlarge workout'}
- else {b.textContent='Full screen';b.setAttribute('aria-label','Full screen');b.title='Full screen'}
+ if(b===$('stageLarge')){b.innerHTML=expandIcon;b.setAttribute('aria-label','Enlarge Workout');b.title='Enlarge Workout'}
+ else {b.textContent='Full Screen';b.setAttribute('aria-label','Full Screen');b.title='Full Screen'}
  largeBox.classList.remove('is-large');document.documentElement.classList.remove('studio-wide');
  largeBox=null;returnButton=null;$('addWeight').hidden=!!kilograms();b.focus({preventScroll:true});
 }
@@ -1074,29 +1544,39 @@ document.addEventListener('keydown',e=>{
  }
 });
 function nav(id){
- for(const key of ['goWorkout','goMusic','goLibrary']){
+ for(const key of ['goWorkout','goMusic','goVideos','goLibrary']){
   if(key===id)$(key).setAttribute('aria-current','location');else $(key).removeAttribute('aria-current');
  }
 }
 function openPanel(id){
+ if(id==='music'){page('home');$('music').open=true;nav('goMusic');go('music');return}
  const lib=id==='library';
  if(lib){
   const item=plan.slice(index).find(s=>s.kind==='work');
   if(item)listSurface(Number(item.mat),item.name);
  }
- $(id).open=true;nav(lib?'goLibrary':'goMusic');
+ $(id).open=true;nav(lib?'goLibrary':'goVideos');
  $(id).scrollIntoView({block:'start'});
 }
-$('goWorkout').onclick=()=>{nav('goWorkout');page('home')};
+$('music').ontoggle=()=>{
+ if($('music').open)nav('goMusic');
+ else{
+  if(playback?.preview){pauseAudio(true);scripture()}
+  if($('goMusic').hasAttribute('aria-current'))nav('goWorkout');
+ }
+};
+$('goWorkout').onclick=()=>{$('music').open=false;nav('goWorkout');page('home')};
 $('goLibrary').onclick=()=>openPanel('library');
 $('goMusic').onclick=()=>openPanel('music');
+$('goVideos').onclick=()=>openPanel('videos');
 $('library').ontoggle=()=>{
  if(!$('library').open)stopPreview();
  nav($('library').open?'goLibrary':'goWorkout');
 };
-$('music').ontoggle=()=>{if(!$('music').open)pauseVideo();nav($('music').open?'goMusic':'goWorkout')};
+$('videos').ontoggle=()=>{if(!$('videos').open)pauseVideo();nav($('videos').open?'goVideos':'goWorkout')};
 $('return').onclick=()=>{stopPreview();page('home');nav('goWorkout')};
-$('backToTimer').onclick=()=>{page('home');nav('goWorkout')};
+$('toTimer').onclick=()=>{$('music').open=false;nav('goWorkout');go('session')};
+$('backToTimer').onclick=()=>{pauseVideo();page('home');nav('goWorkout')};
 
 // Caption content is the coach's actual text. The changing count is visual only.
 let captionToken=0,spokenWords=[],lastBeatKey='',lastCue='',captionsOn=true;
@@ -1118,10 +1598,7 @@ function markSpoken(at){
 function releaseSpoken(){for(const w of spokenWords)w.el.classList.remove('spoken')}
 function beatWords(){
  if(!captionsOn||state!=='running'||!plan[index])return;
- const seg=plan[index],a=audioNode();
- const fromAudio=a&&!a.paused&&!a.ended&&Number.isFinite(a.currentTime)&&loaded?.bpm;
- const seconds=Math.max(0,elapsed/1000-(seg.end-seg.n));
- const beat=fromAudio?a.currentTime*loaded.bpm/60:seconds*seg.bpm/60;
+ const seg=plan[index],beat=currentBeat();
  const pos=Math.floor(beat)%4,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const pattern=seg.kind!=='work'?(seg.mat?'Easy|2|Easy|4':'Left|Right|Left|Right'):
   ['March','Rebounder march','Heel dig'].includes(seg.name)?'Left|Right|Left|Right':
@@ -1146,20 +1623,21 @@ function paintCaptions(){
  if(state==='running')beatWords();
 }
 const filmCues=[[0.027, 1.627, "Warm-up"], [2.679, 5.042, "Keep both feet on the mat."], [6.964, 10.692, "This is the day which the Lord hath made."], [11.25, 14.341, "We will rejoice and be glad in it."], [17.17, 18.77, "Easy march"], [19.821, 22.003, "Lift one foot at a time."], [23.571, 24.087, "Left"], [24.107, 24.623, "Right"], [24.643, 25.159, "Left"], [25.179, 26.779, "Right"], [27.321, 29.321, "Keep your steps small."], [34.312, 35.912, "Heel taps"], [36.964, 38.873, "Tap one heel forward."], [44.464, 46.646, "Come back to the center."], [48.75, 50.35, "One more!"], [51.455, 53.055, "Side steps"], [54.107, 56.471, "Step to one side and back."], [61.607, 63.88, "Stay close to the center."], [64.821, 66.421, "You got this!"], [68.598, 70.19800000000001, "Gentle bounce"], [71.25, 73.523, "Let your shoulders relax."], [75.536, 79.99, "Let every thing that hath breath praise the Lord."], [80.357, 82.084, "Praise ye the Lord."], [85.741, 87.34100000000001, "March in place"], [88.393, 89.993, "March with me."], [92.143, 92.65899999999999, "Left"], [92.679, 93.194, "Right"], [93.214, 93.72999999999999, "Left"], [93.75, 95.35, "Right"], [95.893, 97.493, "Youve got this!"], [102.884, 104.48400000000001, "Heel taps"], [105.536, 107.136, "Alternate heels."], [113.036, 115.854, "Keep a soft bend in your knees."], [117.321, 118.92099999999999, "One more!"], [120.027, 121.627, "Gentle bounce"], [122.679, 125.133, "Let the mat rise under you."], [126.964, 132.237, "I can do all things through Christ which strengtheneth me."], [137.17000000000002, 138.77, "Side steps"], [139.821, 141.64, "Step out and return."], [147.321, 149.412, "Small steps are enough."], [150.536, 152.136, "You got this!"], [154.312, 155.912, "March in place"], [156.964, 158.564, "Find your rhythm."], [160.714, 161.23, "Left"], [161.25, 161.766, "Right"], [161.786, 162.301, "Left"], [162.321, 163.921, "Right"], [164.464, 166.064, "Keep breathing."], [171.45499999999998, 173.055, "Heel taps"], [174.107, 175.707, "Tap and return."], [181.607, 183.334, "One heel at a time."], [185.893, 187.493, "One more!"], [188.598, 190.198, "Easy march"], [191.25, 192.85, "Ease your pace."], [198.75, 200.35, "Relax your arms."], [205.74099999999999, 207.341, "Slow bounce"], [208.393, 210.666, "Make your bounce smaller."], [212.679, 216.679, "O give thanks unto the Lord, for he is good."], [222.88400000000001, 224.484, "Cool-down"], [225.536, 227.136, "Slow to a stop."], [233.036, 235.308, "Take a moment to breathe."]];
+const videoLines={rebound:filmCues,...{"walk": [[4.286, 9.691, "God is our refuge and strength, a very present help in trouble. — Psalm 46:1 KJV"], [17.143, 22.637, "This is the day which the LORD hath made; we will rejoice and be glad in it. — Psalm 118:24 KJV"], [47.143, 51.716, "The LORD is my shepherd; I shall not want. — Psalm 23:1 KJV"], [68.571, 73.783, "I can do all things through Christ which strengtheneth me. — Philippians 4:13 KJV"], [90.0, 95.485, "Serve the LORD with gladness: come before his presence with singing. — Psalm 100:2 KJV"], [107.143, 111.518, "We love him, because he first loved us. — 1 John 4:19 KJV"]], "joy": [[4.286, 6.86, "Rejoice evermore. — 1 Thessalonians 5:16 KJV"], [25.714, 30.837, "Thy word is a lamp unto my feet, and a light unto my path. — Psalm 119:105 KJV"], [47.143, 53.317, "I will bless the LORD at all times: his praise shall continually be in my mouth. — Psalm 34:1 KJV"], [68.571, 73.548, "My help cometh from the LORD, which made heaven and earth. — Psalm 121:2 KJV"], [87.857, 92.823, "Let every thing that hath breath praise the LORD. Praise ye the LORD. — Psalm 150:6 KJV"], [107.143, 109.819, "Pray without ceasing. — 1 Thessalonians 5:17 KJV"]]}};
 function filmWords(node,id,frameTime){
  if(!node)return;
- const show=id==='rebound';
+ const show=!!videoLines[id];
  $('filmCaptions').hidden=!show;
  $('filmText').hidden=!captionsOn;
  if(!show||!captionsOn)return;
  const time=frameTime??(node.currentTime||0);
- const cue=filmCues.find(parts=>parts[0]<=time&&parts[1]>time);
+ const cue=videoLines[id].find(parts=>parts[0]<=time&&parts[1]>time);
  const line=cue?cue[2]:node.ended?'Video complete':node.paused?'Press Play for captions':'♪ Instrumental ♪';
  if($('filmText').textContent!==line)$('filmText').textContent=line;
 }
 function syncCC(){
  for(const id of ['captions','filmCC'])$(id).setAttribute('aria-pressed',String(captionsOn));
- if(videoSession){filmWords(videoSession.node,loaded?.id);videoSession.watch?.()}
+ if(videoSession){filmWords(videoSession.node,filmItem?.id);videoSession.watch?.()}
  paintCaptions();
 }
 $('captions').onclick=$('filmCC').onclick=()=>{

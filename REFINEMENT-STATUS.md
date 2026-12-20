@@ -1,1 +1,0 @@
-Pass 8: replaced 22 objective 5.4 generic questions; archived originals. Counts: {'comprehension': 254, 'analysis': 262, 'application': 454, 'knowledge': 30}. Remaining exact phrase matches: {'5.1': 15, '5.2': 18, '5.5': 22}. Structural validation passed. Browser/Jekyll and full technical audit pending.

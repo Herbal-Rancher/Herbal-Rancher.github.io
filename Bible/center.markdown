@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Bible Learning & Study Center
+title: Bible Study
 permalink: /bible-study/center/
 ---
-[Open Bible Learning & Study Center →]({{ '/bible-study/' | relative_url }})
+[Open Bible Study →]({{ '/bible-study/' | relative_url }})
