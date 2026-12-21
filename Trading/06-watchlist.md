@@ -1,30 +1,10 @@
 ---
 layout: page
-permalink: /trading/Watchlist/
-nav_order: 1
 title: "Watchlist"
+permalink: /trading/Watchlist/
+hr_journey: trading
 ---
 
+[Open Top 10 Watchlist]({{ '/trading/' | relative_url }}#watchlist) to prioritize your research candidates. The tool ranks manually checked research evidence; it does not supply live market rankings, alerts or order recommendations.
 
-> **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
-
-
-# CONTENT TBD
-
-
----
----
----
-## 🔗 Navigation
-
-* **[HOME](/)**
-* [Network+ Portfolio](/network-portfolio/)
-  * [Formative Modules](/network-portfolio/formative-modules/)
-  * [Videos](/network-portfolio/videos/)
-  * [Study Diagrams](/network-portfolio/study-diagrams/)
-* [Bible Study](/bible-study/)
-* [About the Portfolio](/about/)
-
----
----
----
+[Return to Trading Workspace]({{ '/trading/' | relative_url }})

@@ -1,30 +1,12 @@
 ---
 layout: page
+title: "Trade-cyclopedia"
 permalink: /trading/vocabulary/
-nav_order: 1
-title: "Trading Vocabulary"
+hr_journey: trading
 ---
 
+[Open the searchable Trade-cyclopedia]({{ '/trading/' | relative_url }}#knowledge) for 139 trading terms, a compact topic index, A–Z filters, ten terms per page, locally saved favorites and a single definition panel.
 
-> **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
+[Open Help & Resources]({{ '/trading/' | relative_url }}#help)
 
-
-# CONTENT TBD
-
-
----
----
----
-## 🔗 Navigation
-
-* **[HOME](/)**
-* [Network+ Portfolio](/network-portfolio/)
-  * [Formative Modules](/network-portfolio/formative-modules/)
-  * [Videos](/network-portfolio/videos/)
-  * [Study Diagrams](/network-portfolio/study-diagrams/)
-* [Bible Study](/bible-study/)
-* [About the Portfolio](/about/)
-
----
----
----
+[Return to Trading Workspace]({{ '/trading/' | relative_url }})

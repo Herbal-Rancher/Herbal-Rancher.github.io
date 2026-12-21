@@ -5,7 +5,11 @@
 {%- when 'security-lab' -%}{%- assign crumb_family = 'security' -%}
 {%- when 'fitness','nutrition' -%}{%- assign crumb_family = 'wellness' -%}
 {%- endcase -%}
-{% if page.url != '/' and page.url != '/bible-study/' %}
+{% if page.url == '/' or page.url == '/index.html' %}
+<nav class="hr-breadcrumb" aria-label="Breadcrumb"><span aria-current="page">Home</span></nav>
+{% elsif page.url == '/bible-study/' or page.url == '/bible-study/index.html' %}
+<nav class="hr-breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Bible Study</span></nav>
+{% else %}
 <nav class="hr-breadcrumb" aria-label="Breadcrumb">
   <a href="{{ '/' | relative_url }}">Home</a>
   {% for journey in site.data.hr_navigation %}

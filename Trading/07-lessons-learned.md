@@ -1,30 +1,10 @@
 ---
 layout: page
-permalink: /trading/lessons/
-nav_order: 1
 title: "Lessons Learned"
+permalink: /trading/lessons/
+hr_journey: trading
 ---
 
+[Open Performance & Improvement]({{ '/trading/' | relative_url }}#performance) to review closed outcomes, process adherence and your most recent improvements. [Record an After Action Review]({{ '/trading/' | relative_url }}#journal) after each trade or no-trade decision.
 
-> **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
-
-
-# CONTENT TBD
-
-
----
----
----
-## 🔗 Navigation
-
-* **[HOME](/)**
-* [Network+ Portfolio](/network-portfolio/)
-  * [Formative Modules](/network-portfolio/formative-modules/)
-  * [Videos](/network-portfolio/videos/)
-  * [Study Diagrams](/network-portfolio/study-diagrams/)
-* [Bible Study](/bible-study/)
-* [About the Portfolio](/about/)
-
----
----
----
+[Return to Trading Workspace]({{ '/trading/' | relative_url }})
