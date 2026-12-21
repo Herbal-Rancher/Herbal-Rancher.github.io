@@ -1,0 +1,96 @@
+/* Herbal Rancher Journey Headers v1.0. Scoped to page heroes, not site navigation. */
+.hr-journey-hero[data-hr-journey] {
+  --hr-j-start:#efd2dc;--hr-j-mid:#fff3f5;--hr-j-end:#f4dce4;
+  --hr-j-title:#651c39;--hr-j-ink:#2c2126;--hr-j-line:#caa2b0;--hr-j-art:#9b4e6d;
+  --hr-j-motif:radial-gradient(circle at 95% 12%,transparent 0 44px,var(--hr-j-art) 45px 46px,transparent 47px 67px,var(--hr-j-art) 68px 69px,transparent 70px 91px,var(--hr-j-art) 92px 93px,transparent 94px 116px,var(--hr-j-art) 117px 118px,transparent 119px);
+  box-sizing:border-box;
+  position:relative;isolation:isolate;overflow:hidden;z-index:0;
+  display:block;min-width:0;min-height:0;height:auto;max-width:100%;
+  padding:24px 6%;margin:0 0 18px;
+  border:1px solid var(--hr-j-line);border-radius:14px;
+  background:linear-gradient(115deg,var(--hr-j-start) 0%,var(--hr-j-mid) 65%,var(--hr-j-end) 100%);
+  color:var(--hr-j-ink);text-align:left;
+  box-shadow:0 5px 16px #35243c08;color-scheme:light;
+}
+.hr-journey-hero[data-hr-journey]::after{
+  content:"";position:absolute;z-index:-1;inset:0 0 0 54%;pointer-events:none;
+  background:var(--hr-j-motif);
+  opacity:.22;mask-image:linear-gradient(90deg,transparent,#000 55%);
+}
+.hr-journey-hero[data-hr-journey] .hr-journey-title {
+  font:normal clamp(2rem,5vw,3.5rem)/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:0;text-transform:none;color:var(--hr-j-title);text-shadow:none;
+  margin:8px 0;max-width:100%;overflow-wrap:anywhere;
+}
+.hr-journey-hero[data-hr-journey] .hr-journey-kicker {
+  display:block;font:700 12px/1.5 Arial,sans-serif;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--hr-j-title);margin:0;
+}
+.hr-journey-hero[data-hr-journey] :is(.hr-journey-subtitle,.post-meta,.page-description,.hero-subtitle,.subtitle) {
+  font:400 1rem/1.5 Arial,sans-serif;color:var(--hr-j-ink);margin:0;max-width:66ch;text-shadow:none;
+}
+.hr-journey-hero[data-hr-journey] :is(a:not([class]),a:not([class]):visited){color:var(--hr-j-title)}
+.hr-journey-hero[data-hr-journey] a:focus-visible{outline:3px solid var(--hr-j-title);outline-offset:3px}
+.hr-journey-hero[data-hr-journey="bible"]{
+  --hr-j-start:#e3d1f7;--hr-j-mid:#f4edfd;--hr-j-end:#e9dcfa;
+  --hr-j-title:#3c1a66;--hr-j-ink:#211c26;--hr-j-line:#c4a9e4;--hr-j-art:#a585cd;
+}
+.hr-journey-hero[data-hr-journey="network"]{
+  --hr-j-start:#d5e6f9;--hr-j-mid:#f1f8ff;--hr-j-end:#dceafa;
+  --hr-j-title:#1c477d;--hr-j-ink:#172b42;--hr-j-line:#9ebbdc;--hr-j-art:#427bb2;
+  --hr-j-motif:radial-gradient(circle,var(--hr-j-art) 1.8px,transparent 2.5px) 0 0/28px 28px,linear-gradient(90deg,transparent 48%,var(--hr-j-art) 49% 51%,transparent 52%) 0 0/28px 28px,linear-gradient(0deg,transparent 48%,var(--hr-j-art) 49% 51%,transparent 52%) 0 0/28px 28px;
+}
+.hr-journey-hero[data-hr-journey="network-lab"]{
+  --hr-j-start:#d5e6f9;--hr-j-mid:#f1f8ff;--hr-j-end:#dceafa;
+  --hr-j-title:#1c477d;--hr-j-ink:#172b42;--hr-j-line:#9ebbdc;--hr-j-art:#427bb2;
+  --hr-j-motif:radial-gradient(circle,var(--hr-j-art) 2px,transparent 3px) 0 0/42px 42px,repeating-linear-gradient(135deg,transparent 0 19px,var(--hr-j-art) 20px 21px,transparent 22px 30px);
+}
+.hr-journey-hero[data-hr-journey="security"],.hr-journey-hero[data-hr-journey="security-lab"]{
+  --hr-j-start:#d4ecdf;--hr-j-mid:#f1fbf5;--hr-j-end:#d9ede4;
+  --hr-j-title:#205b45;--hr-j-ink:#20352b;--hr-j-line:#9cc7ae;--hr-j-art:#458065;
+  --hr-j-motif:repeating-linear-gradient(60deg,transparent 0 18px,var(--hr-j-art) 19px 20px,transparent 21px 38px),repeating-linear-gradient(120deg,transparent 0 18px,var(--hr-j-art) 19px 20px,transparent 21px 38px);
+}
+.hr-journey-hero[data-hr-journey="security-lab"]{
+  --hr-j-motif:repeating-linear-gradient(135deg,transparent 0 14px,var(--hr-j-art) 15px 16px,transparent 17px 32px),radial-gradient(circle at 92% 40%,transparent 0 30px,var(--hr-j-art) 31px 32px,transparent 33px 50px,var(--hr-j-art) 51px 52px,transparent 53px);
+}
+.hr-journey-hero[data-hr-journey="wellness"],.hr-journey-hero[data-hr-journey="fitness"] {
+  --hr-j-start:#f1d6e0;--hr-j-mid:#fff4f7;--hr-j-end:#f6e2e9;
+  --hr-j-title:#782446;--hr-j-ink:#352433;--hr-j-line:#cba2b3;--hr-j-art:#a14569;
+  --hr-j-motif:repeating-radial-gradient(ellipse at 100% 100%,transparent 0 24px,var(--hr-j-art) 25px 27px,transparent 28px 48px);
+}
+.hr-journey-hero[data-hr-journey="fitness"]{
+  --hr-j-motif:repeating-radial-gradient(ellipse 220px 65px at 88% 104%,transparent 0 42px,var(--hr-j-art) 44px 46px,transparent 48px 82px);
+}
+.hr-journey-hero[data-hr-journey="nutrition"]{
+  --hr-j-start:#f3e8d8;--hr-j-mid:#fffbf3;--hr-j-end:#e4eedc;
+  --hr-j-title:#52623a;--hr-j-ink:#303226;--hr-j-line:#b9c2a2;--hr-j-art:#6f9261;
+  --hr-j-motif:radial-gradient(ellipse 66px 28px at 94% 20%,var(--hr-j-art) 0 70%,transparent 73%),radial-gradient(ellipse 31px 69px at 76% 0%,var(--hr-j-art) 0 74%,transparent 77%),radial-gradient(ellipse 25px 70px at 100% 90%,var(--hr-j-art) 0 70%,transparent 73%);
+}
+.hr-journey-hero[data-hr-journey="trading"]{
+  --hr-j-start:#efdfbf;--hr-j-mid:#fffaf0;--hr-j-end:#f4e6cd;
+  --hr-j-title:#734914;--hr-j-ink:#392f22;--hr-j-line:#d1b685;--hr-j-art:#aa813b;
+  --hr-j-motif:repeating-linear-gradient(0deg,transparent 0 24px,var(--hr-j-art) 25px 26px,transparent 27px 49px),repeating-linear-gradient(90deg,transparent 0 36px,var(--hr-j-art) 37px 38px,transparent 39px 55px),linear-gradient(145deg,transparent 50%,var(--hr-j-art) 50% 51%,transparent 51%);
+}
+.hr-journey-hero[data-hr-journey="technology"]{
+  --hr-j-start:#dbe4ec;--hr-j-mid:#f4f8fc;--hr-j-end:#e2eaf2;
+  --hr-j-title:#344e67;--hr-j-ink:#26343e;--hr-j-line:#a6b9c9;--hr-j-art:#6e899f;
+  --hr-j-motif:repeating-linear-gradient(90deg,transparent 0 30px,var(--hr-j-art) 31px 32px,transparent 33px 52px),repeating-linear-gradient(0deg,transparent 0 30px,var(--hr-j-art) 31px 32px,transparent 33px 52px);
+}
+.hr-journey-hero[data-hr-journey="career"] {
+  --hr-j-start:#e8dbe9;--hr-j-mid:#fbf5fc;--hr-j-end:#ecdfed;
+  --hr-j-title:#654269;--hr-j-ink:#342a36;--hr-j-line:#c7b1cc;--hr-j-art:#9c78a2;
+  --hr-j-motif:repeating-linear-gradient(135deg,transparent 0 36px,var(--hr-j-art) 37px 38px,transparent 39px 55px);
+}
+/* Keep menus above all journey art. Do not change an existing sticky/fixed header. */
+.site-header{z-index:1100;isolation:isolate;overflow:visible}
+.site-header.hr-position-menu{position:relative}
+.site-header .site-nav{z-index:1101}
+@media(max-width:600px){
+  .hr-journey-hero[data-hr-journey]{padding:20px 5%;margin-bottom:14px}
+  .hr-journey-hero[data-hr-journey] .hr-journey-title{font-size:clamp(1.9rem,7vw,2.75rem)}
+  .hr-journey-hero[data-hr-journey]::after{inset:0 0 0 50%;opacity:.12}
+}
+@media print{
+  .hr-journey-hero[data-hr-journey]{break-inside:avoid;box-shadow:none}
+  .hr-journey-hero[data-hr-journey]::after{display:none}
+}

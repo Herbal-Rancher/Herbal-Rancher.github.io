@@ -1,0 +1,9 @@
+{% assign hr_journey = include.journey | default: page.hr_journey | default: 'home' %}
+{% assign hr_title = include.title | default: page.title %}
+{% assign hr_label = include.label | default: page.hr_header_label | default: 'Herbal Rancher' %}
+{% assign hr_description = include.description | default: page.hr_header_description %}
+<header class="hr-journey-hero" data-hr-journey="{{ hr_journey | escape }}" data-hr-journey-header>
+  <p class="hr-journey-kicker">{{ hr_label | escape }}</p>
+  <h1 class="hr-journey-title">{{ hr_title | escape }}</h1>
+  {% if hr_description %}<p class="hr-journey-subtitle">{{ hr_description | escape }}</p>{% endif %}
+</header>
