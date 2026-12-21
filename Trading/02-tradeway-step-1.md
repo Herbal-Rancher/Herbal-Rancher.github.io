@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/step1/
 nav_order: 1
+title: "TRADEway Step 1"
 ---
 
----
----
----
-# Tradeway Step 1
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

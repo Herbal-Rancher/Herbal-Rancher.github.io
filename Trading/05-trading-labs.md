@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/trading-labs/
 nav_order: 1
+title: "Trading Labs"
 ---
 
----
----
----
-# Trading Labs
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

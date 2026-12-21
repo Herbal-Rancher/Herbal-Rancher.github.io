@@ -3,12 +3,9 @@ layout: page
 title: Security+
 permalink: /security-portfolio/
 hr_theme: security
+hr_header_title: "Security+ Portfolio"
+hr_header_description: "Explore cybersecurity concepts, projects and security-focused learning."
 ---
-
----
----
----
-
 
 Welcome to my Security+ portfolio! This is where I document my cybersecurity education at Calbright College, practical skills, projects, and preparation for CompTIA Security+.
 

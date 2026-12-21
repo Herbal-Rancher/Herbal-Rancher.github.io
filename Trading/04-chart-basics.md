@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/chart-basics/
 nav_order: 1
+title: "Chart Basics"
 ---
 
----
----
----
-# Chart Basics
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

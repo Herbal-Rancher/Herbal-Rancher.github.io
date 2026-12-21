@@ -1,65 +1,45 @@
 ---
 layout: page
-title: "Home"
+title: Home
+hr_header_title: Herbal Rancher
+hr_header_description: One brand. Many journeys. One exceptional learning experience.
+hr_header_label: Lifelong Learning
 permalink: /
+hr_journey: home
 ---
-
-___
-___
-___
-
-Welcome to my portfolio website!
-
-I'm an Information Technology student at Calbright College, documenting my journey through networking, cybersecurity, and lifelong learning. This site serves as both a study resource and a record of the knowledge, skills, and experience I gain along the way.
-
-## Professional Portfolio
-
-My professional portfolio documents my journey through networking, cybersecurity, and technology studies as I develop practical skills through coursework, labs, projects, and hands-on troubleshooting.
-
-- **[NETWORK+ PORTFOLIO](/network-portfolio/)** — Networking education, labs, and Network+ certification preparation.
-- **[SECURITY+ PORTFOLIO](/security-portfolio/)** — Cybersecurity education, projects, and future Security+ certification preparation.
-
-## Personal Learning Portfolio
-
-Learning extends beyond technology. My personal portfolio documents areas of study that encourage lifelong learning, critical thinking, and personal growth.
-
-Current learning journeys include:
-
-- **[BIBLE STUDY JOURNEY](/bible-study/)** — Exploring Scripture from Genesis through the Old and New Testaments to better understand biblical history, theology, and Christian faith.
-- **[TRADING JOURNEY](/trading/)** — Documenting my education in trading, stock market analysis, risk management, and long-term wealth building through structured learning, study notes, and practical application.
-
-- **[WELLNESS JOURNEY](/wellness/)** — Faith-centered fitness, nutrition, recipes and healthy aging.
-
-As my knowledge continues to grow, this portfolio will expand to include additional subjects, resources, and learning experiences.
-
-## Why This Site Exists
-
-This portfolio is my way of organizing what I learn, tracking my progress, and sharing resources that may help others pursuing similar paths in technology, faith, or lifelong learning.
-
-My goal is to build the knowledge and hands-on skills needed to successfully earn the CompTIA Network+ and CompTIA Security+ certifications while developing practical networking and cybersecurity experience.
-
-The Network+ Portfolio follows my progress through the Calbright College program, where I document coursework, labs, projects, and study resources as I work toward those goals.
-
-If you're a California resident interested in technology careers, you may also want to check out the bottom of my **[About the Portfolio](/about/)** page for an amazing opportunity.
-
-***Shall we journey together?***
-
----
----
----
-## 🔗 Navigation
-
-* **[HOME](/)**
-* [Network+ Portfolio](/network-portfolio/)
-  * [Formative Modules](/network-portfolio/formative-modules/)
-  * [Videos](/network-portfolio/videos/)
-  * [Study Diagrams](/network-portfolio/study-diagrams/)
-* [Security+](/security-portfolio/)
-* [Trading+](/trading/)
-* [Wellness](/wellness/)
-* [Bible Study](/bible-study/)
-* [About the Portfolio](/about/)
-
----
----
----
+<div class="hr-home-intro" markdown="0">
+<p>Welcome! I’m Sherri, a Calbright College Information Technology student and lifelong learner. This portfolio brings together what I learn, build, practice and reflect on — from technology and certification preparation to faith, wellness and financial education.</p>
+</div>
+<h2>Choose Your Journey</h2>
+<div class="hr-home-grid" markdown="0">
+  <article class="hr-home-card" data-family="network">
+    <header class="hr-journey-hero" data-hr-journey="network"><p class="hr-journey-kicker">Technology</p><h3 class="hr-journey-title">Network+</h3></header>
+    <div class="hr-home-card-body"><p>Networking concepts, technical diagrams, hands-on labs and independent N10-009 certification practice.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/network-portfolio/network-plus/' | relative_url }}">Open Certification Study Center</a><a class="hr-home-secondary" href="{{ '/network-portfolio/' | relative_url }}">Explore Network Portfolio →</a></div></div>
+  </article>
+  <article class="hr-home-card" data-family="security">
+    <header class="hr-journey-hero" data-hr-journey="security"><p class="hr-journey-kicker">Technology</p><h3 class="hr-journey-title">Security+</h3></header>
+    <div class="hr-home-card-body"><p>Cybersecurity coursework, defense, investigation and practical exam preparation. Certification study center in development.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/security-portfolio/' | relative_url }}">Open Security Portfolio</a><a class="hr-home-secondary" href="{{ '/security-portfolio/sf-1041-security-exam-prep/' | relative_url }}">SF 1041 Security Exam Prep →</a></div></div>
+  </article>
+  <article class="hr-home-card" data-family="career">
+    <header class="hr-journey-hero" data-hr-journey="career"><p class="hr-journey-kicker">Career &amp; Education</p><h3 class="hr-journey-title">Test Readiness Lab</h3></header>
+    <div class="hr-home-card-body"><p>Study, test, diagnose and retest with available certification and career-examination practice engines.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/test-readiness-lab/' | relative_url }}">Open Test Readiness Lab</a></div></div>
+  </article>
+  <article class="hr-home-card" data-family="bible">
+    <header class="hr-journey-hero" data-hr-journey="bible"><p class="hr-journey-kicker">Faith</p><h3 class="hr-journey-title">Bible Study</h3></header>
+    <div class="hr-home-card-body"><p>Inductive personal study, Scripture connections, journaling, Lectio and Visio Divina, and the biblical journey.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/bible-study/' | relative_url }}">Open Bible Study</a></div></div>
+  </article>
+  <article class="hr-home-card" data-family="wellness">
+    <header class="hr-journey-hero" data-hr-journey="wellness"><p class="hr-journey-kicker">Health &amp; Wellness</p><h3 class="hr-journey-title">Wellness</h3></header>
+    <div class="hr-home-card-body"><p>Faith-centered movement, fitness routines, recipes, nutrition education and healthy aging.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/wellness/fitness/' | relative_url }}">Open Fitness Studio</a><a class="hr-home-secondary" href="{{ '/wellness/' | relative_url }}">Explore Wellness →</a></div></div>
+  </article>
+  <article class="hr-home-card" data-family="trading">
+    <header class="hr-journey-hero" data-hr-journey="trading"><p class="hr-journey-kicker">Financial Education</p><h3 class="hr-journey-title">Trading+</h3></header>
+    <div class="hr-home-card-body"><p>A developing journal of trading concepts, chart practice, paper trading and disciplined decision-making.</p><div class="hr-home-actions"><a class="hr-home-action" href="{{ '/trading/' | relative_url }}">Explore Trading Journey</a><a class="hr-home-secondary" href="{{ '/trading/roadmap/' | relative_url }}">Learning Roadmap →</a></div></div>
+  </article>
+</div>
+<div class="hr-home-about" markdown="0">
+  <h2>Learning with Purpose</h2>
+  <p>My goal is to deepen my knowledge and hands-on experience, earn technology certifications, document my discoveries honestly, and share resources that may help others on a similar path. This portfolio is a record of the learning process, not just the finished results.</p>
+  <p>If you are a California resident interested in technology careers, explore the Calbright information at the bottom of my About page.</p>
+  <a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach →</a>
+</div>

@@ -2,13 +2,9 @@
 layout: page
 permalink: /network-portfolio/study-diagrams/
 nav_exclude: true
+title: "Study Diagrams"
 ---
 
----
----
----
-
-# Study Diagrams
 
 This page is a collection of study diagrams created during my Network Technology learning journey.
 

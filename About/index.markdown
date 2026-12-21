@@ -3,11 +3,9 @@ layout: page
 title: "About"
 date: 2026-06-29 07:00:00 -0700
 permalink: /about/
+hr_header_title: "About the Portfolio"
+hr_header_description: "Lifelong learning through disciplined practice, thoughtful reflection and continuous improvement."
 ---
-
-___
-___
-___
 
 Welcome to my portfolio—a living record of learning, building, questioning, and discovery. I'm a Network Technology student and lifelong learner with interests spanning networking, cybersecurity, technical documentation, trading, Bible study, and systems thinking.
 

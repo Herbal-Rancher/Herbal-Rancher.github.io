@@ -1,0 +1,21 @@
+- label: Home
+  url: /
+  family: home
+- label: Network+
+  url: /network-portfolio/
+  family: network
+- label: Security+
+  url: /security-portfolio/
+  family: security
+- label: Wellness
+  url: /wellness/
+  family: wellness
+- label: Bible Study
+  url: /bible-study/
+  family: bible
+- label: Trading+
+  url: /trading/
+  family: trading
+- label: About
+  url: /about/
+  family: technology

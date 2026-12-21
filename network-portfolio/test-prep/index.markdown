@@ -4,6 +4,8 @@ title: Test Readiness Lab
 permalink: /test-readiness-lab/
 nav_exclude: true
 hr_theme: home
+hr_header_title: "Test Readiness Lab"
+hr_header_description: "Study, test, diagnose, strengthen, retest and repeat."
 ---
 
 Central workspace for certification and career examination preparation.

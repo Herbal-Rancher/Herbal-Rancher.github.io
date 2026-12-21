@@ -4,6 +4,8 @@ title: "Security+ Certification Study Center"
 permalink: /security-portfolio/security-plus/
 hr_theme: security
 nav_exclude: true
+hr_header_title: "Security+ Certification Study Center"
+hr_header_description: "Developing independent certification study resources."
 ---
 
 **Development status: Planned**

@@ -3,6 +3,8 @@ layout: page
 title: Health Education
 permalink: /wellness/education/
 hr_theme: wellness
+hr_header_title: "Health Education"
+hr_header_description: "Explore movement, nutrition and informed wellness habits."
 ---
 {% include wellness-nav.html %}
 

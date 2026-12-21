@@ -3,6 +3,8 @@ layout: page
 title: Network+ Certification Study Center
 permalink: /network-portfolio/network-plus/
 hr_theme: network
+hr_header_title: "Network+ Certification Study Center"
+hr_header_description: "Learn. Practice. Test. Retest. Master."
 ---
 <a id="hr-top"></a>
 <nav class="hr-study-nav" aria-label="Network Plus learning navigation" markdown="0"><a href="{{ '/network-portfolio/network-plus/' | relative_url }}" aria-current="page">Study Center</a><a href="{{ '/network-portfolio/network-plus/practice/' | relative_url }}">Practice Center</a><a href="{{ '/network-portfolio/network-plus/review/' | relative_url }}">Objective Review</a><a href="{{ '/network-portfolio/network-plus/exercises/' | relative_url }}">Interactive Lab</a><a href="{{ '/network-portfolio/network-plus/performance/' | relative_url }}">Performance Dashboard</a></nav>

@@ -2,14 +2,9 @@
 layout: page
 permalink: /network-portfolio/network-troubleshooting-checklist/
 nav_exclude: true
+title: "Network Troubleshooting Checklist"
 ---
 
----
----
----
-
-
-# Network Troubleshooting Checklist
 
 **A systematic, CompTIA-inspired field guide for IT support technicians**
 

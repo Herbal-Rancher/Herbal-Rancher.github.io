@@ -2,13 +2,9 @@
 layout: page
 permalink: /network-portfolio/videos/
 nav_exclude: true
+title: "Video Walkthroughs"
 ---
 
----
----
----
-
-# Video Walkthroughs
 
 This page contains no-narration video walkthroughs documenting networking labs, troubleshooting processes, Wireshark analysis, DHCP implementation, switch hardening, PowerShell management, and other hands-on activities completed throughout my Network Technology learning journey.
 

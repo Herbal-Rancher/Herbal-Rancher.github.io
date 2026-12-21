@@ -1,0 +1,25 @@
+{%- assign hr_p = page.path | default: '' | downcase -%}
+{%- assign hr_u = page.url | default: '' | downcase -%}
+{%- if page.hr_journey -%}
+  {{- page.hr_journey -}}
+{%- elsif hr_p contains 'bible/' or hr_u contains '/bible-study/' or hr_p contains '_posts/bible/' -%}
+  bible
+{%- elsif hr_u == '/test-readiness-lab/' -%}
+  career
+{%- elsif hr_u contains '/security-portfolio/' or hr_p contains 'security-portfolio/' or hr_p contains '_posts/security/' -%}
+  {%- if hr_u contains 'exam-prep' or hr_u contains 'troubleshooting' or hr_u contains 'projects' -%}security-lab{%- else -%}security{%- endif -%}
+{%- elsif hr_u contains '/network-portfolio/' or hr_p contains 'network-portfolio/' or hr_p contains '_posts/assessments/' or hr_p contains '_posts/labs/' or hr_p contains '_posts/videos/' or hr_p contains '_posts/diagrams/' or hr_p contains '_posts/test-prep/' -%}
+  {%- if hr_u contains '/practice/' or hr_u contains '/exercises/' or hr_u contains '/performance/' or hr_u contains 'exam-prep' or hr_u contains 'practice-engine' or hr_u contains 'troubleshooting' or hr_u contains '/labs/' or hr_p contains '_posts/labs/' or hr_p contains '_posts/test-prep/' -%}network-lab{%- else -%}network{%- endif -%}
+{%- elsif hr_u contains '/wellness/fitness/' or hr_u contains '/wellness/music/' -%}
+  fitness
+{%- elsif hr_u contains '/wellness/recipes/' -%}
+  nutrition
+{%- elsif hr_u contains '/wellness/' or hr_p contains 'wellness/' -%}
+  wellness
+{%- elsif hr_u contains '/trading/' or hr_p contains 'trading/' -%}
+  trading
+{%- elsif hr_u contains '/about/' or hr_p contains 'about/' -%}
+  technology
+{%- else -%}
+  {{- page.hr_theme | default: 'home' -}}
+{%- endif -%}

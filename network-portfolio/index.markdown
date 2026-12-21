@@ -3,12 +3,9 @@ layout: page
 title: "Network+"
 permalink: /network-portfolio/
 hr_theme: network
+hr_header_title: "Network+ Portfolio"
+hr_header_description: "Build networking knowledge through coursework, labs and technical reflection."
 ---
-
----
----
----
-
 
 Welcome to my Network+ portfolio page! This is where I document my learning, hands-on labs, and technical labs as I progress through my IT coursework.
 

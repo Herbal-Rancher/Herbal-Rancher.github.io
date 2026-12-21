@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/Watchlist/
 nav_order: 1
+title: "Watchlist"
 ---
 
----
----
----
-# Watchlist
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

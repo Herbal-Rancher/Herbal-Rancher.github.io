@@ -3,12 +3,9 @@ layout: page
 permalink: /network-portfolio/formative-modules/
 nav_exclude: true
 date: 2026-04-01 10:00:00 -0700
+title: "Formative Modules"
 ---
 
----
----
----
-# Formative Modules
 
 This section captures the **core concepts, theories, and foundational knowledge** I am developing throughout my IT coursework.
 

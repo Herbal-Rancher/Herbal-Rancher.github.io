@@ -1,0 +1,21 @@
+/* Keep original educational lab controls and scripts; standardize the outer presentation. */
+body.hr-standalone{max-width:1040px;margin:18px auto;padding:0 18px;color:#243247;background:#f7faff;--hr-link:#21518a;--hr-heading:#21518a;--hr-line:#a4bddb;--hr-surface:#fff;--hr-text:#243247;--hr-muted:#556578;--hr-tone:#21518a;--hr-tone-light:#e6f1fd;--hr-accent:#2563a6}
+.hr-standalone .hr-standalone-nav{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;font:600 14px Arial,sans-serif;margin:0 0 14px}
+.hr-standalone .hr-standalone-nav a{color:var(--hr-link)}
+.hr-standalone .hr-journey-hero{margin:0 0 18px}
+.hr-standalone .hr-journey-hero h1{border:0;padding:0}
+.hr-standalone .hr-site-settings{font:inherit}
+html[data-hr-theme=dark] body.hr-standalone{background:#171a22;color:#deebf8;--hr-link:#a8cdfb;--hr-heading:#a8cdfb;--hr-line:#4c6280;--hr-surface:#232b37;--hr-text:#deebf8;--hr-muted:#b7c7db}
+html[data-hr-theme=dark] body.hr-standalone>h2{color:#a8cdfb}
+html[data-hr-theme=dark] body.hr-standalone section{color:#243247;background:#f8fbff;color-scheme:light;--hr-link:#21518a}
+html[data-hr-theme=dark] body.hr-standalone section a{color:#21518a}
+html[data-hr-theme=dark] body.hr-standalone section h2{color:#21518a}
+@media(max-width:600px){body.hr-standalone{padding:0 10px;margin:12px auto}.hr-standalone .hr-standalone-nav{font-size:13px}}
+/* Keep narrow-screen tables, legends, and long answer choices inside the lab. */
+@media(max-width:600px){
+  .hr-standalone section,.hr-standalone fieldset{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .hr-standalone legend{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .hr-standalone table{display:block;max-width:100%;overflow-x:auto}
+  .hr-standalone pre{max-width:100%;overflow-x:auto}
+  .hr-standalone input,.hr-standalone select,.hr-standalone button{max-width:100%;min-width:0;white-space:normal}
+}

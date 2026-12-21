@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="post h-entry hr-page" itemscope itemtype="https://schema.org/BlogPosting">
+  {% include hr-journey-header.html post=true %}
+  <div class="post-content e-content" itemprop="articleBody">{{ content }}</div>
+  {%- if site.disqus.shortname -%}{%- include disqus_comments.html -%}{%- endif -%}
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>

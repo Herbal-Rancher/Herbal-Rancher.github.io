@@ -1,0 +1,16 @@
+{%- capture crumb_family_raw -%}{% include hr-journey-family.html %}{%- endcapture -%}
+{%- assign crumb_family = crumb_family_raw | strip -%}
+{%- case crumb_family -%}
+{%- when 'network-lab' -%}{%- assign crumb_family = 'network' -%}
+{%- when 'security-lab' -%}{%- assign crumb_family = 'security' -%}
+{%- when 'fitness','nutrition' -%}{%- assign crumb_family = 'wellness' -%}
+{%- endcase -%}
+{% if page.url != '/' and page.url != '/bible-study/' %}
+<nav class="hr-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ '/' | relative_url }}">Home</a>
+  {% for journey in site.data.hr_navigation %}
+  {% if journey.family == crumb_family and journey.family != 'home' and page.url != journey.url %}<span aria-hidden="true">/</span><a href="{{ journey.url | relative_url }}">{{ journey.label | escape }}</a>{% endif %}
+  {% endfor %}
+  {% if page.title %}<span aria-hidden="true">/</span><span aria-current="page">{{ page.hr_header_title | default: page.title | escape }}</span>{% endif %}
+</nav>
+{% endif %}

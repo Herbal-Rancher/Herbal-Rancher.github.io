@@ -23,12 +23,12 @@ html[data-hr-theme=dark] body{background:var(--hr-bg);color:var(--hr-text)}
 html[data-hr-theme=dark] :is(.site-header,.site-footer,.page-content,.site-nav,.site-nav .trigger){background:var(--hr-bg);border-color:var(--hr-border);color:var(--hr-text)}
 html[data-hr-theme=dark] :is(.site-title,.site-title:visited,.site-nav .page-link,.site-nav .page-link:visited,.footer-heading,.footer-col-wrapper){color:var(--hr-text)}
 html[data-hr-theme=dark] .site-nav .menu-icon>svg path{fill:var(--hr-text)}
-html[data-hr-theme=dark] :is(main,.page-content) :where(h1,h2,h3,h4,h5,blockquote){color:var(--hr-heading)}
-html[data-hr-theme=dark] :is(main,.page-content,.site-footer) :where(a,a:visited){color:var(--hr-link)}
-html[data-hr-theme=dark] :is(main,.page-content) :where(pre,code,table,th,td,details,fieldset){border-color:var(--hr-border)}
-html[data-hr-theme=dark] :is(main,.page-content) :where(pre,code,table,th,td){background:var(--hr-surface);color:var(--hr-text)}
-html[data-hr-theme=dark] :is(main,.page-content) :where(input,select,textarea){background:var(--hr-surface);border-color:var(--hr-border);color:var(--hr-text)}
-html[data-hr-theme=dark] :is(main,.page-content) :where(.card,.tile,.panel,.post-card,.content-card){background:var(--hr-surface);border-color:var(--hr-border);color:var(--hr-text)}
+html[data-hr-theme=dark] .post-content > :where(h1,h2,h3,h4,h5,blockquote){color:var(--hr-heading)}
+html[data-hr-theme=dark] :is(.post-content,.site-footer) > :where(a,a:visited){color:var(--hr-link)}
+html[data-hr-theme=dark] .post-content > :where(pre,code,table,details,fieldset){border-color:var(--hr-border)}
+html[data-hr-theme=dark] .post-content > :where(pre,code,table){background:var(--hr-surface);color:var(--hr-text)}
+html[data-hr-theme=dark] .post-content > :where(input,select,textarea){background:var(--hr-surface);border-color:var(--hr-border);color:var(--hr-text)}
+html[data-hr-theme=dark] .post-content > :where(.card,.tile,.panel,.post-card,.content-card){background:var(--hr-surface);border-color:var(--hr-border);color:var(--hr-text)}
 @media print{
  .hr-appearance-placement,[data-hr-theme-controls]{display:none!important}
  html[data-hr-theme=dark] body{background:white;color:black;color-scheme:light}

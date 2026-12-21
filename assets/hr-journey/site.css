@@ -1,0 +1,120 @@
+/* Herbal Rancher v1.0.1 — shared site shell and page surfaces. */
+:root{--hr-site-max:1160px;--hr-surface:#fff;--hr-bg:#faf7f8;--hr-text:#30232a;--hr-heading:#641e3e;--hr-link:#732b4c;--hr-line:#d8c5ce;--hr-muted:#695862}
+html[data-hr-theme=dark]{--hr-bg:#17131a;--hr-surface:#221b28;--hr-text:#f1e9f0;--hr-heading:#f0d6e5;--hr-link:#e8afd0;--hr-line:#624a60;--hr-muted:#c8b7c7}
+body.hr-theme-home,body.hr-theme-wellness{--hr-accent:#782446;--hr-bright:#f0b5ce;--hr-tone:#782446;--hr-tone-light:#f8e9ef}
+body.hr-theme-network{--hr-accent:#2563a6;--hr-bright:#a8cdfb;--hr-tone:#21518a;--hr-tone-light:#e6f1fd}
+body.hr-theme-security{--hr-accent:#27835c;--hr-bright:#8fd6ae;--hr-tone:#205c45;--hr-tone-light:#e4f2e9}
+body.hr-theme-bible{--hr-accent:#7952a0;--hr-bright:#d9bdff;--hr-tone:#542684;--hr-tone-light:#f2e9fd}
+body.hr-theme-trading{--hr-accent:#9b7132;--hr-bright:#efd09c;--hr-tone:#79501e;--hr-tone-light:#f8eddc}
+body.hr-theme-technology{--hr-accent:#5f798f;--hr-bright:#b9d0e6;--hr-tone:#344e67;--hr-tone-light:#e9eff6}
+body.hr-theme-career{--hr-accent:#805589;--hr-bright:#e4c5ec;--hr-tone:#654269;--hr-tone-light:#f3e8f5}
+body.hr-theme-nutrition{--hr-accent:#708945;--hr-bright:#c6dcaa;--hr-tone:#52623a;--hr-tone-light:#edf2e3}
+html[data-hr-theme=light] body{--hr-link:var(--hr-tone);--hr-heading:var(--hr-tone)}
+html[data-hr-theme=dark] body{--hr-link:var(--hr-bright);--hr-heading:var(--hr-bright)}
+html[data-hr-theme=light] body:not(.hr-standalone),html:not([data-hr-theme]) body:not(.hr-standalone){background:var(--hr-bg);color:var(--hr-text);color-scheme:light}
+body{margin:0;overflow-wrap:break-word}
+body *{box-sizing:border-box}
+body [hidden]{display:none!important}
+body a{color:var(--hr-link)}
+body a:visited{color:var(--hr-link)}
+.hr-site-header{position:relative;isolation:isolate;z-index:1100;border-top:5px solid var(--hr-accent,#782446);border-bottom:1px solid var(--hr-line);background:var(--hr-surface);min-height:0;overflow:visible;color:var(--hr-text)}
+.hr-site-shell{width:min(var(--hr-site-max),100%);margin:0 auto;padding:0 clamp(14px,3vw,24px)}
+.hr-site-header .hr-site-shell{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:12px}
+.hr-site-brand,.hr-site-brand:visited{font:500 clamp(1.15rem,2.5vw,1.48rem)/1.25 Georgia,serif;color:var(--hr-heading);text-decoration:none;white-space:nowrap}
+.hr-site-nav,.hr-mobile-nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+/* Each link owns its category palette, independent of the current page. */
+.hr-nav-link[data-hr-nav-family="home"]{--hr-nav-ink:#782446;--hr-nav-accent:#9b4667;--hr-nav-tint:#f8e9ef;--hr-nav-bright:#f0b5ce;--hr-nav-dark-tint:#462638}
+.hr-nav-link[data-hr-nav-family="network"]{--hr-nav-ink:#21518a;--hr-nav-accent:#2563a6;--hr-nav-tint:#e6f1fd;--hr-nav-bright:#a8cdfb;--hr-nav-dark-tint:#243951}
+.hr-nav-link[data-hr-nav-family="security"]{--hr-nav-ink:#205c45;--hr-nav-accent:#27835c;--hr-nav-tint:#e4f2e9;--hr-nav-bright:#8fd6ae;--hr-nav-dark-tint:#203b32}
+.hr-nav-link[data-hr-nav-family="wellness"]{--hr-nav-ink:#923d62;--hr-nav-accent:#b45b80;--hr-nav-tint:#f9e9f0;--hr-nav-bright:#f4acc9;--hr-nav-dark-tint:#482739}
+.hr-nav-link[data-hr-nav-family="bible"]{--hr-nav-ink:#542684;--hr-nav-accent:#7952a0;--hr-nav-tint:#f2e9fd;--hr-nav-bright:#d9bdff;--hr-nav-dark-tint:#3b2c53}
+.hr-nav-link[data-hr-nav-family="trading"]{--hr-nav-ink:#79501e;--hr-nav-accent:#9b7132;--hr-nav-tint:#f8eddc;--hr-nav-bright:#efd09c;--hr-nav-dark-tint:#433622}
+.hr-nav-link[data-hr-nav-family="technology"]{--hr-nav-ink:#344e67;--hr-nav-accent:#5f798f;--hr-nav-tint:#e9eff6;--hr-nav-bright:#b9d0e6;--hr-nav-dark-tint:#2e3947}
+.hr-nav-link,.hr-nav-link:visited{color:var(--hr-nav-ink,var(--hr-text));font:600 14px/1.3 Arial,sans-serif;text-decoration:none;padding:9px 10px;border-radius:7px;border-bottom:2px solid var(--hr-nav-accent,var(--hr-line))}
+.hr-nav-link:hover,.hr-nav-link:focus-visible{color:var(--hr-nav-ink,var(--hr-text));background:var(--hr-nav-tint,var(--hr-surface));text-decoration:none}
+.hr-nav-link.hr-nav-active{color:var(--hr-nav-ink,var(--hr-text));background:var(--hr-nav-tint,var(--hr-surface));box-shadow:inset 0 -2px 0 var(--hr-nav-accent,var(--hr-line));text-decoration:none}
+.hr-nav-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hr-mobile-menu{display:none;position:relative}
+.hr-site-header summary{cursor:pointer;font:600 14px/1.4 Arial,sans-serif;border:1px solid var(--hr-line);padding:8px 12px;border-radius:8px;list-style:none;background:var(--hr-surface);color:var(--hr-text)}
+.hr-site-header summary::-webkit-details-marker{display:none}
+.hr-mobile-nav{position:absolute;right:0;top:calc(100% + 8px);min-width:min(240px,calc(100vw - 30px));max-height:70vh;overflow:auto;background:var(--hr-surface);border:1px solid var(--hr-line);padding:7px;box-shadow:0 10px 25px #100b1d26;border-radius:10px}
+.hr-mobile-nav .hr-nav-link{width:100%;display:block;padding:11px 12px}
+.hr-skip-link{position:absolute;left:12px;top:-100px;z-index:1200;color:white;background:#3e2353;padding:10px;border-radius:7px}
+.hr-skip-link:focus{top:8px;color:white}
+main.page-content{padding:24px 0;min-width:0;background:var(--hr-bg);color:var(--hr-text)}
+main .wrapper.hr-content-wrap{max-width:var(--hr-site-max);width:100%;margin:auto;padding:0 clamp(14px,3vw,24px)}
+main .wrapper.hr-content-wrap:after{display:none}
+.hr-page,.hr-page .post-content{min-width:0;max-width:100%;margin-bottom:0}
+.hr-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px/1.5 Arial,sans-serif;color:var(--hr-muted);margin:0 0 14px}
+.hr-breadcrumb a{font-weight:600}
+.hr-breadcrumb [aria-current=page]{color:var(--hr-text)}
+.hr-page .post-header.hr-journey-hero{margin-bottom:22px}
+.hr-page .hr-journey-hero .post-meta{margin-top:9px;font-size:.85rem}
+.hr-page .post-content > h2{font-family:Georgia,serif;font-size:1.55rem;font-weight:500;color:var(--hr-heading);border-bottom:1px solid var(--hr-line);padding-bottom:7px;margin:25px 0 12px}
+.hr-page .post-content > h3{font-weight:600;color:var(--hr-heading)}
+.hr-page .post-content > p{line-height:1.65}
+.hr-page .post-content > hr{border:0;border-top:1px solid var(--hr-line);margin:20px 0}
+.hr-page .post-content > table{display:block;overflow:auto;max-width:100%;border-color:var(--hr-line)}
+.hr-page .post-content > img{max-width:100%;height:auto}
+.hr-page .post-content > blockquote{color:var(--hr-muted);border-left:4px solid var(--hr-accent);font-style:normal}
+.hr-site-settings{margin-top:30px;padding-top:12px;border-top:1px solid var(--hr-line)}
+.hr-site-settings details{border-bottom:1px solid var(--hr-line);margin:0;padding:0 4px}
+.hr-site-settings summary{font-weight:650;color:var(--hr-heading);cursor:pointer;padding:13px 0}
+.hr-site-settings details p{font-size:.9rem;line-height:1.6;color:var(--hr-muted);margin:8px 0 12px}
+.hr-site-settings [data-hr-theme-controls]{margin:8px 0}
+.hr-back-to-top{text-align:right;margin:12px 0 0;font-size:.86rem;font-weight:600}
+.hr-site-footer{background:var(--hr-surface);border-top:1px solid var(--hr-line);color:var(--hr-muted);padding:26px 0}
+.hr-footer-inner{display:grid;grid-template-columns:1.5fr 1fr;align-items:start;gap:15px}
+.hr-footer-brand{font:500 1.25rem Georgia,serif;color:var(--hr-heading);text-decoration:none}
+.hr-footer-inner p{font-size:.88rem;line-height:1.5;margin:6px 0}
+.hr-footer-links{display:flex;align-items:center;justify-content:flex-end;gap:10px 15px;flex-wrap:wrap;font-size:.85rem}
+.hr-footer-note{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--hr-line)}
+.hr-home-intro{max-width:80ch;font-size:1.05rem;line-height:1.7;margin:0 0 24px}
+.hr-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:12px 0 28px}
+.hr-home-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--hr-surface);border:1px solid var(--hr-line);border-radius:15px;box-shadow:0 3px 10px #20132808}
+.hr-home-card .hr-journey-hero{border:0;border-radius:0;border-bottom:1px solid var(--hr-j-line);padding:15px 16px;margin:0;min-height:92px;box-shadow:none}
+.hr-home-card .hr-journey-title{font-size:clamp(1.28rem,2.4vw,1.78rem);margin:3px 0}
+.hr-home-card .hr-journey-kicker{font-size:10px;letter-spacing:1.1px}
+.hr-home-card-body{padding:15px 16px;display:flex;flex-direction:column;flex:1}
+.hr-home-card-body p{color:var(--hr-text);margin:0 0 14px;line-height:1.55;font-size:.91rem}
+.hr-home-actions{display:grid;gap:9px;margin-top:auto}
+.hr-home-action,.hr-home-action:visited{display:block;text-align:center;font:600 .88rem/1.3 Arial,sans-serif;text-decoration:none;background:var(--hr-card-action,#782446);border:1px solid var(--hr-card-action,#782446);color:white;border-radius:8px;padding:10px 9px;min-height:42px}
+.hr-home-action:hover{filter:brightness(.92);text-decoration:none;color:white}
+.hr-home-secondary,.hr-home-secondary:visited{text-align:center;font-size:.85rem;font-weight:600;color:var(--hr-link)}
+.hr-home-card[data-family=network]{--hr-card-action:#21518a}
+.hr-home-card[data-family=security]{--hr-card-action:#205c45}
+.hr-home-card[data-family=bible]{--hr-card-action:#542684}
+.hr-home-card[data-family=trading]{--hr-card-action:#79501e}
+.hr-home-card[data-family=career]{--hr-card-action:#654269}
+.hr-home-about{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border:1px solid var(--hr-line);background:var(--hr-surface);padding:20px;border-radius:13px}
+.hr-home-about h2{margin:0;font:500 1.5rem Georgia,serif;color:var(--hr-heading)}
+.hr-home-about p{margin:0;max-width:80ch}
+.hr-home-about a{font-weight:600}
+body .prep-card{background:var(--hr-surface);border-color:var(--hr-accent);color:var(--hr-text)}
+body .prep-card h2{color:var(--hr-heading)}
+body .prep-button{color:var(--hr-link)}
+html[data-hr-theme=dark] .hr-site-header,html[data-hr-theme=dark] .hr-site-footer{background:var(--hr-surface);border-color:var(--hr-line)}
+html[data-hr-theme=dark] .hr-nav-link,html[data-hr-theme=dark] .hr-nav-link:visited{color:var(--hr-nav-bright,var(--hr-text));border-bottom-color:var(--hr-nav-bright,var(--hr-line))}
+html[data-hr-theme=dark] .hr-nav-link:is(:hover,:focus-visible,.hr-nav-active){color:var(--hr-nav-bright,var(--hr-text));background:var(--hr-nav-dark-tint,var(--hr-surface))}
+html[data-hr-theme=dark] .hr-nav-link.hr-nav-active{box-shadow:inset 0 -2px 0 var(--hr-nav-bright,var(--hr-line))}
+html[data-hr-theme=dark] .hr-page .post-content > table th,html[data-hr-theme=dark] .hr-page .post-content > table td{background:var(--hr-surface);color:var(--hr-text);border-color:var(--hr-line)}
+html[data-hr-theme=dark] .hr-page .post-content > pre,html[data-hr-theme=dark] .hr-page .post-content > blockquote{background:var(--hr-surface);color:var(--hr-text)}
+/* Preserve tested native application palettes; Bible Study supplies its own complete dark UI. */
+html[data-hr-theme=dark] :is(#wellness-studio,#hr-practice,#hr-lab,.sf-security){color-scheme:light;background:#fbfafc;color:#243247;border-radius:12px;padding:clamp(8px,1.5vw,14px);--hr-link:#245889;--hr-heading:#1c477d;--hr-bright:#205c45}
+html[data-hr-theme=dark] #wellness-studio{color:#352433;background:#fcf5f6;--hr-link:#782446;--hr-heading:#782446}
+html[data-hr-theme=dark] :is(#hr-practice,#hr-lab,.sf-security) a:not(.hr-study-nav a){color:#245889}
+html[data-hr-theme=dark] :is(#hr-practice,#hr-lab,.sf-security) :is(h1,h2,h3){color:#1c477d}
+html[data-hr-theme=dark] :is(#hr-practice,#hr-lab,.sf-security) :is(input,select,textarea){background:white;color:#243247}
+html[data-hr-theme=dark] body .hr-journey-hero[data-hr-journey] .hr-journey-title{color:var(--hr-j-title)}
+html[data-hr-theme=dark] body .hr-journey-hero[data-hr-journey] .hr-journey-kicker{color:var(--hr-j-title)}
+html[data-hr-theme=dark] body .hr-journey-hero[data-hr-journey] :is(.hr-journey-subtitle,.post-meta){color:var(--hr-j-ink)}
+@media(max-width:980px){.hr-site-nav{display:none}.hr-mobile-menu{display:block}.hr-site-header .hr-site-shell{padding-block:10px}.hr-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main.page-content{padding:15px 0}.hr-home-grid,.hr-footer-inner{grid-template-columns:1fr}.hr-footer-links{justify-content:flex-start}.hr-home-card .hr-journey-title{font-size:1.48rem}.hr-home-card .hr-journey-hero{min-height:auto}.hr-site-brand{white-space:normal}.hr-site-header .hr-site-shell{gap:8px}.hr-page .post-content > h2{font-size:1.35rem}.hr-home-intro{font-size:1rem}}
+@media print{.hr-site-header,.hr-site-footer,.hr-site-settings,.hr-back-to-top,.hr-breadcrumb,.hr-skip-link{display:none!important}main.page-content{padding:0}html[data-hr-theme=dark] main.page-content{background:white;color:black}}
+html[data-hr-theme=light] body:not(.hr-theme-bible){--hr-control:var(--hr-tone-light);--hr-control-text:var(--hr-tone);--hr-active:var(--hr-tone);--hr-active-text:white;--hr-border:var(--hr-line)}
+html[data-hr-theme=dark] body:not(.hr-theme-bible){--hr-control:#2b2632;--hr-control-text:var(--hr-text);--hr-active:var(--hr-bright);--hr-active-text:#1c1420;--hr-border:var(--hr-line)}
+/* Ensure Markdown-generated empty paragraph nodes do not occupy grid cells. */
+.hr-home-grid > p:empty{display:none}
+.hr-home-card .hr-journey-hero[data-hr-journey] .hr-journey-title{font-size:clamp(1.3rem,2.4vw,1.78rem);margin:3px 0}
+.hr-home-card .hr-journey-hero[data-hr-journey] .hr-journey-kicker{font-size:10px;letter-spacing:1.1px}
+@media(max-width:600px){.hr-home-card .hr-journey-hero[data-hr-journey] .hr-journey-title{font-size:1.48rem}}

@@ -23,7 +23,7 @@ email: HerbalRancher@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   "Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement."
 excerpt_separator: "<!--more-->"
-baseurl: "/" # the subpath of your site, e.g. /blog
+baseurl: "" # user-site root
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: HerbalRancher
 github_username:  Herbal-Rancher
@@ -31,9 +31,10 @@ linkedin_username: sherri-sanders-scott
 
 # Header features
 header_pages:
+  - index.markdown
   - network-portfolio/index.markdown
   - security-portfolio/index.markdown
-#   - Trading/index.markdown
+  - Trading/index.markdown
   - wellness/index.markdown
   - Bible/index.markdown
   - About/index.markdown
@@ -63,3 +64,12 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Release v1.0: source/build-only files are not published.
+exclude:
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - HR-V1.0-INSTALL.md
+  - JOURNEY-HEADERS-INSTALL.md
+  - SITE-WIDE-THEME.md

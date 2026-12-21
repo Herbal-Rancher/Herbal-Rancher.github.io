@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/vocabulary/
 nav_order: 1
+title: "Trading Vocabulary"
 ---
 
----
----
----
-# Vocabulary
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

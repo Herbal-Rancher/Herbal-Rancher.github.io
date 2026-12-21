@@ -1,0 +1,10 @@
+{%- capture nav_family_raw -%}{% include hr-journey-family.html %}{%- endcapture -%}
+{%- assign nav_family = nav_family_raw | strip -%}
+{%- case nav_family -%}
+{%- when 'network-lab' -%}{%- assign nav_family = 'network' -%}
+{%- when 'security-lab' -%}{%- assign nav_family = 'security' -%}
+{%- when 'fitness','nutrition' -%}{%- assign nav_family = 'wellness' -%}
+{%- endcase -%}
+{% for journey in site.data.hr_navigation %}
+<a class="hr-nav-link{% if journey.family == nav_family %} hr-nav-active{% endif %}" data-hr-nav-family="{{ journey.family }}" href="{{ journey.url | relative_url }}"{% if page.url == journey.url %} aria-current="page"{% elsif journey.family == nav_family and journey.family != 'home' %} aria-current="location"{% endif %}>{{ journey.label | escape }}</a>
+{% endfor %}

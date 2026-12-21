@@ -3,7 +3,6 @@ layout: default
 title: Bible Study
 permalink: /bible-study/
 ---
-{% include hr-appearance.html %}
 <link rel="stylesheet" href="{{ '/assets/bible094/' | relative_url }}study.css">
 <div id="blc" markdown="0">
 <header id="blc-top" tabindex="-1"><small>HERBAL RANCHER &nbsp; / &nbsp; STUDY CENTER</small><h1>Bible Study</h1><p>Observe carefully. Interpret in context. Live what you learn.</p></header>

@@ -3,22 +3,19 @@
 layout: page
 permalink: /trading/roadmap/
 nav_order: 1
+title: "Learning Roadmap"
 ---
 
----
----
----
-# Learning Roadmap
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 
-![Learning Philosophy](/assets/images/ztrading/learning-philosophy.png)
+![Learning Philosophy](/assets/images/zinvesting/learning-philosophy.png)
 
 ---
 ---
 ---
 
-![Trading Journey](/assets/images/ztrading/trading-journey.png)
+![Trading Journey](/assets/images/zinvesting/investing-journey.png)
 
 ---
 
@@ -30,14 +27,14 @@ Build a solid understanding of trading fundamentals.
 
 ### Explore
 
-* [Market Basics](/trading/trade-cyclopedia/#market-basics)
-* [Trading Basics](/trading/trade-cyclopedia/#trading-basics)
-* [Market Participants](/trading/trade-cyclopedia/#market-participants)
-* [Bull & Bear Markets](/trading/trade-cyclopedia/#bull-bear-markets)
-* [Market Cycles](/trading/trade-cyclopedia/#market-cycles)
-* [Financial Goals](/trading/trade-cyclopedia/#financial-goals)
-* [Risk vs Reward](/trading/trade-cyclopedia/#risk-vs-reward)
-* [Compound Growth](/trading/trade-cyclopedia/#compound-growth)
+* Market Basics (planned)
+* Trading Basics (planned)
+* Market Participants (planned)
+* Bull & Bear Markets (planned)
+* Market Cycles (planned)
+* Financial Goals (planned)
+* Risk vs Reward (planned)
+* Compound Growth (planned)
 
 ---
 
@@ -49,16 +46,16 @@ Develop a repeatable tradement process.
 
 ### Explore
 
-* [Triple Analysis](/trading/trade-cyclopedia/#triple-analysis)
-* [Fundamental Analysis](/trading/trade-cyclopedia/#fundamental-analysis)
-* [Technical Analysis](/trading/trade-cyclopedia/#technical-analysis)
-* [Market Tone](/trading/trade-cyclopedia/#market-tone)
-* [Support & Resistance](/trading/trade-cyclopedia/#support-resistance)
-* [Trend Lines](/trading/trade-cyclopedia/#trend-lines)
-* [Volume](/trading/trade-cyclopedia/#volume)
-* [Breakouts](/trading/trade-cyclopedia/#breakouts)
-* [Rolling Stocks](/trading/trade-cyclopedia/#rolling-stocks)
-* [Buy & Sell Points](/trading/trade-cyclopedia/#buy-sell-points)
+* Triple Analysis (planned)
+* Fundamental Analysis (planned)
+* Technical Analysis (planned)
+* Market Tone (planned)
+* Support & Resistance (planned)
+* Trend Lines (planned)
+* Volume (planned)
+* Breakouts (planned)
+* Rolling Stocks (planned)
+* Buy & Sell Points (planned)
 
 ---
 
@@ -70,12 +67,12 @@ Recognize high-probability chart setups.
 
 ### Explore
 
-* [Candlesticks](/trading/trade-cyclopedia/#candlesticks)
-* [Price Action](/trading/trade-cyclopedia/#price-action)
-* [Trend Channels](/trading/trade-cyclopedia/#trend-channels)
-* [Chart Patterns](/trading/trade-cyclopedia/#chart-patterns)
-* [Pattern Changes](/trading/trade-cyclopedia/#pattern-changes)
-* [Volume Confirmation](/trading/trade-cyclopedia/#volume-confirmation)
+* Candlesticks (planned)
+* Price Action (planned)
+* Trend Channels (planned)
+* Chart Patterns (planned)
+* Pattern Changes (planned)
+* Volume Confirmation (planned)
 
 ---
 
@@ -87,14 +84,14 @@ Practice the process without risking capital.
 
 ### Explore
 
-* [Trading Plan](/trading/trade-cyclopedia/#trading-plan)
-* [Trading Checklist](/trading/trade-cyclopedia/#trading-checklist)
-* [Entry Rules](/trading/trade-cyclopedia/#entry-rules)
-* [Stop Loss](/trading/trade-cyclopedia/#stop-loss)
-* [Position Sizing](/trading/trade-cyclopedia/#position-sizing)
-* [Risk Management](/trading/trade-cyclopedia/#risk-management)
-* [Trading Journal](/trading/trade-cyclopedia/#trading-journal)
-* [Paper Trading](/trading/trade-cyclopedia/#paper-trading)
+* Trading Plan (planned)
+* Trading Checklist (planned)
+* Entry Rules (planned)
+* Stop Loss (planned)
+* Position Sizing (planned)
+* Risk Management (planned)
+* Trading Journal (planned)
+* Paper Trading (planned)
 
 ---
 
@@ -106,13 +103,13 @@ Learn from every trade through structured review.
 
 ### Explore
 
-* [Trade Setup](/trading/trade-cyclopedia/#trade-setup)
-* [Trade Execution](/trading/trade-cyclopedia/#trade-execution)
-* [Results](/trading/trade-cyclopedia/#results)
-* [Lessons Learned](/trading/trade-cyclopedia/#lessons-learned)
-* [After Action Review](/trading/trade-cyclopedia/#after-action-review)
-* [Confidence Score](/trading/trade-cyclopedia/#confidence-score)
-* [Monthly Review](/trading/trade-cyclopedia/#monthly-review)
+* Trade Setup (planned)
+* Trade Execution (planned)
+* Results (planned)
+* Lessons Learned (planned)
+* After Action Review (planned)
+* Confidence Score (planned)
+* Monthly Review (planned)
 
 ---
 
@@ -124,14 +121,14 @@ Expand knowledge and develop additional trading skills.
 
 ### Explore
 
-* [Options Trading](/trading/trade-cyclopedia/#options-trading)
-* [Covered Calls](/trading/trade-cyclopedia/#covered-calls)
-* [Credit Spreads](/trading/trade-cyclopedia/#credit-spreads)
-* [LEAPS](/trading/trade-cyclopedia/#leaps)
-* [Dividend Trading](/trading/trade-cyclopedia/#dividend-trading)
-* [Swing Trading](/trading/trade-cyclopedia/#swing-trading)
-* [Portfolio Management](/trading/trade-cyclopedia/#portfolio-management)
-* [Trading Psychology](/trading/trade-cyclopedia/#trading-psychology)
+* Options Trading (planned)
+* Covered Calls (planned)
+* Credit Spreads (planned)
+* LEAPS (planned)
+* Dividend Trading (planned)
+* Swing Trading (planned)
+* Portfolio Management (planned)
+* Trading Psychology (planned)
 
 ---
 
@@ -161,9 +158,7 @@ Continuous Improvement
 
 📷 **Coming Soon:** Trading System Diagram
 
-![Trading System](/assets/images/trading/trading-system.png)
-
-➡️ **[My Trading System](/trading/trading-system/)**
+➡️ **My Trading System (planned)**
 
 
 ---

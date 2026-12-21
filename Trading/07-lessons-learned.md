@@ -2,12 +2,9 @@
 layout: page
 permalink: /trading/lessons/
 nav_order: 1
+title: "Lessons Learned"
 ---
 
----
----
----
-# Lessons
 
 > **Lifelong learning through disciplined practice, thoughtful reflection, and continuous improvement.**
 

@@ -18,7 +18,7 @@
   if(!hosts.length){
    const container=document.querySelector('main .wrapper')||document.querySelector('main')||document.querySelector('.page-content')||document.body;
    if(!container)return;
-   const host=document.createElement('div');host.className='hr-appearance-placement';host.setAttribute('data-hr-theme-controls','');container.prepend(host);hosts=[host];
+   const host=document.createElement('div');host.className='hr-appearance-placement';host.setAttribute('data-hr-theme-controls','');container.append(host);hosts=[host];
   }
   for(const host of hosts){
    if(host.querySelector('[data-hr-theme-select]'))continue;

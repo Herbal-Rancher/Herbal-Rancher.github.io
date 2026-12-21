@@ -3,6 +3,8 @@ layout: page
 hr_theme: network
 title: Network+ Objective Review
 permalink: /network-portfolio/network-plus/review/
+hr_header_title: "Network+ Objective Review"
+hr_header_description: "Revisit the objectives, study in context and connect theory to practice."
 ---
 <a id="hr-top"></a>
 <nav class="hr-study-nav" aria-label="Network Plus learning navigation" markdown="0"><a href="{{ '/network-portfolio/network-plus/' | relative_url }}">Study Center</a><a href="{{ '/network-portfolio/network-plus/practice/' | relative_url }}">Practice Center</a><a href="{{ '/network-portfolio/network-plus/review/' | relative_url }}" aria-current="page">Objective Review</a><a href="{{ '/network-portfolio/network-plus/exercises/' | relative_url }}">Interactive Lab</a><a href="{{ '/network-portfolio/network-plus/performance/' | relative_url }}">Performance Dashboard</a></nav>

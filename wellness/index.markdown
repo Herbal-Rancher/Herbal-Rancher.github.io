@@ -3,6 +3,8 @@ layout: page
 title: Wellness
 permalink: /wellness/
 hr_theme: wellness
+hr_header_title: "Wellness"
+hr_header_description: "Faith, nutrition, fitness and healthy aging."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/wellness.css' | relative_url }}">

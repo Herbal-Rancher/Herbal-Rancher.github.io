@@ -2,13 +2,9 @@
 layout: page
 permalink: /network-portfolio/labs/
 nav_exclude: true
+title: "Lab Walkthroughs"
 ---
 
----
----
----
-
-# Lab Walkthroughs
 
 This section documents hands-on labs, configurations, troubleshooting processes, and technical implementation activities completed throughout my Network Technology coursework.
 

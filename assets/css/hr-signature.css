@@ -7,7 +7,7 @@ body.hr-theme-trading { --hr-accent:#B58A35; --hr-bright:#E6C77F; }
 body .site-header { border-top:5px solid var(--hr-accent); }
 body .post-header { border-inline-start:5px solid var(--hr-accent); background:rgba(128,128,128,.06); background:color-mix(in srgb,var(--hr-accent) 11%,transparent); padding:1rem 1.25rem; border-radius:0 8px 8px 0; }
 body .post-header .post-title { margin-bottom:0; }
-body .page-content h2 { border-bottom:1px solid var(--hr-accent); padding-bottom:.25rem; }
+body .page-content .post-content > h2 { border-bottom:1px solid var(--hr-accent); padding-bottom:.25rem; }
 body .site-nav a[href*="/network-portfolio/"] { border-bottom:2px solid #2563A6; }
 body .site-nav a[href*="/security-portfolio/"] { border-bottom:2px solid #27835C; }
 body .site-nav a[href*="/bible-study/"] { border-bottom:2px solid #7952A0; }
