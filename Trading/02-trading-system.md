@@ -13,6 +13,6 @@ hr_journey: trading
 - **Practice:** Simulate order mechanics before considering real money. Waiting or passing is a valid decision.
 - **Review:** Document actual fills, results and whether you followed the plan. Select a specific improvement.
 
-[Open Stock Analysis Center]({{ '/trading/' | relative_url }}#analysis) · [Open Trade Planner]({{ '/trading/' | relative_url }}#planner)
+[Open Guided Trading Workflow]({{ '/trading/' | relative_url }}#workflow) · [Open Stock Analysis Center]({{ '/trading/' | relative_url }}#analysis) · [Open Trade Planner]({{ '/trading/' | relative_url }}#planner)
 
 [Return to Trading Workspace]({{ '/trading/' | relative_url }})

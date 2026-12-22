@@ -2,12 +2,14 @@
 "use strict";
 const root=document.querySelector("#tj"); if(!root)return;
 const $=id=>document.getElementById("tj-"+id), C=window.TJ_CONTENT;
-const K="hr-trading-journey-v1", base=()=>({analysis:{},plan:{fees:"0",mode:"Paper",order:"Limit"},watch:[],journal:[],ready:Array(10).fill(false),quiz:{correct:0,attempted:0},favorites:[],lab:{latest:{}}});
+const K="hr-trading-journey-v1", base=()=>({analysis:{},analysisByTicker:{},plan:{fees:"0",mode:"Paper",order:"Limit"},watch:[],journal:[],ready:Array(10).fill(false),quiz:{correct:0,attempted:0},favorites:[],lab:{latest:{}},workflow:{active:null,history:[]}});
 let state=base(), persistent=true;
 try{const raw=localStorage.getItem(K);if(raw) state={...base(),...JSON.parse(raw)};}catch(e){persistent=false;}
 if(!Array.isArray(state.favorites)) state.favorites=[];
 if(!state.lab||!state.lab.latest||typeof state.lab.latest!=="object")state.lab={latest:{}};
-let watchEdit=null,journalEdit=null;
+if(!state.workflow||typeof state.workflow!=="object"||!Array.isArray(state.workflow.history))state.workflow={active:null,history:[]};
+if(state.workflow.active&&(!state.workflow.active.checkpoints||!state.workflow.active.id))state.workflow.active=null;
+let watchEdit=null,journalEdit=null,workflowJournalId=null;
 const status=(msg="")=>{$("status").textContent=msg+(persistent?"":" (Local storage unavailable; download before leaving.)");};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(state));}catch(e){persistent=false;status("Unable to save in this browser.");}};
 const esc=x=>String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -18,6 +20,8 @@ const n=x=>x!==""&&x!==null&&x!==undefined?Number(x):NaN;
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");};
 const ticker=x=>String(x??"").trim().toUpperCase();
 const validTicker=x=>/^[A-Z0-9.\-]{1,12}$/.test(ticker(x));
+if(!state.analysisByTicker||typeof state.analysisByTicker!=="object"||Array.isArray(state.analysisByTicker))state.analysisByTicker={};
+if(validTicker(state.analysis.ticker))state.analysisByTicker[ticker(state.analysis.ticker)]={...state.analysis};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const fields=f=>Object.fromEntries(new FormData(f).entries());
 function fill(f,obj){for(const e of f.elements){if(e.name&&Object.prototype.hasOwnProperty.call(obj,e.name)){if(e.type==="checkbox")e.checked=Boolean(obj[e.name]);else e.value=obj[e.name]??"";}}}
@@ -41,26 +45,35 @@ const workspaces=[
  ]]
 ];
 const nav=workspaces.flatMap(g=>g[2]);
-const tile=([id,icon,title,desc])=>'<button class="tj-tile" data-go="'+id+'" type="button"><span class="tj-tile-head"><span class="tj-icon" aria-hidden="true">'+esc(icon)+'</span><strong>'+esc(title)+'</strong><span class="tj-arrow" aria-hidden="true">→</span></span><span>'+esc(desc)+'</span></button>';
-$("tiles").innerHTML=workspaces.map(([title,desc,items])=>'<section class="tj-workspace-group"><div class="tj-group-heading"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div>'+items.map(tile).join("")+'</section>').join("");
-$("nav").innerHTML='<button type="button" data-go="home">← Workspace</button>'+workspaces.map(([title,_,items])=>'<details data-tj-menu><summary>'+esc(title)+'</summary><div class="tj-nav-list">'+items.map(([id,_,label])=>'<button type="button" data-go="'+id+'">'+esc(label)+'</button>').join("")+'</div></details>').join("");
+const foldKey="hr-trading-workspace-folds-v1";
+let folds={};try{const raw=JSON.parse(localStorage.getItem(foldKey)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))folds=raw;}catch(e){}
+const toolFoldKey="hr-trading-tool-folds-v1";
+let toolFolds={};try{const raw=JSON.parse(localStorage.getItem(toolFoldKey)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))toolFolds=raw;}catch(e){}
+const tile=([id,icon,title,desc])=>'<details class="tj-tool-fold" data-tool-fold="'+esc(id)+'"'+(toolFolds[id]?" open":"")+'><summary><span class="tj-icon" aria-hidden="true">'+esc(icon)+'</span><strong>'+esc(title)+'</strong></summary><div class="tj-tool-body"><p>'+esc(desc)+'</p><button class="tj-tile" data-go="'+esc(id)+'" type="button" aria-label="Open '+esc(title)+'">Open Tool →</button></div></details>';
+$("tiles").innerHTML=workspaces.map(([title,desc,items],i)=>'<details class="tj-workspace-group" data-workspace-fold="'+i+'"'+(folds[i]?" open":"")+'><summary class="tj-group-heading"><span class="tj-group-title">'+esc(title)+'</span><span class="tj-group-description">'+esc(desc)+'</span></summary><div class="tj-group-tools">'+items.map(tile).join("")+'</div></details>').join("");
+$("tiles").querySelectorAll("details[data-workspace-fold]").forEach(el=>el.addEventListener("toggle",()=>{folds[el.dataset.workspaceFold]=el.open;try{localStorage.setItem(foldKey,JSON.stringify(folds));}catch(e){}}));
+$("tiles").querySelectorAll("details[data-tool-fold]").forEach(el=>el.addEventListener("toggle",()=>{toolFolds[el.dataset.toolFold]=el.open;try{localStorage.setItem(toolFoldKey,JSON.stringify(toolFolds));}catch(e){}}));
+const homeFlow=$("home-workflow");homeFlow.open=Boolean(toolFolds.workflow);
+homeFlow.addEventListener("toggle",()=>{toolFolds.workflow=homeFlow.open;try{localStorage.setItem(toolFoldKey,JSON.stringify(toolFolds));}catch(e){}});
+$("nav").innerHTML='<button type="button" data-go="home">← Workspace</button><button type="button" data-go="workflow">Guided Workflow</button>'+workspaces.map(([title,_,items])=>'<details data-tj-menu><summary>'+esc(title)+'</summary><div class="tj-nav-list">'+items.map(([id,_,label])=>'<button type="button" data-go="'+id+'">'+esc(label)+'</button>').join("")+'</div></details>').join("");
 let current="home";
 function go(id,changeHash=true,focus=true){
  if(id==="help"){if(changeHash){try{history.replaceState(null,"","#help");}catch(e){location.hash="help";}}document.getElementById("help").scrollIntoView({block:"start"});return;}
- if(!["home",...nav.map(v=>v[0])].includes(id))id="home";
+ if(!["home","workflow",...nav.map(v=>v[0])].includes(id))id="home";
  current=id; $("home").hidden=id!=="home"; $("nav").hidden=id==="home";
  root.querySelectorAll("[data-view]").forEach(e=>e.hidden=e.dataset.view!==id);
  $("nav").querySelectorAll("button").forEach(e=>{if(e.dataset.go===id)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current");});
  $("nav").querySelectorAll("details[data-tj-menu]").forEach(m=>{m.dataset.active=String(Boolean(m.querySelector('[aria-current="page"]')));m.open=false;});
  if(changeHash){const hash=id==="home"?"#workspace":"#"+id;if(location.hash!==hash){try{history.replaceState(null,"",hash);}catch(e){location.hash=hash;}}}
- if(id==="watchlist")renderWatch();if(id==="planner")renderPlan();if(id==="readiness")renderReady();if(id==="journal")renderJournal();if(id==="performance")renderPerf();if(id==="patterns")renderPattern();if(id==="simulator")renderSim();if(id==="knowledge")renderTerms();if(id==="analysis"){renderAnalysisMetrics();if(af.elements.closes.value)renderAnalysisChart();}
+ if(id==="home")renderWorkflowHome();if(id==="workflow")renderWorkflow();if(id==="watchlist")renderWatch();if(id==="planner")renderPlan();if(id==="readiness")renderReady();if(id==="journal")renderJournal();if(id==="performance")renderPerf();if(id==="patterns")renderPattern();if(id==="simulator")renderSim();if(id==="knowledge")renderTerms();if(id==="analysis"){renderSavedResearch();renderAnalysisMetrics();if(af.elements.closes.value)renderAnalysisChart();}
+ renderWorkflowBar();
  if(focus){const h=id==="home"?$("home").querySelector("h2"):root.querySelector('[data-view="'+id+'"] h2');if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true});root.scrollIntoView({behavior:"auto",block:"start"});}}
 }
 root.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go);}});
 function syncWorkspaceHash(){
  const id=location.hash.slice(1);
  if(!id||id==="workspace"||id==="home")go("home",false,false);
- else if(nav.some(([view])=>view===id))go(id,false,false);
+ else if(id==="workflow"||nav.some(([view])=>view===id))go(id,false,false);
  else if(id==="help"||id==="tj-help"){requestAnimationFrame(()=>document.getElementById("help").scrollIntoView({block:"start"}));}
  // Leave site anchors (e.g. Back to Top and Skip to Content) to the browser.
 }
@@ -95,10 +108,45 @@ function readAnalysis(){
  const d=fields(af);d.ticker=ticker(d.ticker);if(!analysisOK(d)){notifyInvalid("Enter a ticker, review date and source.");return null;}
  if(n(d.support)>=n(d.resistance)&&d.support&&d.resistance){notifyInvalid("Support must be below resistance, or leave a level blank.");return null;}return d;
 }
-function saveAnalysis(){const d=readAnalysis();if(!d)return null;if(!equalFields(d,state.analysis)) resetReady();state.analysis=d;save();status("Research saved for "+d.ticker+".");return d;}
+function saveAnalysis(){const d=readAnalysis();if(!d)return null;if(validTicker(state.analysis.ticker)&&ticker(state.analysis.ticker)!==d.ticker&&!confirm("You changed the ticker. Confirm that all entered evidence belongs to "+d.ticker+", or use New Research to start a blank form."))return null;if(!equalFields(d,state.analysis)) resetReady();state.analysis=d;state.analysisByTicker[d.ticker]={...d};save();renderSavedResearch(d.ticker);status("Research saved for "+d.ticker+".");return d;}
 af.addEventListener("submit",e=>{e.preventDefault();saveAnalysis();});
 af.addEventListener("input",()=>{renderAnalysisMetrics();if(af.elements.closes.value||af.elements.volumes.value){$("chart-results").textContent="Inputs changed. Calculate the chart summary to refresh."; $("analysis-chart").hidden=true;}else{$("chart-results").textContent="";$("analysis-chart").hidden=true;}if(state.ready.some(Boolean)){resetReady();save();status("Research changed; readiness checklist reset. Save research before continuing.");}});
-$("analysis-watch").onclick=()=>{const d=saveAnalysis();if(!d)return;const wf=$("watch-form");watchEdit=state.watch.find(x=>x.ticker===d.ticker)?.id||null;wf.reset();fill(wf,{ticker:d.ticker,date:d.date,price:d.price,source:d.source,trigger:d.techNotes||"",...(watchEdit?state.watch.find(x=>x.id===watchEdit):{})});go("watchlist");status("Review and save the watchlist candidate.");};
+function renderSavedResearch(preferred=""){
+ const sel=$("saved-research"),prior=preferred||sel.value;
+ const keys=Object.keys(state.analysisByTicker).filter(validTicker).sort();
+ sel.innerHTML='<option value="">Choose Saved Research</option>'+keys.map(key=>'<option value="'+esc(key)+'">'+esc(key+" · "+(state.analysisByTicker[key].date||"Date Not Recorded"))+'</option>').join("");
+ sel.value=keys.includes(prior)?prior:keys.includes(ticker(state.analysis.ticker))?ticker(state.analysis.ticker):"";
+ $("open-research").disabled=!sel.value;
+}
+function maybeDiscardAnalysis(){
+ const draft=fields(af);draft.ticker=ticker(draft.ticker);
+ const meaningful=Object.entries(draft).some(([k,v])=>!["date","horizon","decision"].includes(k)&&String(v||"").trim());
+ return !meaningful||equalFields(draft,state.analysis)||confirm("Discard unsaved research changes? Saved research will be retained.");
+}
+function loadResearch(symbol="",candidate=null){
+ if(!maybeDiscardAnalysis())return false;
+ const key=ticker(symbol),record=validTicker(key)?state.analysisByTicker[key]:null;
+ if(validTicker(state.analysis.ticker))state.analysisByTicker[ticker(state.analysis.ticker)]={...state.analysis};
+ const prior=state.analysis;af.reset();
+ state.analysis=record?{...record}:{};
+ fill(af,record||{date:today(),...(candidate?{ticker:key,date:candidate.date||today(),source:candidate.source||"",price:candidate.price||"",pattern:candidate.pattern||"",techNotes:candidate.trigger||"",risks:candidate.invalidation||""}:{})});
+ if(JSON.stringify(prior)!==JSON.stringify(state.analysis))resetReady();save();renderSavedResearch(key);renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;
+ go("analysis");
+ status(record?"Opened saved research for "+key+".":candidate?"Review and save this candidate’s research.":"New research form.");
+ return true;
+}
+function openCandidateAnalysis(x){loadResearch(x.ticker,x);}
+$("saved-research").onchange=()=>{$("open-research").disabled=!$("saved-research").value;};
+$("open-research").onclick=()=>{const key=$("saved-research").value;if(key)loadResearch(key);};
+$("new-research").onclick=()=>loadResearch();
+$("analysis-watch").onclick=()=>{
+ const d=saveAnalysis();if(!d)return;
+ const existing=state.watch.find(x=>x.ticker===d.ticker);
+ const updates={ticker:d.ticker,date:d.date,price:d.price,source:d.source,pattern:d.pattern||existing?.pattern||"",trigger:existing?.trigger||d.techNotes||"",invalidation:existing?.invalidation||d.risks||""};
+ if(existing&&(existing.date!==d.date||existing.source!==d.source||String(existing.price||"")!==String(d.price||"")))watchChecks.forEach((_,i)=>updates["c"+i]=false);
+ editWatch(existing,updates);go("watchlist");$("watch-editor").open=true;
+ status("Review the transferred observations, monitoring levels and evidence checklist before saving.");
+};
 $("analysis-plan").onclick=()=>{const d=saveAnalysis();if(!d)return;const pf=$("plan-form");if(ticker(pf.elements.ticker.value)!==d.ticker){pf.reset();fill(pf,{ticker:d.ticker,fees:"0",mode:"Paper",order:"Limit"});}go("planner");status("Define your own entry, stop and target using the evidence.");};
 function renderAnalysisMetrics(){
  const d=fields(af),price=n(d.price),eps=n(d.eps),income=n(d.netIncome),equity=n(d.avgEquity),rev=n(d.revenue),prior=n(d.priorRevenue);
@@ -258,20 +306,105 @@ function modeQuiz(active){quizActive=active;$("pattern-library").hidden=active;$
 $("pattern-learn").onclick=()=>modeQuiz(false);$("pattern-quiz").onclick=()=>modeQuiz(true);
 // Watchlist
 const wf=$("watch-form"), watchChecks=["Market context documented","Company research documented","Chart evidence documented","Entry condition specified","Event and liquidity risks reviewed"];
+const watchStages=["Researching","Monitoring","On Hold","Archived"];
+const watchSelected=new Set();
 $("watch-checks").innerHTML=watchChecks.map((x,i)=>'<label class="tj-check"><input type="checkbox" name="c'+i+'">'+esc(tc(x))+'</label>').join("");
-fill(wf,{date:today()});
+wf.elements.pattern.innerHTML='<option value="">Not Evaluated</option>'+groupedPatternOptions("",true)+'<option value="Unclear / other">Unclear / Other</option>';
+wf.elements.date.max=today();
+fill(wf,{date:today(),stage:"Researching"});
 const wscore=x=>watchChecks.reduce((a,_,i)=>a+(x["c"+i]?1:0),0);
-function renderWatch(){
- const all=[...state.watch].sort((a,b)=>wscore(b)-wscore(a)||String(b.date).localeCompare(String(a.date))||a.ticker.localeCompare(b.ticker));if(!all.length){$("watch-results").innerHTML=empty("No candidates yet. Add one after researching current data.");return;}
- const row=(x,i)=>'<tr><td>'+esc(i+1)+'</td><td><strong>'+esc(x.ticker)+'</strong><br><small>'+esc(x.date)+' · '+esc(x.source)+'</small></td><td>'+esc(x.price?money(n(x.price)):"—")+'</td><td>'+esc(x.trigger)+'</td><td>'+wscore(x)+'/5</td><td><div class="tj-row"><button type="button" data-watch-edit="'+esc(x.id)+'">Edit</button><button type="button" data-watch-plan="'+esc(x.id)+'">Plan</button><button type="button" class="tj-danger" data-watch-delete="'+esc(x.id)+'">Delete</button></div></td></tr>';
- const table=(arr,offset)=>'<div class="tj-tablewrap"><table><thead><tr><th>Rank</th><th>Ticker / Source</th><th>Price</th><th>Conditions</th><th>Evidence</th><th>Actions</th></tr></thead><tbody>'+arr.map((x,i)=>row(x,i+offset)).join("")+'</tbody></table></div>';
- $("watch-results").innerHTML=table(all.slice(0,10),0)+(all.length>10?'<details><summary>Additional Candidates ('+(all.length-10)+')</summary>'+table(all.slice(10),10)+'</details>':"");
+const wstage=x=>watchStages.includes(x.stage)?x.stage:"Researching";
+const dateValid=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
+const wdue=(x,now=today())=>wstage(x)!=="Archived"&&dateValid(x.nextReview)&&x.nextReview<=now;
+const pos=x=>Number.isFinite(n(x))&&n(x)>0;
+const validLevels=x=>(!x.lower||pos(x.lower))&&(!x.upper||pos(x.upper))&&(!x.lower||!x.upper||n(x.lower)<n(x.upper));
+function watchRange(x){
+ if(!x.lower&&!x.upper)return "No Levels Set";
+ if(!validLevels(x))return "Review Levels";
+ if(!pos(x.price))return "Price Not Entered";
+ const p=n(x.price),lo=n(x.lower),hi=n(x.upper);
+ if(pos(x.lower)&&p<lo)return "Below Lower Level";
+ if(pos(x.upper)&&p>hi)return "Above Upper Level";
+ if(pos(x.lower)&&p===lo)return "At Lower Level";
+ if(pos(x.upper)&&p===hi)return "At Upper Level";
+ if(pos(x.lower)&&pos(x.upper))return "Between Levels";
+ return pos(x.lower)?"Above Lower Level":"Below Upper Level";
 }
-function newWatch(){watchEdit=null;wf.reset();fill(wf,{date:today()});}
-$("watch-new").onclick=newWatch;
-wf.addEventListener("submit",e=>{e.preventDefault();const d=fields(wf);d.ticker=ticker(d.ticker);if(!validTicker(d.ticker)||!d.source.trim()||!d.trigger.trim()){status("Complete the ticker, evidence source and conditions.");return;}watchChecks.forEach((_,i)=>d["c"+i]=wf.elements["c"+i].checked);
- const other=state.watch.find(x=>x.ticker===d.ticker&&x.id!==watchEdit);if(other&&!confirm("Replace existing candidate for "+d.ticker+"?"))return;d.id=watchEdit||other?.id||uid();state.watch=state.watch.filter(x=>x.id!==d.id&&x.id!==other?.id);state.watch.push(d);save();renderWatch();newWatch();status("Candidate saved: "+d.ticker);});
-$("watch-results").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;let id=b.dataset.watchEdit||b.dataset.watchPlan||b.dataset.watchDelete;let x=state.watch.find(v=>v.id===id);if(!x)return;if(b.dataset.watchEdit){newWatch();watchEdit=x.id;fill(wf,x);wf.scrollIntoView({block:"start"});status("Editing "+x.ticker);}if(b.dataset.watchDelete&&confirm("Delete "+x.ticker+" from your watchlist?")){state.watch=state.watch.filter(v=>v.id!==id);if(watchEdit===id)newWatch();save();renderWatch();status("Candidate deleted.");}if(b.dataset.watchPlan){const pf=$("plan-form");if(ticker(pf.elements.ticker.value)!==x.ticker){pf.reset();fill(pf,{ticker:x.ticker,fees:"0"});}go("planner");status("Plan this candidate using independently verified levels.");}});
+function rankedWatch(rows,{query="",filter="active",sort="evidence"}={},now=today()){
+ const q=query.trim().toLowerCase(),norm=x=>String(x??"");
+ const dateSort=(a,b)=>norm(b.date).localeCompare(norm(a.date));
+ const evidenceSort=(a,b)=>wscore(b)-wscore(a)||dateSort(a,b)||norm(a.ticker).localeCompare(norm(b.ticker));
+ const dueSort=(a,b)=>(dateValid(a.nextReview)?a.nextReview:"9999-99-99").localeCompare(dateValid(b.nextReview)?b.nextReview:"9999-99-99")||evidenceSort(a,b);
+ return rows.filter(x=>{
+  const stage=wstage(x),matchStage=filter==="all"||filter==="active"&&stage!=="Archived"||filter==="due"&&wdue(x,now)||stage===filter;
+  return matchStage&&(!q||[x.ticker,x.sector,x.pattern,x.trigger,x.source,x.invalidation].some(v=>norm(v).toLowerCase().includes(q)));
+ }).sort(sort==="review"?dueSort:sort==="recent"?(a,b)=>dateSort(a,b)||evidenceSort(a,b):sort==="ticker"?(a,b)=>norm(a.ticker).localeCompare(norm(b.ticker))||evidenceSort(a,b):evidenceSort);
+}
+function watchReviewText(x){return !dateValid(x.nextReview)?"Not Scheduled":wdue(x)?(x.nextReview===today()?"Due Today":"Overdue"):x.nextReview;}
+function getResearch(symbol){const key=ticker(symbol);if(!validTicker(key))return null;return state.analysisByTicker[key]||((ticker(state.analysis.ticker)===key)?state.analysis:null);}
+function selectedWatch(){return [...watchSelected].map(id=>state.watch.find(x=>x.id===id)).filter(Boolean);}
+const watchedPrice=x=>pos(x.price)?money(n(x.price)):"—";
+const watchedLevel=(x,key)=>pos(x[key])?money(n(x[key])):"—";
+function renderCompare(){
+ const records=selectedWatch(),count=records.length,btn=$("watch-compare");
+ btn.textContent="Compare Selected ("+count+")";btn.disabled=count<2;$("watch-compare-clear").disabled=count===0;
+ const panel=$("watch-comparison");panel.hidden=count<2;
+ if(count<2){panel.open=false;$("watch-compare-results").innerHTML="";return;}
+ const snapshot=x=>getResearch(x.ticker)||{};
+ const row=(label,fn)=>'<tr><th scope="row">'+esc(label)+'</th>'+records.map(x=>'<td>'+esc(fn(x)??"—")+'</td>').join("")+'</tr>';
+ const rs=[
+ ["Research Status",wstage],["Sector / Industry",x=>x.sector||"—"],["Chart Pattern",x=>x.pattern?tc(x.pattern):"—"],["Evidence Documented",x=>wscore(x)+"/5"],["Missing Evidence",x=>watchChecks.filter((_,i)=>!x["c"+i]).map(tc).join("; ")||"None Unchecked"],["Reviewed On",x=>x.date||"—"],["Next Review",x=>dateValid(x.nextReview)?x.nextReview+(wdue(x)?" · "+watchReviewText(x):""):"Not Scheduled"],["Observed Price",watchedPrice],["Lower Monitoring Level",x=>watchedLevel(x,"lower")],["Upper Monitoring Level",x=>watchedLevel(x,"upper")],["Price vs. Entered Levels",watchRange],["Conditions to Monitor",x=>x.trigger||"—"],["Invalidation / Risks",x=>x.invalidation||"—"],["Watchlist Data Source",x=>x.source||"—"],["Saved Analysis Date",x=>snapshot(x).date||"Not Saved"],["Analysis Source",x=>snapshot(x).source||"—"],["Reporting Period & Units",x=>snapshot(x).reportPeriod||"—"],["Trailing EPS",x=>{const a=snapshot(x);return Number.isFinite(n(a.eps))?money(n(a.eps)):"—";}],["Trailing P/E",x=>{const a=snapshot(x);return pos(a.price)&&pos(a.eps)?fmt(n(a.price)/n(a.eps))+"×":"—";}],["Return on Common Equity",x=>{const a=snapshot(x);return pos(a.avgEquity)&&Number.isFinite(n(a.netIncome))?fmt(100*n(a.netIncome)/n(a.avgEquity))+"%":"—";}],["Revenue Growth",x=>{const a=snapshot(x);return pos(a.priorRevenue)&&Number.isFinite(n(a.revenue))&&n(a.revenue)>=0?fmt(100*(n(a.revenue)/n(a.priorRevenue)-1))+"%":"—";}]
+ ];
+ $("watch-compare-results").innerHTML='<div class="tj-tablewrap tj-compare-wrap"><table class="tj-compare-table"><thead><tr><th scope="col">Research Evidence</th>'+records.map(x=>'<th scope="col">'+esc(x.ticker)+'</th>').join("")+'</tr></thead><tbody>'+rs.map(([label,fn])=>row(label,fn)).join("")+'</tbody></table></div>';
+}
+function renderWatch(){
+ const rows=state.watch,active=rows.filter(x=>wstage(x)!=="Archived"),due=active.filter(x=>wdue(x));
+ $("watch-stats").innerHTML=stat("Active Candidates",fmt(active.length))+stat("Due for Review",fmt(due.length))+stat("Archived Candidates",fmt(rows.length-active.length));
+ const all=rankedWatch(rows,{query:$("watch-search").value,filter:$("watch-filter").value||"active",sort:$("watch-sort").value||"evidence"});
+ const shown=$("watch-scope").value==="all"?all:all.slice(0,10);
+ $("watch-count").textContent="Showing "+shown.length+" of "+all.length+" Matching Candidates";
+ const dateInfo=x=>esc(x.date||"No Review Date")+'<br><small>'+(wdue(x)?esc(x.nextReview)+" · ":"")+'<span class="'+(wdue(x)?"tj-review-due":"")+'">'+esc(watchReviewText(x))+'</span></small>';
+ const row=(x,i)=>'<tr><td class="tj-watch-order">'+(i+1)+'</td><td><label class="tj-compare-select"><input type="checkbox" data-watch-select="'+esc(x.id)+'" aria-label="Select '+esc(x.ticker)+' for Comparison"'+(watchSelected.has(x.id)?" checked":"")+'></label></td><td><strong>'+esc(x.ticker)+'</strong><br><small>'+esc(x.sector||"Sector Not Recorded")+'</small><br><small>'+esc(x.pattern?tc(x.pattern):"Pattern Not Recorded")+'</small></td><td><strong>'+esc(watchedPrice(x))+'</strong><br><small>'+esc(watchRange(x))+'</small></td><td><span class="tj-badge">'+esc(wstage(x))+'</span><br><small>'+wscore(x)+'/5 Evidence Items</small></td><td>'+dateInfo(x)+'</td><td><div class="tj-watch-actions"><button type="button" data-watch-analysis="'+esc(x.id)+'">Research</button><button type="button" data-watch-edit="'+esc(x.id)+'">Edit</button><button type="button" data-watch-plan="'+esc(x.id)+'">Plan</button></div><details class="tj-watch-more"><summary>Details</summary><p><strong>Source:</strong> '+esc(x.source||"—")+'</p><p><strong>Conditions:</strong> '+esc(x.trigger||"—")+'</p><p><strong>Invalidation / Risks:</strong> '+esc(x.invalidation||"—")+'</p><p><strong>Levels:</strong> '+esc(watchedLevel(x,"lower"))+' / '+esc(watchedLevel(x,"upper"))+'</p><button type="button" class="tj-danger" data-watch-delete="'+esc(x.id)+'">Delete Candidate</button></details></td></tr>';
+ $("watch-results").innerHTML=shown.length?'<div class="tj-tablewrap"><table class="tj-watch-table"><thead><tr><th scope="col">Order</th><th scope="col">Compare</th><th scope="col">Ticker</th><th scope="col">Observed Price</th><th scope="col">Research Status</th><th scope="col">Reviewed / Next Review</th><th scope="col">Actions</th></tr></thead><tbody>'+shown.map(row).join("")+'</tbody></table></div>':empty(rows.length?"No candidates match these filters.":"No candidates yet. Add a candidate or transfer research from Stock Analysis Center.");
+ renderCompare();
+}
+function newWatch(open=false){watchEdit=null;wf.reset();fill(wf,{date:today(),stage:"Researching"});$("watch-editor-title").textContent="Add Candidate";$("watch-editor").open=open;}
+function editWatch(x,overrides={}){
+ newWatch(true);watchEdit=x?.id||null;fill(wf,{...x,...overrides,stage:wstage(x||{})});
+ $("watch-editor-title").textContent=watchEdit?"Edit "+(x?.ticker||"Candidate"):"Add Candidate";
+ $("watch-editor").open=true;
+}
+$("watch-new").onclick=()=>{newWatch(true);wf.elements.ticker.focus();};
+$("watch-cancel").onclick=()=>{newWatch();$("watch-new").focus();};
+["watch-filter","watch-sort","watch-scope"].forEach(id=>$(id).addEventListener("change",renderWatch));
+$("watch-search").addEventListener("input",renderWatch);
+$("watch-filter-reset").onclick=()=>{$("watch-search").value="";$("watch-filter").value="active";$("watch-sort").value="evidence";$("watch-scope").value="10";renderWatch();};
+$("watch-compare").onclick=()=>{if(selectedWatch().length<2)return;renderCompare();$("watch-comparison").open=true;$("watch-comparison").scrollIntoView({block:"start"});$("watch-comparison").querySelector("summary").focus({preventScroll:true});};
+$("watch-compare-clear").onclick=()=>{watchSelected.clear();renderWatch();};
+wf.addEventListener("submit",e=>{
+ e.preventDefault();if(!wf.reportValidity())return;
+ const d=fields(wf);d.ticker=ticker(d.ticker);d.stage=wstage(d);
+ if(!validTicker(d.ticker)||!d.source.trim()||!d.trigger.trim()||!dateValid(d.date)||d.date>today()){status("Complete the ticker, past or current review date, data source and conditions.");return;}
+ if(d.nextReview&&!dateValid(d.nextReview)){status("Enter a valid next review date.");return;}
+ if(!validLevels(d)){status("Monitoring levels must be positive; lower must be below upper.");return;}
+ watchChecks.forEach((_,i)=>d["c"+i]=wf.elements["c"+i].checked);
+ const other=state.watch.find(x=>x.ticker===d.ticker&&x.id!==watchEdit);
+ if(other&&!confirm("Replace existing candidate for "+d.ticker+"?"))return;
+ d.id=watchEdit||other?.id||uid();if(other?.id&&other.id!==d.id)watchSelected.delete(other.id);
+ state.watch=state.watch.filter(x=>x.id!==d.id&&x.id!==other?.id);state.watch.push(d);save();renderWatch();newWatch();status("Candidate saved: "+d.ticker);
+});
+$("watch-results").addEventListener("change",e=>{
+ const el=e.target;if(!el.dataset.watchSelect)return;const id=el.dataset.watchSelect;
+ if(el.checked){if(watchSelected.size>=4){el.checked=false;status("Compare up to four candidates. Clear a selection first.");return;}watchSelected.add(id);}else watchSelected.delete(id);
+ renderCompare();
+});
+$("watch-results").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const id=b.dataset.watchEdit||b.dataset.watchPlan||b.dataset.watchDelete||b.dataset.watchAnalysis,x=state.watch.find(v=>v.id===id);if(!x)return;
+ if(b.dataset.watchEdit){editWatch(x);$("watch-editor").scrollIntoView({block:"start"});wf.elements.ticker.focus({preventScroll:true});status("Editing "+x.ticker);}
+ if(b.dataset.watchDelete&&confirm("Delete "+x.ticker+" from your watchlist? Saved analysis remains available.")){state.watch=state.watch.filter(v=>v.id!==id);watchSelected.delete(id);if(watchEdit===id)newWatch();save();renderWatch();status("Candidate deleted.");}
+ if(b.dataset.watchAnalysis)openCandidateAnalysis(x);
+ if(b.dataset.watchPlan){const pf=$("plan-form");if(ticker(pf.elements.ticker.value)!==x.ticker){pf.reset();fill(pf,{ticker:x.ticker,fees:"0",mode:"Paper",order:"Limit"});}go("planner");status("Plan this candidate using independently verified levels.");}
+});
 const pf=$("plan-form");
 fill(pf,state.plan);
 function planCalc(d){
@@ -338,14 +471,25 @@ const jf=$("journal-form");
 const pnl=x=>x.status==="Closed"?n(x.qty)*(n(x.exit)-n(x.entry))-(x.fees===""?0:n(x.fees)):NaN;
 function journalValid(d){if(!validTicker(d.ticker)||!d.date||!d.objective?.trim()||!d.actual?.trim()||!d.next?.trim())return false;if(d.status==="No trade")return true;return Number.isSafeInteger(n(d.qty))&&n(d.qty)>0&&Number.isFinite(n(d.entry))&&n(d.entry)>0&&(d.fees===""||Number.isFinite(n(d.fees))&&n(d.fees)>=0)&&(d.status!=="Closed"||Number.isFinite(n(d.exit))&&n(d.exit)>0&&Number.isFinite(pnl(d)));}
 function previewJournal(){const d=fields(jf),v=pnl(d);$("journal-preview").textContent=d.status==="Closed"&&Number.isFinite(v)&&n(d.qty)>0&&n(d.entry)>0&&n(d.exit)>0?"Recorded net result: "+money(v)+(n(d.plannedRisk)>0?" ("+fmt(v/n(d.plannedRisk))+" × planned risk)":""):"Closed records require actual shares, entry and exit prices. No-trade records require only the reflective fields.";}
-function newJournal(){journalEdit=null;jf.reset();fill(jf,{date:today(),fees:"0"});previewJournal();}
-newJournal();jf.addEventListener("input",previewJournal);$("journal-new").onclick=newJournal;
-$("journal-use-plan").onclick=()=>{const p=state.plan,r=planCalc(p);if(!r||r.qty<1||!validTicker(p.ticker)){status("Save a valid trade plan first.");return;}newJournal();fill(jf,{ticker:p.ticker,mode:p.mode==="Paper"?"Paper":"Real money (manual record)",status:"Open",qty:r.qty,plannedRisk:r.loss.toFixed(2),objective:p.rationale||"",evidence:state.analysis.ticker===p.ticker?[state.analysis.marketNotes,state.analysis.fundNotes,state.analysis.techNotes,state.analysis.risks].filter(Boolean).join("\n"):""});previewJournal();status("Planned quantity and risk copied. Enter actual fill prices and fees; no trade was placed.");};
-jf.addEventListener("submit",e=>{e.preventDefault();const d=fields(jf);d.ticker=ticker(d.ticker);if(!journalValid(d)){status("Complete the required reflection fields and actual entry/exit information for the selected status.");return;}if(d.status==="No trade"){d.qty="";d.entry="";d.exit="";d.fees="0";}if(d.status==="Open")d.exit="";d.id=journalEdit||uid();state.journal=state.journal.filter(x=>x.id!==d.id);state.journal.push(d);save();renderJournal();newJournal();status("Trading lab saved for "+d.ticker+".");});
-function renderJournal(){const a=[...state.journal].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));if(!a.length){$("journal-list").innerHTML=empty("No trading labs saved. Record a paper trade or no-trade decision.");return;}
- $("journal-list").innerHTML=a.map(x=>'<details><summary>'+esc(x.date)+' · '+esc(x.ticker)+' · '+esc(tc(x.mode))+' · '+esc(tc(x.status))+(x.status==="Closed"?' · '+esc(money(pnl(x))):"")+'</summary><p><strong>Process Adherence:</strong> '+esc(x.discipline)+'</p>'+[["Objective",x.objective],["Evidence",x.evidence],["Actual",x.actual],["Worked well",x.well],["What went wrong",x.wrong],["Next improvement",x.next]].filter(([,v])=>v).map(([k,v])=>'<p><strong>'+esc(tc(k))+':</strong> '+esc(v)+'</p>').join("")+'<div class="tj-btnrow"><button type="button" data-journal-edit="'+esc(x.id)+'">Edit Lab</button><button type="button" class="tj-danger" data-journal-delete="'+esc(x.id)+'">Delete</button></div></details>').join("");
+function showJournalWorkflow(){
+ const note=$("journal-workflow-note"),c=state.workflow.active;
+ note.hidden=!workflowJournalId;
+ note.textContent=workflowJournalId?(c?.id===workflowJournalId?"Linked to Guided Case · "+c.ticker+" · "+(c.route==="pass"?"No-Trade Review":"Paper Practice"):"Linked to a Saved Guided Case"):"";
 }
-$("journal-list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.journalEdit||b.dataset.journalDelete,x=state.journal.find(q=>q.id===id);if(!x)return;if(b.dataset.journalEdit){newJournal();journalEdit=id;fill(jf,x);previewJournal();jf.scrollIntoView({block:"start"});status("Editing "+x.ticker+" lab.");}if(b.dataset.journalDelete&&confirm("Delete the selected trading lab?")){state.journal=state.journal.filter(q=>q.id!==id);if(journalEdit===id)newJournal();save();renderJournal();status("Lab deleted.");}});
+function newJournal(){journalEdit=null;workflowJournalId=null;jf.reset();fill(jf,{date:today(),fees:"0"});showJournalWorkflow();previewJournal();}
+function openJournalRecord(x){newJournal();journalEdit=x.id;workflowJournalId=x.workflowId||null;fill(jf,x);showJournalWorkflow();previewJournal();}
+newJournal();jf.addEventListener("input",previewJournal);$("journal-new").onclick=newJournal;
+$("journal-use-plan").onclick=()=>{if(workflowJournalId&&state.workflow.active?.id===workflowJournalId){flowOpenJournal(state.workflow.active,"journal");return;}const p=state.plan,r=planCalc(p);if(!r||r.qty<1||!validTicker(p.ticker)){status("Save a valid trade plan first.");return;}newJournal();fill(jf,{ticker:p.ticker,mode:p.mode==="Paper"?"Paper":"Real money (manual record)",status:"Open",qty:r.qty,plannedRisk:r.loss.toFixed(2),objective:p.rationale||"",evidence:state.analysis.ticker===p.ticker?[state.analysis.marketNotes,state.analysis.fundNotes,state.analysis.techNotes,state.analysis.risks].filter(Boolean).join("\n"):""});previewJournal();status("Planned quantity and risk copied. Enter actual fill prices and fees; no trade was placed.");};
+jf.addEventListener("submit",e=>{e.preventDefault();const d=fields(jf);d.ticker=ticker(d.ticker);if(workflowJournalId){
+ const c=state.workflow.active?.id===workflowJournalId?state.workflow.active:state.workflow.history.find(x=>x.id===workflowJournalId);
+ const old=state.journal.find(x=>x.id===journalEdit);
+ if(!dateValid(d.date)||d.date>today()||d.mode!=="Paper"||d.ticker!==(c?.ticker||old?.ticker)||(c?.route==="pass"&&d.status!=="No trade"&&(!old||old.status==="No trade"))){status("A guided lab must match the case ticker and paper/no-trade path. Use New Lab for an independent record.");return;}
+ d.workflowId=workflowJournalId;
+ }if(!journalValid(d)){status("Complete the required reflection fields and actual entry/exit information for the selected status.");return;}if(d.status==="No trade"){d.qty="";d.entry="";d.exit="";d.fees="0";}if(d.status==="Open")d.exit="";d.id=journalEdit||uid();state.journal=state.journal.filter(x=>x.id!==d.id);state.journal.push(d);save();renderJournal();newJournal();status("Trading lab saved for "+d.ticker+".");});
+function renderJournal(){const a=[...state.journal].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));if(!a.length){$("journal-list").innerHTML=empty("No trading labs saved. Record a paper trade or no-trade decision.");return;}
+ $("journal-list").innerHTML=a.map(x=>'<details><summary>'+esc(x.date)+' · '+esc(x.ticker)+' · '+esc(tc(x.mode))+' · '+esc(tc(x.status))+(x.status==="Closed"?' · '+esc(money(pnl(x))):"")+'</summary>'+(x.workflowId?'<p class="tj-muted">Linked Guided Case</p>':'')+'<p><strong>Process Adherence:</strong> '+esc(x.discipline)+'</p>'+[["Objective",x.objective],["Evidence",x.evidence],["Actual",x.actual],["Worked well",x.well],["What went wrong",x.wrong],["Next improvement",x.next]].filter(([,v])=>v).map(([k,v])=>'<p><strong>'+esc(tc(k))+':</strong> '+esc(v)+'</p>').join("")+'<div class="tj-btnrow"><button type="button" data-journal-edit="'+esc(x.id)+'">Edit Lab</button><button type="button" class="tj-danger" data-journal-delete="'+esc(x.id)+'">Delete</button></div></details>').join("");
+}
+$("journal-list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.journalEdit||b.dataset.journalDelete,x=state.journal.find(q=>q.id===id);if(!x)return;if(b.dataset.journalEdit){openJournalRecord(x);jf.scrollIntoView({block:"start"});status("Editing "+x.ticker+" lab.");}if(b.dataset.journalDelete&&confirm("Delete the selected trading lab?")){state.journal=state.journal.filter(q=>q.id!==id);if(journalEdit===id)newJournal();save();renderJournal();status("Lab deleted.");}});
 function renderPerf(){
  const all=state.journal.filter(x=>x.mode===$("perf-mode").value), closed=all.filter(x=>x.status==="Closed"&&Number.isFinite(pnl(x))).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)), wins=closed.filter(x=>pnl(x)>0),losses=closed.filter(x=>pnl(x)<0),flat=closed.length-wins.length-losses.length,net=closed.reduce((s,x)=>s+pnl(x),0),assessed=all.filter(x=>["Yes","Partly","No"].includes(x.discipline)),yes=assessed.filter(x=>x.discipline==="Yes"),avg=a=>a.length?a.reduce((s,x)=>s+pnl(x),0)/a.length:NaN;
  $("perf-stats").innerHTML=stat("Closed trades",closed.length)+stat("Net realized P/L",money(net))+stat("Wins / losses / flat",wins.length+" / "+losses.length+" / "+flat)+stat("Win rate",closed.length?fmt(wins.length/closed.length*100)+"%":"—")+stat("Average win",money(avg(wins)))+stat("Average loss",money(avg(losses)))+stat("Plan adherence",assessed.length?fmt(yes.length/assessed.length*100)+"%":"—")+stat("No-trade decisions",all.filter(x=>x.status==="No trade").length);
@@ -353,6 +497,211 @@ function renderPerf(){
  const notes=[...all].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).filter(x=>x.next?.trim()).slice(0,5);$("perf-notes").innerHTML='<h3>Recent Improvements</h3>'+(notes.length?notes.map(x=>'<p><strong>'+esc(x.date+" · "+x.ticker)+':</strong> '+esc(x.next)+'</p>').join(""):empty("No reviewed labs yet."))+'<p class="tj-muted">'+(closed.length<10?"Small or empty sample; avoid treating these statistics as evidence of an edge. ":"Historical records do not predict future returns. ")+esc(yes.length+" of "+assessed.length+" assessed records marked fully followed.")+'</p>';
 }
 $("perf-mode").onchange=renderPerf;
+// Guided workflow — explicitly captured, dated paper/no-trade checkpoints.
+const flowSteps=[
+ ["analysis","Stock Analysis Center","analysis","Save ticker research with a date, source, market, company, chart and risk evidence."],
+ ["watchlist","Opportunity Watchlist","watchlist","Save the candidate and its monitoring conditions. This is a research record, not a recommendation."],
+ ["plan","Trade Planner","planner","Save a paper plan for this ticker with a valid quantity, loss budget, entry, exit and rationale."],
+ ["ready","Trade Readiness","readiness","Complete all ten preparation checks against the saved research and plan. Completion documents preparation only."],
+ ["sim","Trading Simulator","simulator","Open the fictional exercise, place a simulated order, and observe its fill, cancellation or unfilled outcome."],
+ ["journal","Trading Journal","journal","Save a linked paper or no-trade journal entry with what happened. Enter actual paper observations yourself."],
+ ["aar","After Action Review","journal","In the linked journal, record what went well, what did not, your next improvement and plan adherence."],
+ ["review","Performance Review","performance","Review the paper dashboard, return here, and document what you learned."]
+];
+const flowSkipped=(c,key)=>c.route==="pass"&&["watchlist","plan","ready","sim"].includes(key);
+const flowNext=c=>flowSteps.find(([key])=>!flowSkipped(c,key)&&!c.checkpoints[key]);
+const flowCopy=x=>JSON.parse(JSON.stringify(x));
+const flowMatch=(a,b)=>Boolean(a&&b)&&equalFields(a,b)&&equalFields(b,a);
+const flowResearchFull=d=>Boolean(d&&analysisOK(d)&&d.market&&d.marketNotes?.trim()&&d.fund&&d.fundNotes?.trim()&&d.pattern&&d.techNotes?.trim()&&d.risks?.trim());
+const flowPlanValid=(p,c)=>{const r=planCalc(p);return Boolean(r&&r.qty>0&&ticker(p.ticker)===c.ticker&&p.mode==="Paper"&&p.rationale?.trim());};
+const flowJournal=c=>{
+ const eligible=x=>x.workflowId===c.id&&ticker(x.ticker)===c.ticker&&x.mode==="Paper"&&(c.route!=="pass"||x.status==="No trade");
+ return state.journal.find(x=>x.id===c.checkpoints.journal?.data?.id&&eligible(x))||state.journal.filter(eligible).at(-1)||null;
+};
+const flowJournalValid=(j,c)=>Boolean(j&&j.workflowId===c.id&&ticker(j.ticker)===c.ticker&&j.mode==="Paper"&&journalValid(j)&&dateValid(j.date)&&j.date<=today()&&(c.route!=="pass"||j.status==="No trade"));
+let simWorkflowId=null,reviewWorkflowId=null;
+let flowReviewDraft="";
+function flowEvidence(c,key){
+ const fail=message=>({ok:false,message}),pass=(message,data)=>({ok:true,message,data});
+ if(key==="analysis"){
+  const d=getResearch(c.ticker);
+  if(!d||!analysisOK(d)||(c.route!=="pass"&&!flowResearchFull(d)))return fail(c.route==="pass"?"Save dated research with a ticker and source, even if evidence is incomplete.":"Save complete market, company, chart and risk evidence for "+c.ticker+".");
+  return pass("Saved research · "+d.date,d);
+ }
+ if(key==="watchlist"){
+  const x=state.watch.find(v=>ticker(v.ticker)===c.ticker&&wstage(v)!=="Archived"&&v.source?.trim()&&v.trigger?.trim()&&dateValid(v.date)&&v.date<=today());
+  return x?pass("Active candidate · "+wscore(x)+"/5 evidence items documented",x):fail("Save an active candidate with a dated source and monitoring conditions.");
+ }
+ if(key==="plan"){
+  const p=state.plan;
+  return flowPlanValid(p,c)?pass("Saved paper plan · "+planCalc(p).qty+" planned shares",{plan:p,calculation:planCalc(p)}):fail("Save a valid paper plan for "+c.ticker+" with an entry/exit rationale.");
+ }
+ if(key==="ready"){
+  const p=state.plan,d=getResearch(c.ticker),a=c.checkpoints.analysis?.data,b=c.checkpoints.plan?.data?.plan;
+  if(!flowResearchFull(d)||!flowPlanValid(p,c)||!flowMatch(a,d)||!flowMatch(b,p))return fail("Saved research or plan differs from the recorded checkpoints. Reopen the affected earlier checkpoint and record it again.");
+  const ad=fields(af),pd=fields(pf);ad.ticker=ticker(ad.ticker);pd.ticker=ticker(pd.ticker);
+  if(!flowMatch(state.analysis,d)||!equalFields(ad,d)||!equalFields(pd,p))return fail("Open the matching saved analysis and plan; save any draft changes before checking readiness.");
+  if(state.ready.length!==10||!state.ready.every(Boolean))return fail("Complete all ten readiness checks.");
+  return pass("10 / 10 preparation checks documented",{checks:state.ready.slice(),ticker:c.ticker,analysisDate:d.date,plan:flowCopy(p)});
+ }
+ if(key==="sim"){
+  const o=sim.order,end=sim.index>=simQuotes().length-1;
+  if(simWorkflowId!==c.id||!o||(!["Filled","Canceled"].includes(o.status)&&!end))return fail("Open the guided simulator and finish a fictional order exercise.");
+  return pass(o.type+" · "+(o.status==="Filled"?"Fictional Fill":o.status==="Canceled"?"Canceled":"Unfilled at End"),{scenario:$("sim-scenario").value,order:flowCopy(o),index:sim.index,log:sim.log.slice(),fictional:true});
+ }
+ if(key==="journal"||key==="aar"){
+  const j=flowJournal(c);
+  if(!flowJournalValid(j,c))return fail(c.route==="pass"?"Save a linked No Trade journal entry from this guided case.":"Save a linked paper journal entry from this guided case.");
+  if(key==="aar"){
+   if(!j.well?.trim()||!j.wrong?.trim()||!j.next?.trim()||!["Yes","Partly","No","Not applicable"].includes(j.discipline))return fail("Open the linked journal and complete both reflection fields, next improvement and plan adherence.");
+   return pass("After Action Review Documented",{id:j.id,well:j.well,wrong:j.wrong,next:j.next,discipline:j.discipline,status:j.status});
+  }
+  return pass("Paper Journal · "+tc(j.status),j);
+ }
+ if(key==="review"){
+  const note=$("workflow-review").value.trim();
+  if(!c.dashboardViewedAt)return fail("Open the paper performance dashboard and return here.");
+  if(!note)return fail("Enter your review and one next improvement.");
+  const j=flowJournal(c);
+  if(!flowJournalValid(j,c))return fail("The linked journal is missing or no longer matches. Reopen the journal checkpoint.");
+  if(!flowMatch(c.checkpoints.journal?.data,j))return fail("The linked journal changed since the recorded review. Reopen the After Action Review checkpoint.");
+  if(!flowMatch(c.checkpoints.aar?.data,{id:j.id,well:j.well,wrong:j.wrong,next:j.next,discipline:j.discipline,status:j.status}))return fail("The After Action Review has changed. Reopen that checkpoint.");
+  return pass("Review and Next Improvement Recorded",{note,journalId:j.id,mode:"Paper"});
+ }
+ return fail("Unknown checkpoint.");
+}
+function flowStageText(c,key){
+ const cp=c.checkpoints[key];if(!cp)return "";
+ const d=cp.data;
+ if(key==="analysis")return d.date+" · "+d.source;
+ if(key==="watchlist")return d.ticker+" · "+wscore(d)+"/5 Evidence Items";
+ if(key==="plan")return d.calculation.qty+" Planned Shares · "+money(d.calculation.loss)+" Planned Loss Scenario";
+ if(key==="ready")return "10 / 10 Checks · Preparation Documented";
+ if(key==="sim")return d.order.type+" · "+d.order.status+" · Fictional Scenario";
+ if(key==="journal")return tc(d.status)+" · "+d.date;
+ if(key==="aar")return d.next;
+ if(key==="review")return d.note;
+ return "";
+}
+function renderWorkflowHome(){
+ const c=state.workflow.active;
+ $("home-workflow-status").textContent=c?c.ticker+" · "+(flowNext(c)?.[1]||"Complete"):"Start a Paper Practice or No-Trade Review";
+ $("home-workflow-open").textContent=c?"Resume Guided Workflow":"Open Guided Workflow";
+}
+function renderWorkflowBar(){
+ const c=state.workflow.active,next=c&&flowNext(c),visible=Boolean(c&&next&&!["home","workflow"].includes(current));
+ $("workflow-bar").hidden=!visible;
+ if(!visible)return;
+ $("workflow-bar-title").textContent="Guided Case · "+c.ticker;
+ $("workflow-bar-next").textContent="Next: "+next[1];
+ $("workflow-bar-record").hidden=next[0]==="review";
+}
+function renderWorkflow(){
+ const c=state.workflow.active;
+ $("workflow-start").hidden=Boolean(c);$("workflow-active").hidden=!c;
+ if(c){
+  const next=flowNext(c),required=flowSteps.filter(([k])=>!flowSkipped(c,k)),complete=required.filter(([k])=>c.checkpoints[k]).length,pct=Math.round(100*complete/required.length);
+  $("workflow-case-title").textContent=c.ticker+" · "+(c.route==="pass"?"No-Trade Review":"Paper Practice");
+  $("workflow-case-objective").textContent=c.objective;
+  $("workflow-progress-label").textContent=complete+" / "+required.length+" Checkpoints";
+  $("workflow-progress").setAttribute("aria-valuenow",String(pct));$("workflow-progress-fill").style.width=pct+"%";
+  $("workflow-pass").hidden=c.route==="pass";
+  $("workflow-next-title").textContent=next?"Next: "+next[1]:"All Checkpoints Recorded";
+  $("workflow-next-hint").textContent=next?next[3]:"Your case is ready to be archived.";
+  $("workflow-review-label").hidden=next?.[0]!=="review";
+  $("workflow-review").value=c.reviewDraft||"";
+  const evidence=next?flowEvidence(c,next[0]):{ok:true,message:"Review complete."};
+  $("workflow-next-status").textContent=evidence.message;
+  $("workflow-open").hidden=!next;$("workflow-open").textContent=next?.[0]==="review"?"Open Paper Dashboard":"Open "+(next?.[1]||"Tool");
+  $("workflow-record").textContent=next?"Record Checkpoint":"Archive Completed Case";$("workflow-record").disabled=Boolean(next&&!evidence.ok&&next[0]!=="review");
+  $("workflow-steps").innerHTML=flowSteps.map(([key,title],i)=>{
+   const skipped=flowSkipped(c,key),record=c.checkpoints[key],active=next?.[0]===key;
+   const badge=skipped?"Not Required":record?"Recorded":active?"Current":"Pending";
+   return '<div class="tj-flow-step'+(active?' tj-flow-current':'')+'"><div class="tj-flow-number" aria-hidden="true">'+(skipped?'—':record?'✓':i+1)+'</div><div class="tj-flow-step-main"><strong>'+esc(title)+'</strong><small>'+esc(skipped?"Skipped for No-Trade Review":record?flowStageText(c,key):badge)+'</small></div><div class="tj-flow-step-action">'+(record&&!skipped?'<button type="button" data-flow-reopen="'+esc(key)+'">Reopen</button>':'<span class="tj-badge">'+esc(badge)+'</span>')+'</div></div>';
+  }).join("");
+ }
+ const history=state.workflow.history;
+ $("workflow-history-list").innerHTML=history.length?history.slice().reverse().map(x=>'<details class="tj-flow-history-item"><summary>'+esc(x.ticker)+' · '+esc(x.finished.slice(0,10))+' · '+esc(x.status)+'</summary><p><strong>Objective:</strong> '+esc(x.objective)+'</p><p><strong>Path:</strong> '+esc(x.route==="pass"?"No-Trade Review":"Paper Practice")+'</p><ul>'+flowSteps.filter(([key])=>x.checkpoints[key]&&!flowSkipped(x,key)).map(([key,title])=>'<li><strong>'+esc(title)+':</strong> '+esc(flowStageText(x,key))+'</li>').join("")+'</ul></details>').join(""):empty("No guided cases archived yet.");
+ renderWorkflowHome();renderWorkflowBar();
+}
+function flowArchive(statusName){
+ const c=state.workflow.active;if(!c)return;
+ state.workflow.history.push({...flowCopy(c),status:statusName,finished:new Date().toISOString()});state.workflow.active=null;flowReviewDraft="";simWorkflowId=null;reviewWorkflowId=null;workflowJournalId=null;showJournalWorkflow();save();renderWorkflow();status(statusName==="Completed"?"Guided case completed and saved.":"Incomplete case archived. Existing tool records retained.");
+}
+function flowRecord(){
+ const c=state.workflow.active;if(!c)return;
+ const step=flowNext(c);if(!step){flowArchive("Completed");return;}
+ const key=step[0],result=flowEvidence(c,key);
+ if(!result.ok){status(result.message);go("workflow");return;}
+ c.checkpoints[key]={at:new Date().toISOString(),data:flowCopy(result.data)};
+ if(key==="aar"&&flowJournal(c))c.checkpoints.journal={at:new Date().toISOString(),data:flowCopy(flowJournal(c))};
+ save();status(step[1]+" checkpoint recorded.");
+ if(key==="review"){flowArchive("Completed");go("workflow");return;}
+ go("workflow");
+}
+function flowOpen(){
+ const c=state.workflow.active,next=c&&flowNext(c);if(!next)return;
+ const key=next[0],symbol=c.ticker;
+ if(key==="analysis"){
+  if(ticker(af.elements.ticker.value)===symbol){go("analysis");return;}
+  loadResearch(symbol,state.watch.find(x=>x.ticker===symbol)||{ticker:symbol,date:today()});return;
+ }
+ if(key==="watchlist"){
+  const existing=state.watch.find(x=>x.ticker===symbol),d=c.checkpoints.analysis?.data||getResearch(symbol)||{};
+  if($("watch-editor").open&&ticker(wf.elements.ticker.value)===symbol){go("watchlist");return;}
+  if(existing){editWatch(existing);}else editWatch(null,{ticker:symbol,date:d.date||today(),source:d.source||"",price:d.price||"",pattern:d.pattern||"",trigger:d.techNotes||"",invalidation:d.risks||""});
+  go("watchlist");return;
+ }
+ if(key==="plan"){
+  if(ticker(pf.elements.ticker.value)!==symbol){const draft=fields(pf);if(draft.ticker&&!equalFields(draft,state.plan)&&!confirm("Discard unsaved planner changes? The saved plan is retained."))return;pf.reset();fill(pf,ticker(state.plan.ticker)===symbol?state.plan:{ticker:symbol,fees:"0",mode:"Paper",order:"Limit"});}
+  go("planner");return;
+ }
+ if(key==="ready"){
+  if(ticker(state.analysis.ticker)!==symbol){if(!loadResearch(symbol))return;}
+  go("readiness");return;
+ }
+ if(key==="sim"){
+  if(simWorkflowId!==c.id){simWorkflowId=c.id;simReset();}
+  go("simulator");return;
+ }
+ if(key==="journal"||key==="aar"){flowOpenJournal(c,key);return;}
+ if(key==="review"){$("perf-mode").value="Paper";reviewWorkflowId=c.id;c.dashboardViewedAt=new Date().toISOString();save();go("performance");return;}
+}
+function flowOpenJournal(c,key){
+ const j=flowJournal(c);
+ if(workflowJournalId===c.id&&ticker(jf.elements.ticker.value)===c.ticker&&(!j||journalEdit===j.id)){go("journal");return;}
+ if(j){openJournalRecord(j);}
+ else{
+  newJournal();workflowJournalId=c.id;
+  const d=c.checkpoints.analysis?.data||{},p=c.checkpoints.plan?.data;
+  fill(jf,{ticker:c.ticker,mode:"Paper",status:c.route==="pass"?"No trade":"Open",objective:c.objective,evidence:[d.marketNotes,d.fundNotes,d.techNotes,d.risks].filter(Boolean).join("\n"),plannedRisk:c.route==="paper"&&p?String(p.calculation.loss.toFixed(2)):""});
+  showJournalWorkflow();previewJournal();
+ }
+ go("journal");
+}
+$("workflow-start").addEventListener("submit",e=>{
+ e.preventDefault();if(state.workflow.active)return;const f=$("workflow-start");if(!f.reportValidity())return;const d=fields(f),symbol=ticker(d.ticker);
+ if(!validTicker(symbol)||!d.objective.trim())return;
+ state.workflow.active={id:uid(),ticker:symbol,route:d.route==="pass"?"pass":"paper",objective:d.objective.trim(),started:new Date().toISOString(),checkpoints:{}};
+ f.reset();flowReviewDraft="";simWorkflowId=null;reviewWorkflowId=null;save();renderWorkflow();
+});
+$("workflow-open").onclick=flowOpen;
+$("workflow-record").onclick=$("workflow-bar-record").onclick=flowRecord;
+$("workflow-review").addEventListener("input",()=>{flowReviewDraft=$("workflow-review").value;if(state.workflow.active){state.workflow.active.reviewDraft=flowReviewDraft;save();}});
+$("workflow-pass").onclick=()=>{
+ const c=state.workflow.active;if(!c||c.route==="pass"||!confirm("Switch this case to No-Trade Review? Original paper checkpoints are retained as a prior attempt; a linked no-trade journal entry is required."))return;
+ c.priorPaper=flowCopy(c.checkpoints);c.route="pass";delete c.dashboardViewedAt;delete c.reviewDraft;for(const k of ["watchlist","plan","ready","sim","journal","aar","review"])delete c.checkpoints[k];
+ // A new linked journal is required for the no-trade path.
+ flowReviewDraft="";simWorkflowId=null;reviewWorkflowId=null;workflowJournalId=null;showJournalWorkflow();
+ save();renderWorkflow();status("No-Trade Review selected.");
+};
+$("workflow-archive").onclick=()=>{if(confirm("Archive this incomplete case? Saved tool records remain available."))flowArchive("Incomplete");};
+$("workflow-steps").addEventListener("click",e=>{
+ const b=e.target.closest("[data-flow-reopen]"),c=state.workflow.active;if(!b||!c)return;
+ const i=flowSteps.findIndex(([key])=>key===b.dataset.flowReopen);if(i<0||!c.checkpoints[b.dataset.flowReopen]||!confirm("Reopen this checkpoint? Later checkpoints must be recorded again; underlying tool records are retained."))return;
+ for(const [key] of flowSteps.slice(i))delete c.checkpoints[key];if(i<=4)simWorkflowId=null;if(i<=7){reviewWorkflowId=null;delete c.dashboardViewedAt;delete c.reviewDraft;}flowReviewDraft="";save();renderWorkflow();
+});
+
 // Reference library — compact topic cards, A–Z, paged index and single reading pane.
 const termCat=$("term-category");
 const termCategories=[...new Set(C.terms.map(t=>t[2]))].sort();
@@ -396,12 +745,12 @@ $("source-list").innerHTML=resourceGroups.map(([title,list])=>'<h3>'+esc(title)+
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Download prepared: "+name);}
 const csvCell=v=>{let s=String(v??"");if(/^[\s]*[=+\-@\t\r]/.test(s)&&!/^[-+]?[0-9]+(?:\.[0-9]+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
 function csv(rows,cols){return "\uFEFF"+[cols.map(c=>csvCell(c[0])).join(","),...rows.map(r=>cols.map(([_,key])=>csvCell(typeof key==="function"?key(r):r[key])).join(","))].join("\r\n");}
-function exportWatch(){download("Trading-Watchlist.csv",csv(state.watch,[["Ticker","ticker"],["Date","date"],["Source","source"],["Observed price","price"],["Conditions","trigger"],["Evidence score",wscore],...watchChecks.map((x,i)=>[x,r=>r["c"+i]?"Yes":"No"])]),"text/csv;charset=utf-8");}
-function exportJournal(){download("Trading-Journal.csv",csv(state.journal,[["Date","date"],["Ticker","ticker"],["Mode","mode"],["Status","status"],["Shares","qty"],["Entry","entry"],["Exit","exit"],["Fees","fees"],["Net P/L",r=>Number.isFinite(pnl(r))?pnl(r).toFixed(2):""],["Planned risk","plannedRisk"],["Objective","objective"],["Evidence","evidence"],["Actual","actual"],["Worked well","well"],["Wrong","wrong"],["Next improvement","next"],["Plan adherence","discipline"]]),"text/csv;charset=utf-8");}
+function exportWatch(){download("Trading-Watchlist.csv",csv(state.watch,[["Ticker","ticker"],["Reviewed On","date"],["Source","source"],["Observed Price","price"],["Sector / Industry","sector"],["Chart Pattern","pattern"],["Research Status",wstage],["Next Review","nextReview"],["Lower Monitoring Level","lower"],["Upper Monitoring Level","upper"],["Price vs. Entered Levels",watchRange],["Conditions","trigger"],["Invalidation / Risks","invalidation"],["Evidence Score",wscore],...watchChecks.map((x,i)=>[x,r=>r["c"+i]?"Yes":"No"])]),"text/csv;charset=utf-8");}
+function exportJournal(){download("Trading-Journal.csv",csv(state.journal,[["Date","date"],["Ticker","ticker"],["Mode","mode"],["Status","status"],["Guided Case ID","workflowId"],["Shares","qty"],["Entry","entry"],["Exit","exit"],["Fees","fees"],["Net P/L",r=>Number.isFinite(pnl(r))?pnl(r).toFixed(2):""],["Planned risk","plannedRisk"],["Objective","objective"],["Evidence","evidence"],["Actual","actual"],["Worked well","well"],["Wrong","wrong"],["Next improvement","next"],["Plan adherence","discipline"]]),"text/csv;charset=utf-8");}
 $("watch-export").onclick=$("export-watch-bottom").onclick=exportWatch;$("journal-export").onclick=$("export-journal-bottom").onclick=exportJournal;
-$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.3",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
-$("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();session=null;af.reset();fill(af,{date:today()});renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
+$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.5",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
+$("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey guided cases, research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();watchSelected.clear();session=null;simWorkflowId=null;reviewWorkflowId=null;flowReviewDraft="";af.reset();fill(af,{date:today()});renderSavedResearch();renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
 const obs=new MutationObserver(()=>{if(current==="patterns")renderPattern();if(current==="simulator")renderSim();if(current==="performance")renderPerf();if(current==="analysis"&&$("analysis-form").elements.closes.value)renderAnalysisChart();});
 obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-hr-theme"]});
-syncWorkspaceHash();if(!persistent)status("Local storage unavailable.");
+renderWorkflowHome();syncWorkspaceHash();if(!persistent)status("Local storage unavailable.");
 })();
