@@ -6,7 +6,7 @@ hr_journey: trading
 hr_header_title: "Trading Journey"
 hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 ---
-<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.5">
+<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6">
 <div id="tj" markdown="0">
   <noscript><p>This trading workspace requires JavaScript. The educational reference pages and SEC resources remain available on the website.</p></noscript>
   <div id="tj-home">
@@ -59,12 +59,23 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       <label>Saved Research<select id="tj-saved-research"><option value="">Choose Saved Research</option></select></label>
       <div class="tj-row"><button type="button" id="tj-open-research" disabled>Open Saved Research</button><button type="button" id="tj-new-research">New Research</button></div>
     </div>
+    <details class="tj-ticker-picker" open>
+      <summary>Find a Ticker</summary>
+      <div class="tj-stack tj-ticker-body">
+        <label>Search by Ticker or Company Name<input id="tj-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
+        <label>Choose a Ticker<select id="tj-ticker-options" aria-describedby="tj-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
+        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-ticker-prev" disabled>Previous</button><button type="button" id="tj-ticker-next" disabled>Next</button></div></div>
+        <p id="tj-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
+        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below. Prices and analysis remain manual.</small>
+      </div>
+    </details>
     <form id="tj-analysis-form" class="tj-form">
       <div class="tj-grid tj-three">
-        <label>Ticker<input name="ticker" maxlength="12" placeholder="e.g. ABC" required pattern="[A-Za-z0-9.\-]{1,12}"></label>
+        <label>Ticker (Manual Entry)<input name="ticker" maxlength="12" placeholder="e.g. AAPL" required pattern="[A-Za-z0-9.\-]{1,12}" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
         <label>Research Date<input name="date" type="date" required></label>
         <label>Research Horizon<select name="horizon"><option value="Daily / swing">Daily / Swing</option><option>Intraday</option><option value="Weekly / longer term">Weekly / Longer Term</option></select></label>
       </div>
+      <div class="tj-row tj-ticker-research"><a id="tj-yahoo-quote" class="tj-btn" href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Open Yahoo Finance ↗</a><small id="tj-ticker-company"></small></div>
       <label>Data Source (URL or Name)<input name="source" maxlength="300" required placeholder="Broker chart / SEC filing / date"></label>
       <div class="tj-grid tj-three">
         <div class="tj-card tj-stack"><h3>Market &amp; Sector</h3><label>Market Context<select name="market"><option value="">Not Evaluated</option><option>Rising</option><option>Falling</option><option>Sideways</option><option>Mixed</option></select></label><label>Evidence<textarea name="marketNotes" placeholder="Index, sector, volatility and events"></textarea></label></div>
@@ -274,10 +285,11 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       <h3>Journal &amp; After Action Review</h3><p>Record paper and real trades, including no-trade decisions, losses and wins. Compare intended versus actual outcomes, what worked, what did not, and one improvement. Review process adherence alongside results.</p>
     </details>
     <details><summary>Privacy &amp; Downloads</summary><p>Guided case snapshots, research, plans, watchlists, journals, favorites and practice results stay in browser-local storage when available. The data is not encrypted; avoid account numbers, passwords or other sensitive information. Clearing browser data or using a different browser/origin can affect access. Download a copy before clearing. This version exports records but does not restore them from a file. No uploads, brokerage connections, automatic alerts or live market feeds are provided.</p><div class="tj-btnrow"><button type="button" id="tj-export-all">Download All Data (JSON)</button><button type="button" id="tj-export-watch-bottom">Download Watchlist CSV</button><button type="button" id="tj-export-journal-bottom">Download Journal CSV</button><button class="tj-danger" type="button" id="tj-clear-all">Delete Local Trading Data</button></div></details>
-    <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
-    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.5</p>
+    <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
+    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6</p>
   </section>
 </div>
 
-<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.5"></script>
-<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.5"></script>
+<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6"></script>
+<script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6"></script>
+<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6"></script>

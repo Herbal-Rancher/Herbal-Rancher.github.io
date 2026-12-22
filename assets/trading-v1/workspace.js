@@ -55,7 +55,8 @@ $("tiles").querySelectorAll("details[data-workspace-fold]").forEach(el=>el.addEv
 $("tiles").querySelectorAll("details[data-tool-fold]").forEach(el=>el.addEventListener("toggle",()=>{toolFolds[el.dataset.toolFold]=el.open;try{localStorage.setItem(toolFoldKey,JSON.stringify(toolFolds));}catch(e){}}));
 const homeFlow=$("home-workflow");homeFlow.open=Boolean(toolFolds.workflow);
 homeFlow.addEventListener("toggle",()=>{toolFolds.workflow=homeFlow.open;try{localStorage.setItem(toolFoldKey,JSON.stringify(toolFolds));}catch(e){}});
-$("nav").innerHTML='<button type="button" data-go="home">← Workspace</button><button type="button" data-go="workflow">Guided Workflow</button>'+workspaces.map(([title,_,items])=>'<details data-tj-menu><summary>'+esc(title)+'</summary><div class="tj-nav-list">'+items.map(([id,_,label])=>'<button type="button" data-go="'+id+'">'+esc(label)+'</button>').join("")+'</div></details>').join("");
+const navItems=items=>items.map(([id,_,label])=>'<button type="button" data-go="'+esc(id)+'">'+esc(label)+'</button>').join("");
+$("nav").innerHTML='<button type="button" data-go="home">← Workspace</button><button type="button" data-go="workflow">Guided Workflow</button>'+workspaces.map(([title,_,items])=>'<details class="tj-desktop-tools" data-tj-menu><summary>'+esc(title)+'</summary><div class="tj-nav-list">'+navItems(items)+'</div></details>').join("")+'<details class="tj-mobile-tools" data-tj-menu><summary>Tools</summary><div class="tj-nav-list tj-mobile-tool-list">'+workspaces.map(([title,_,items])=>'<div class="tj-mobile-tool-group"><p class="tj-mobile-tool-heading">'+esc(title)+'</p>'+navItems(items)+'</div>').join("")+'</div></details>';
 let current="home";
 function go(id,changeHash=true,focus=true){
  if(id==="help"){if(changeHash){try{history.replaceState(null,"","#help");}catch(e){location.hash="help";}}document.getElementById("help").scrollIntoView({block:"start"});return;}
@@ -65,7 +66,7 @@ function go(id,changeHash=true,focus=true){
  $("nav").querySelectorAll("button").forEach(e=>{if(e.dataset.go===id)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current");});
  $("nav").querySelectorAll("details[data-tj-menu]").forEach(m=>{m.dataset.active=String(Boolean(m.querySelector('[aria-current="page"]')));m.open=false;});
  if(changeHash){const hash=id==="home"?"#workspace":"#"+id;if(location.hash!==hash){try{history.replaceState(null,"",hash);}catch(e){location.hash=hash;}}}
- if(id==="home")renderWorkflowHome();if(id==="workflow")renderWorkflow();if(id==="watchlist")renderWatch();if(id==="planner")renderPlan();if(id==="readiness")renderReady();if(id==="journal")renderJournal();if(id==="performance")renderPerf();if(id==="patterns")renderPattern();if(id==="simulator")renderSim();if(id==="knowledge")renderTerms();if(id==="analysis"){renderSavedResearch();renderAnalysisMetrics();if(af.elements.closes.value)renderAnalysisChart();}
+ if(id==="home")renderWorkflowHome();if(id==="workflow")renderWorkflow();if(id==="watchlist")renderWatch();if(id==="planner")renderPlan();if(id==="readiness")renderReady();if(id==="journal")renderJournal();if(id==="performance")renderPerf();if(id==="patterns")renderPattern();if(id==="simulator")renderSim();if(id==="knowledge")renderTerms();if(id==="analysis"){renderSavedResearch();renderTickerLink();renderAnalysisMetrics();if(af.elements.closes.value)renderAnalysisChart();}
  renderWorkflowBar();
  if(focus){const h=id==="home"?$("home").querySelector("h2"):root.querySelector('[data-view="'+id+'"] h2');if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true});root.scrollIntoView({behavior:"auto",block:"start"});}}
 }
@@ -110,7 +111,7 @@ function readAnalysis(){
 }
 function saveAnalysis(){const d=readAnalysis();if(!d)return null;if(validTicker(state.analysis.ticker)&&ticker(state.analysis.ticker)!==d.ticker&&!confirm("You changed the ticker. Confirm that all entered evidence belongs to "+d.ticker+", or use New Research to start a blank form."))return null;if(!equalFields(d,state.analysis)) resetReady();state.analysis=d;state.analysisByTicker[d.ticker]={...d};save();renderSavedResearch(d.ticker);status("Research saved for "+d.ticker+".");return d;}
 af.addEventListener("submit",e=>{e.preventDefault();saveAnalysis();});
-af.addEventListener("input",()=>{renderAnalysisMetrics();if(af.elements.closes.value||af.elements.volumes.value){$("chart-results").textContent="Inputs changed. Calculate the chart summary to refresh."; $("analysis-chart").hidden=true;}else{$("chart-results").textContent="";$("analysis-chart").hidden=true;}if(state.ready.some(Boolean)){resetReady();save();status("Research changed; readiness checklist reset. Save research before continuing.");}});
+af.addEventListener("input",()=>{renderTickerLink();renderAnalysisMetrics();if(af.elements.closes.value||af.elements.volumes.value){$("chart-results").textContent="Inputs changed. Calculate the chart summary to refresh."; $("analysis-chart").hidden=true;}else{$("chart-results").textContent="";$("analysis-chart").hidden=true;}if(state.ready.some(Boolean)){resetReady();save();status("Research changed; readiness checklist reset. Save research before continuing.");}});
 function renderSavedResearch(preferred=""){
  const sel=$("saved-research"),prior=preferred||sel.value;
  const keys=Object.keys(state.analysisByTicker).filter(validTicker).sort();
@@ -136,6 +137,49 @@ function loadResearch(symbol="",candidate=null){
  return true;
 }
 function openCandidateAnalysis(x){loadResearch(x.ticker,x);}
+// Ticker directory: offline SEC snapshot; public research links, not a quote feed.
+const tickerData=window.TJ_TICKERS||{};
+const tickerEntries=Array.isArray(tickerData.entries)?tickerData.entries:[];
+const tickerMap=new Map(tickerEntries.map(row=>[row[0],row]));
+const tickerPageSize=50;
+let tickerPage=0;
+function tickerResults(query){
+ const q=String(query||"").trim().toUpperCase();if(!q)return tickerEntries;
+ const words=q.split(/\s+/).filter(Boolean);
+ const rank=row=>row[0]===q?0:row[0].startsWith(q)?1:row[1].toUpperCase().startsWith(q)?2:3;
+ return tickerEntries.filter(row=>words.every(word=>row.join(" ").toUpperCase().includes(word))).sort((a,b)=>rank(a)-rank(b)||a[0].localeCompare(b[0]));
+}
+function renderTickerDirectory(){
+ const input=$("ticker-search"),select=$("ticker-options"),prior=select.value;
+ const rows=tickerResults(input.value),pages=Math.max(1,Math.ceil(rows.length/tickerPageSize));
+ tickerPage=Math.max(0,Math.min(tickerPage,pages-1));
+ const start=tickerPage*tickerPageSize,slice=rows.slice(start,start+tickerPageSize);
+ select.innerHTML='<option value="">'+(rows.length?"Choose a Ticker":"No Matching Tickers")+'</option>'+slice.map(([symbol,name,exchange])=>'<option value="'+esc(symbol)+'">'+esc(symbol+" — "+name+" · "+exchange)+'</option>').join("");
+ select.value=slice.some(x=>x[0]===prior)?prior:"";
+ select.disabled=!rows.length;$("ticker-use").disabled=!select.value;
+ $("ticker-prev").disabled=tickerPage===0;$("ticker-next").disabled=tickerPage>=pages-1;
+ $("ticker-count").textContent=!tickerEntries.length?"Symbol directory unavailable. Enter a ticker manually below.":!rows.length?"No matches. Try a different search or enter the ticker manually below.":(start+1).toLocaleString("en-US")+"–"+(start+slice.length).toLocaleString("en-US")+" of "+rows.length.toLocaleString("en-US")+" matching symbols · Snapshot: "+tickerData.retrieved;
+}
+function renderTickerLink(){
+ const symbol=ticker(af.elements.ticker.value),link=$("yahoo-quote"),company=$("ticker-company");
+ const alias=symbol.replace(/\./g,"-"),yahooSymbol=!tickerMap.has(symbol)&&tickerMap.has(alias)?alias:symbol;
+ link.href=validTicker(symbol)?"https://finance.yahoo.com/quote/"+encodeURIComponent(yahooSymbol)+"/":"https://finance.yahoo.com/";
+ link.textContent=validTicker(symbol)?"Research "+symbol+" on Yahoo Finance ↗":"Open Yahoo Finance ↗";
+ const row=tickerMap.get(symbol)||tickerMap.get(yahooSymbol);
+ company.textContent=row?row[1]+" · "+row[2]:validTicker(symbol)?"Manual symbol — verify the current listing.":"";
+}
+$("ticker-search").addEventListener("input",()=>{tickerPage=0;renderTickerDirectory();});
+$("ticker-options").addEventListener("change",()=>{$("ticker-use").disabled=!$("ticker-options").value;});
+$("ticker-prev").onclick=()=>{tickerPage--;renderTickerDirectory();};
+$("ticker-next").onclick=()=>{tickerPage++;renderTickerDirectory();};
+$("ticker-use").onclick=()=>{
+ const symbol=$("ticker-options").value;if(!tickerMap.has(symbol))return;
+ if(ticker(af.elements.ticker.value)!==symbol){if(!loadResearch(symbol,{ticker:symbol,date:today()}))return;}
+ renderTickerLink();af.elements.ticker.focus({preventScroll:true});
+};
+renderTickerDirectory();renderTickerLink();
+// End ticker directory
+
 $("saved-research").onchange=()=>{$("open-research").disabled=!$("saved-research").value;};
 $("open-research").onclick=()=>{const key=$("saved-research").value;if(key)loadResearch(key);};
 $("new-research").onclick=()=>loadResearch();
@@ -748,8 +792,8 @@ function csv(rows,cols){return "\uFEFF"+[cols.map(c=>csvCell(c[0])).join(","),..
 function exportWatch(){download("Trading-Watchlist.csv",csv(state.watch,[["Ticker","ticker"],["Reviewed On","date"],["Source","source"],["Observed Price","price"],["Sector / Industry","sector"],["Chart Pattern","pattern"],["Research Status",wstage],["Next Review","nextReview"],["Lower Monitoring Level","lower"],["Upper Monitoring Level","upper"],["Price vs. Entered Levels",watchRange],["Conditions","trigger"],["Invalidation / Risks","invalidation"],["Evidence Score",wscore],...watchChecks.map((x,i)=>[x,r=>r["c"+i]?"Yes":"No"])]),"text/csv;charset=utf-8");}
 function exportJournal(){download("Trading-Journal.csv",csv(state.journal,[["Date","date"],["Ticker","ticker"],["Mode","mode"],["Status","status"],["Guided Case ID","workflowId"],["Shares","qty"],["Entry","entry"],["Exit","exit"],["Fees","fees"],["Net P/L",r=>Number.isFinite(pnl(r))?pnl(r).toFixed(2):""],["Planned risk","plannedRisk"],["Objective","objective"],["Evidence","evidence"],["Actual","actual"],["Worked well","well"],["Wrong","wrong"],["Next improvement","next"],["Plan adherence","discipline"]]),"text/csv;charset=utf-8");}
 $("watch-export").onclick=$("export-watch-bottom").onclick=exportWatch;$("journal-export").onclick=$("export-journal-bottom").onclick=exportJournal;
-$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.5",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
-$("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey guided cases, research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();watchSelected.clear();session=null;simWorkflowId=null;reviewWorkflowId=null;flowReviewDraft="";af.reset();fill(af,{date:today()});renderSavedResearch();renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
+$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.6",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
+$("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey guided cases, research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();watchSelected.clear();session=null;simWorkflowId=null;reviewWorkflowId=null;flowReviewDraft="";af.reset();fill(af,{date:today()});renderSavedResearch();renderTickerLink();renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
 const obs=new MutationObserver(()=>{if(current==="patterns")renderPattern();if(current==="simulator")renderSim();if(current==="performance")renderPerf();if(current==="analysis"&&$("analysis-form").elements.closes.value)renderAnalysisChart();});
 obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-hr-theme"]});
 renderWorkflowHome();syncWorkspaceHash();if(!persistent)status("Local storage unavailable.");

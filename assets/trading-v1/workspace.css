@@ -223,3 +223,31 @@ html[data-hr-theme=dark] #tj{--tj-ink:#f2e9df;--tj-accent:#efd09c;--tj-muted:#cb
 #tj .tj-flow-history-item ul{margin:0;padding-left:20px}
 @media(max-width:850px){#tj .tj-workspace-group>.tj-group-heading{min-height:64px}#tj details.tj-tool-fold>summary{min-height:58px}}
 @media(max-width:480px){#tj .tj-workspace-groups{gap:9px}#tj details.tj-workspace-group>.tj-group-heading{padding:12px 34px 12px 13px;min-height:58px}#tj .tj-group-title{font-size:1.06rem}#tj .tj-group-description{font-size:.77rem;margin-top:3px}#tj .tj-workflow-bar .tj-row{width:100%}#tj .tj-workflow-bar .tj-row button{flex:1}#tj .tj-flow-step{grid-template-columns:28px minmax(0,1fr) auto;padding:8px;gap:7px}#tj .tj-flow-number{width:27px;height:27px}#tj .tj-flow-step-action .tj-badge{font-size:.68rem;padding:4px 7px}#tj .tj-tool-body{padding-left:12px}#tj .tj-workspace-group .tj-tool-body .tj-tile{width:100%;min-height:44px;justify-content:center}}
+
+/* v1.6 — compact tool navigation and searchable ticker directory. */
+#tj .tj-nav .tj-mobile-tools{display:none}
+#tj .tj-ticker-picker{margin:0;padding:12px}
+#tj .tj-ticker-picker>summary{min-height:28px;display:flex;align-items:center;gap:8px;list-style:none}
+#tj .tj-ticker-picker>summary::-webkit-details-marker{display:none}
+#tj .tj-ticker-picker>summary::after{content:"▸";margin-left:auto}
+#tj .tj-ticker-picker[open]>summary::after{content:"▾"}
+#tj .tj-ticker-body{gap:9px}
+#tj .tj-ticker-actions{gap:8px}
+#tj .tj-ticker-actions button{min-height:44px}
+#tj .tj-ticker-research{align-items:center}
+#tj .tj-ticker-research .tj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;overflow-wrap:anywhere}
+#tj .tj-ticker-research small{flex:1;min-width:0;overflow-wrap:anywhere}
+#tj .tj-mobile-tool-heading{margin:5px 5px 3px;color:var(--tj-muted);font-size:.76rem;font-weight:700}
+#tj .tj-mobile-tool-group{display:grid;gap:3px}
+#tj .tj-mobile-tool-group+.tj-mobile-tool-group{border-top:1px solid var(--tj-line);margin-top:3px;padding-top:5px}
+@media(max-width:700px){
+  #tj .tj-nav .tj-desktop-tools{display:none}
+  #tj .tj-nav{align-items:stretch;gap:5px}
+  #tj .tj-nav>button{flex:1 1 auto;min-height:44px;font-size:.78rem;padding:8px}
+  #tj .tj-nav .tj-mobile-tools{display:block;flex:0 0 auto;min-width:68px;position:static}
+  #tj .tj-nav .tj-mobile-tools>summary{height:100%;min-height:44px;padding:8px 10px;font-size:.78rem;box-sizing:border-box;margin:0}
+  #tj .tj-nav .tj-mobile-tool-list{position:absolute;top:calc(100% - 8px);left:auto;right:0;width:min(330px,100%);min-width:0;max-width:100%;max-height:min(65vh,510px);overflow:auto;overscroll-behavior:contain;margin:0;box-shadow:0 9px 22px #0003;box-sizing:border-box}
+  #tj .tj-nav .tj-mobile-tool-list button{min-height:44px}
+  #tj .tj-ticker-picker>summary{min-height:44px}
+  #tj input:not([type=checkbox]):not([type=radio]),#tj textarea,#tj select{font-size:16px;min-height:44px}
+}
