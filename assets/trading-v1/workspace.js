@@ -24,7 +24,7 @@ if(!state.analysisByTicker||typeof state.analysisByTicker!=="object"||Array.isAr
 if(validTicker(state.analysis.ticker))state.analysisByTicker[ticker(state.analysis.ticker)]={...state.analysis};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const fields=f=>Object.fromEntries(new FormData(f).entries());
-function fill(f,obj){for(const e of f.elements){if(e.name&&Object.prototype.hasOwnProperty.call(obj,e.name)){if(e.type==="checkbox")e.checked=Boolean(obj[e.name]);else e.value=obj[e.name]??"";}}}
+function fill(f,obj){for(const e of f.elements){if(e.name&&Object.prototype.hasOwnProperty.call(obj,e.name)){if(e.type==="checkbox")e.checked=Boolean(obj[e.name]);else e.value=obj[e.name]??"";}}f._tjTickerSync?.();}
 const stat=(k,v)=>'<div class="tj-stat"><small>'+esc(tc(k))+'</small><strong>'+esc(v)+'</strong></div>';
 const empty=t=>'<div class="tj-empty">'+esc(t)+'</div>';
 const workspaces=[
@@ -137,38 +137,33 @@ function loadResearch(symbol="",candidate=null){
  return true;
 }
 function openCandidateAnalysis(x){loadResearch(x.ticker,x);}
-// Ticker directory: offline SEC snapshot; public research links, not a quote feed.
+// Ticker directory: offline SEC snapshot of symbols and company names, not a quote feed.
 const tickerData=window.TJ_TICKERS||{};
 const tickerEntries=Array.isArray(tickerData.entries)?tickerData.entries:[];
 const tickerMap=new Map(tickerEntries.map(row=>[row[0],row]));
-const tickerPageSize=50;
+const tickerNormalize=x=>String(x??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+const tickerIndex=tickerEntries.map(row=>({row,name:tickerNormalize(row[1]),words:tickerNormalize(row[1]).split(" ")}));
+const tickerSuggestionLimit=15;
 function tickerResults(query){
- const q=String(query||"").trim().toUpperCase();if(!q)return tickerEntries;
- const words=q.split(/\s+/).filter(Boolean);
- const rank=row=>row[0]===q?0:row[0].startsWith(q)?1:row[1].toUpperCase().startsWith(q)?2:3;
- return tickerEntries.filter(row=>words.every(word=>row.join(" ").toUpperCase().includes(word))).sort((a,b)=>rank(a)-rank(b)||a[0].localeCompare(b[0]));
-}
-function attachTickerPicker(prefix,onSelect){
- const input=$(prefix+"-search"),select=$(prefix+"-options"),use=$(prefix+"-use"),prev=$(prefix+"-prev"),next=$(prefix+"-next"),count=$(prefix+"-count");
- let page=0;
- function render(){
-  const prior=select.value,rows=tickerResults(input.value),pages=Math.max(1,Math.ceil(rows.length/tickerPageSize));
-  page=Math.max(0,Math.min(page,pages-1));
-  const start=page*tickerPageSize,slice=rows.slice(start,start+tickerPageSize);
-  select.innerHTML='<option value="">'+(rows.length?"Choose a Ticker":"No Matching Tickers")+'</option>'+slice.map(([symbol,name,exchange])=>'<option value="'+esc(symbol)+'">'+esc(symbol+" — "+name+" · "+exchange)+'</option>').join("");
-  select.value=slice.some(x=>x[0]===prior)?prior:"";
-  select.disabled=!rows.length;use.disabled=!select.value;
-  prev.disabled=page===0;next.disabled=page>=pages-1;
-  count.textContent=!tickerEntries.length?"Symbol directory unavailable. Enter a ticker manually below.":!rows.length?"No matches. Try a different search or enter the ticker manually below.":(start+1).toLocaleString("en-US")+"–"+(start+slice.length).toLocaleString("en-US")+" of "+rows.length.toLocaleString("en-US")+" matching symbols · Snapshot: "+tickerData.retrieved;
+ const raw=ticker(query),q=tickerNormalize(query);
+ if(!raw||!q)return [];
+ const words=q.split(" "),alias=raw.replace(/\./g,"-"),ranks=[];
+ for(const {row,name,words:companyWords} of tickerIndex){
+  const symbol=row[0];let rank=-1;
+  if(symbol===raw||symbol===alias)rank=0;
+  else if(symbol.startsWith(raw)||symbol.startsWith(alias))rank=1;
+  else if(name===q)rank=2;
+  else if(name.startsWith(q))rank=3;
+  else if(words.every(w=>companyWords.some(c=>c.startsWith(w))))rank=4;
+  else if(raw.length>=2&&symbol.includes(raw))rank=5;
+  else if(q.length>=2&&words.every(w=>name.includes(w)))rank=6;
+  if(rank>=0)ranks.push([rank,row]);
  }
- input.addEventListener("input",()=>{page=0;render();});
- input.addEventListener("keydown",e=>{if(e.key==="Enter")e.preventDefault();});
- input.closest?.("form")?.addEventListener("reset",()=>setTimeout(()=>{page=0;render();},0));
- select.addEventListener("change",()=>{use.disabled=!select.value;});
- prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};
- use.onclick=()=>{const symbol=select.value;if(tickerMap.has(symbol))onSelect(symbol);};
- render();
- return render;
+ return ranks.sort((a,b)=>a[0]-b[0]||a[1][0].localeCompare(b[1][0])).map(x=>x[1]);
+}
+function tickerChoice(query){
+ const q=ticker(query),rows=tickerResults(query);
+ return {rows,manual:validTicker(q)&&!tickerMap.has(q)?q:""};
 }
 function renderTickerLink(){
  const symbol=ticker(af.elements.ticker.value),link=$("yahoo-quote"),company=$("ticker-company");
@@ -178,18 +173,76 @@ function renderTickerLink(){
  const row=tickerMap.get(symbol)||tickerMap.get(yahooSymbol);
  company.textContent=row?row[1]+" · "+row[2]:validTicker(symbol)?"Manual symbol — verify the current listing.":"";
 }
-const renderTickerDirectory=attachTickerPicker("ticker",symbol=>{
- if(ticker(af.elements.ticker.value)!==symbol){if(!loadResearch(symbol,{ticker:symbol,date:today()}))return;}
- renderTickerLink();af.elements.ticker.focus({preventScroll:true});
-});
-renderTickerLink();
-// Journal and workflow pickers share the same bundled directory with independent search/page state.
 function useFormTicker(form,symbol){
  const field=form.elements.ticker;
- if(field.readOnly)return;
+ if(field.readOnly)return false;
  field.value=symbol;
  field.dispatchEvent(new Event("input",{bubbles:true}));
- field.focus({preventScroll:true});
+ return true;
+}
+function attachTickerPicker(prefix,form,onSelect){
+ const box=$(prefix+"-picker"),input=$(prefix+"-search"),selected=$(prefix+"-selected"),panel=$(prefix+"-panel"),list=$(prefix+"-options"),count=$(prefix+"-count"),all=$(prefix+"-all"),field=form.elements.ticker;
+ let rows=[],choices=[],active=-1,expanded=false,browseAll=false,pending=false;
+ const showPanel=open=>{expanded=open;panel.hidden=!open;input.setAttribute("aria-expanded",String(open));if(!open){active=-1;input.removeAttribute("aria-activedescendant");}};
+ function sync(){
+  const symbol=ticker(field.value),row=tickerMap.get(symbol)||tickerMap.get(symbol.replace(/\./g,"-"));
+  input.value=symbol;input.readOnly=Boolean(field.readOnly);pending=false;browseAll=false;
+  input.setCustomValidity("");
+  selected.textContent=symbol?(row?row[1]+" · "+row[2]:"Manual ticker · Verify the current symbol")+(field.readOnly?" · Linked to Guided Case":""):"Type a symbol or company name.";
+  showPanel(false);
+ }
+ function mark(index,scroll=true){
+  active=index;
+  const buttons=Array.from(list.querySelectorAll("[role=option]"));
+  buttons.forEach((button,i)=>button.setAttribute("aria-selected",String(i===active)));
+  if(buttons[active]){input.setAttribute("aria-activedescendant",buttons[active].id);if(scroll)buttons[active].scrollIntoView({block:"nearest"});}
+  else input.removeAttribute("aria-activedescendant");
+ }
+ function render(){
+  const raw=input.value.trim(),result=tickerChoice(raw);rows=result.rows;
+  const shown=browseAll?rows:rows.slice(0,tickerSuggestionLimit);
+  choices=shown.map(([symbol,name,exchange])=>({symbol,name,exchange,manual:false}));
+  if(result.manual)choices.push({symbol:result.manual,name:"Not in the directory. Verify the ticker before use.",exchange:"Manual Entry",manual:true});
+  list.innerHTML=choices.map((choice,i)=>'<button type="button" role="option" tabindex="-1" aria-selected="false" class="tj-smart-option" id="tj-'+esc(prefix)+'-choice-'+i+'" data-ticker-choice="'+i+'"><strong>'+esc(choice.manual?"Use "+choice.symbol+" as Manual Ticker":choice.symbol)+'</strong><span class="tj-smart-exchange">'+esc(choice.exchange)+'</span><span class="tj-smart-name">'+esc(choice.name)+'</span></button>').join("");
+  count.textContent=!raw?"Start typing a ticker or company name.":!tickerEntries.length?"Directory unavailable. Use a manual ticker.":!rows.length?"No directory matches. Try another symbol or company name.":shown.length.toLocaleString("en-US")+" of "+rows.length.toLocaleString("en-US")+" matches. "+(rows.length>shown.length?"Type more letters or browse all matches.":"Select a result.");
+  all.hidden=browseAll||rows.length<=shown.length;
+  all.textContent="Show All "+rows.length.toLocaleString("en-US")+" Matches";
+  showPanel(Boolean(raw));
+  const exact=choices.findIndex(c=>!c.manual&&c.symbol===ticker(raw));
+  mark(exact>=0?exact:rows.length===0&&result.manual?choices.length-1:-1,false);
+ }
+ function select(index){
+  const choice=choices[index];if(!choice||field.readOnly)return;
+  if(onSelect(choice.symbol)===false){sync();return;}
+  sync();input.focus({preventScroll:true});
+ }
+ input.addEventListener("input",e=>{
+  e.stopPropagation();if(field.readOnly){sync();return;}
+  pending=true;browseAll=false;
+  input.setCustomValidity("Select a matching ticker or choose Use as Manual Ticker.");
+  selected.textContent="Choose a matching symbol or confirm manual entry.";
+  render();
+ });
+ input.addEventListener("focus",()=>{if(pending&&!field.readOnly)render();});
+ input.addEventListener("click",()=>{if(pending&&!expanded&&!field.readOnly)render();});
+ input.addEventListener("keydown",e=>{
+  if(field.readOnly)return;
+  if(e.key==="Escape"&&(expanded||pending)){e.preventDefault();e.stopPropagation();sync();}
+  else if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+   if(!expanded){if(!pending)return;render();}
+   if(!choices.length)return;e.preventDefault();mark(active<0?(e.key==="ArrowDown"?0:choices.length-1):(active+(e.key==="ArrowDown"?1:-1)+choices.length)%choices.length);
+  }else if(e.key==="Enter"&&pending){
+   e.preventDefault();if(active>=0)select(active);else if(!expanded)render();
+  }
+ });
+ list.addEventListener("mousedown",e=>{if(e.target.closest("[data-ticker-choice]"))e.preventDefault();});
+ list.addEventListener("click",e=>{const button=e.target.closest("[data-ticker-choice]");if(button)select(Number(button.dataset.tickerChoice));});
+ all.onclick=()=>{browseAll=true;render();input.focus({preventScroll:true});};
+ document.addEventListener("pointerdown",e=>{if(expanded&&!box.contains(e.target))showPanel(false);});
+ document.addEventListener("focusin",e=>{if(expanded&&!box.contains(e.target))showPanel(false);});
+ form.addEventListener("reset",()=>setTimeout(sync,0));
+ form._tjTickerSync=sync;sync();
+ return {sync,render};
 }
 // End ticker directory
 
@@ -269,14 +322,14 @@ function renderCandles(){
   p.bars.forEach(([o,hi,lo,c],i)=>{const x=w*(i+1)/(p.bars.length+1),color=style.getPropertyValue(c>=o?"--tj-good":"--tj-bad").trim();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,Y(hi));ctx.lineTo(x,Y(lo));ctx.stroke();let y=Math.min(Y(o),Y(c)),hh=Math.max(Math.abs(Y(o)-Y(c)),2);ctx.fillRect(x-13,y,26,hh);});
  });
 }
-function renderPattern(){const p=C.patterns[Number(psel.value)||0];plot($("pattern-chart"),p.values,{levels:p.levels,currency:true});$("pattern-description").innerHTML='<div class="tj-row"><h3>'+esc(tc(p.name))+'</h3><span class="tj-badge">'+esc(tc(p.group))+'</span></div><p>'+esc(p.why)+'</p><p><strong>What to Watch:</strong> '+esc(p.watch)+'</p><p><strong>Invalidation Clue:</strong> '+esc(p.invalid)+'</p>';renderGallery();renderCandles();if(quizActive)renderLab();}
+function renderPattern(){const p=C.patterns[Number(psel.value)||0];plot($("pattern-chart"),p.values,{levels:p.levels,currency:true});$("pattern-description").innerHTML='<div class="tj-row"><h3>'+esc(tc(p.name))+'</h3><span class="tj-badge">'+esc(tc(p.group))+'</span></div><p><strong>What It Means:</strong> '+esc(p.why)+'</p>'+(p.example?'<div class="tj-notice"><strong>Example from the Practice Chart:</strong> '+esc(p.example)+'</div>':'')+'<p><strong>What to Watch:</strong> '+esc(p.watch)+'</p><p><strong>What Would Change the Pattern (Invalidation):</strong> '+esc(p.invalid)+'</p><small>Patterns describe past or fictional price movement, not guaranteed future outcomes.</small>';renderGallery();renderCandles();if(quizActive)renderLab();}
 psel.onchange=renderPattern;pcat.onchange=()=>{setPatternOptions(Number(psel.value));renderPattern();};
 function shiftPattern(step){const ids=patternIndices(),pos=ids.indexOf(Number(psel.value));psel.value=String(ids[(pos+step+ids.length)%ids.length]);renderPattern();}
 $("pattern-prev").onclick=()=>shiftPattern(-1);$("pattern-next").onclick=()=>shiftPattern(1);
 $("pattern-gallery").addEventListener("click",e=>{const b=e.target.closest("[data-pattern-index]");if(!b)return;psel.value=b.dataset.patternIndex;renderPattern();psel.focus();psel.scrollIntoView({block:"nearest"});});
 $("pattern-reference").onclick=()=>openTerm(C.patterns[Number(psel.value)].name);
 // Advanced practice: original templates, no external/live data.
-const labSkills={recognition:"Recognition",evidence:"Structural Evidence",invalidation:"Invalidation"};
+const labSkills={recognition:"Recognition",evidence:"Chart Evidence",invalidation:"What Would Change the Pattern?"};
 const questions=C.patterns.flatMap((p,i)=>Object.keys(labSkills).map(skill=>({id:i+"-"+skill,i,skill,group:p.group})));
 const shuffled=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 const latest=id=>state.lab.latest[id];
@@ -285,13 +338,13 @@ const invalidationAlternatives=[["Another reaction near the lower boundary follo
 function makeCase(q){const p=C.patterns[q.i],scale=.65+Math.random()*1.15,offset=20+Math.random()*70,origin=p.values[0],values=p.values.map(v=>Math.round((offset+(v-origin)*scale+65)*100)/100);
  let answer,choices,prompt;
  if(q.skill==="recognition"){
-  prompt="Which Named Structure Best Matches This Complete Chart?";
+  prompt="Which Pattern Best Matches This Chart?";
   answer=tc(p.name);choices=shuffled([answer,...shuffled(C.patterns.filter(x=>x!==p)).slice(0,3).map(x=>tc(x.name))]);
  }else if(q.skill==="evidence"){
-  prompt="Which Observation Most Specifically Describes the "+tc(p.name)+" Template?";
+  prompt="Which Description Best Explains the "+tc(p.name)+" Pattern?";
   answer=p.why;choices=shuffled([answer,...shuffled(C.patterns.filter(x=>x!==p&&x.group!==p.group)).slice(0,3).map(x=>x.why)]);
  }else{
-  prompt="Which Development Would Most Directly Challenge the "+tc(p.name)+" Interpretation?";
+  prompt="Which Price Movement Would Challenge the "+tc(p.name)+" Pattern?";
   answer=p.invalid;choices=shuffled([answer,...invalidationAlternatives[q.i]]);
  }
  return {...q,prompt,answer,choices,values};
@@ -346,7 +399,7 @@ $("lab-check").onclick=()=>{
  session.answered=true;session.results.push({id:q.id,i:q.i,skill:q.skill,correct,answer:q.answer});
  state.lab.latest[q.id]={correct,attempted:(old?.attempted||0)+1,correctCount:(old?.correctCount||0)+(correct?1:0)};save();
  $("lab-options").querySelectorAll("label").forEach((el,i)=>{if(q.choices[i]===q.answer)el.classList.add("tj-correct-option");else if(i===session.selected&&!correct)el.classList.add("tj-wrong-option");});
- $("lab-feedback").innerHTML='<div class="tj-notice"><strong class="'+(correct?"tj-success":"tj-loss")+'">'+(correct?"Correct":"Review Needed")+'</strong><p><strong>Correct Answer:</strong> '+esc(q.answer)+'</p><p><strong>Pattern:</strong> '+esc(tc(p.name))+' — '+esc(p.why)+'</p><p><strong>Invalidation:</strong> '+esc(p.invalid)+'</p></div>';
+ $("lab-feedback").innerHTML='<div class="tj-notice"><strong class="'+(correct?"tj-success":"tj-loss")+'">'+(correct?"Correct":"Review Needed")+'</strong><p><strong>Correct Answer:</strong> '+esc(q.answer)+'</p><p><strong>Pattern:</strong> '+esc(tc(p.name))+' — '+esc(p.why)+'</p>'+(p.example?'<p><strong>Original Practice Chart Example:</strong> '+esc(p.example)+'</p>':'')+'<p><strong>What Would Change the Pattern (Invalidation):</strong> '+esc(p.invalid)+'</p></div>';
  $("lab-next").hidden=false;$("lab-next").textContent=session.index===session.items.length-1?"Review Session":"Next Question →";$("lab-reference").hidden=false;renderLab();
 };
 $("lab-next").onclick=()=>{if(!session?.answered)return;if(session.index+1>=session.items.length){finishLab();return;}session.index++;beginLabQuestion();};
@@ -431,7 +484,7 @@ function editWatch(x,overrides={}){
  $("watch-editor-title").textContent=watchEdit?"Edit "+(x?.ticker||"Candidate"):"Add Candidate";
  $("watch-editor").open=true;
 }
-$("watch-new").onclick=()=>{newWatch(true);wf.elements.ticker.focus();};
+$("watch-new").onclick=()=>{newWatch(true);$("watch-ticker-search").focus();};
 $("watch-cancel").onclick=()=>{newWatch();$("watch-new").focus();};
 ["watch-filter","watch-sort","watch-scope"].forEach(id=>$(id).addEventListener("change",renderWatch));
 $("watch-search").addEventListener("input",renderWatch);
@@ -457,7 +510,7 @@ $("watch-results").addEventListener("change",e=>{
 });
 $("watch-results").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const id=b.dataset.watchEdit||b.dataset.watchPlan||b.dataset.watchDelete||b.dataset.watchAnalysis,x=state.watch.find(v=>v.id===id);if(!x)return;
- if(b.dataset.watchEdit){editWatch(x);$("watch-editor").scrollIntoView({block:"start"});wf.elements.ticker.focus({preventScroll:true});status("Editing "+x.ticker);}
+ if(b.dataset.watchEdit){editWatch(x);$("watch-editor").scrollIntoView({block:"start"});$("watch-ticker-search").focus({preventScroll:true});status("Editing "+x.ticker);}
  if(b.dataset.watchDelete&&confirm("Delete "+x.ticker+" from your watchlist? Saved analysis remains available.")){state.watch=state.watch.filter(v=>v.id!==id);watchSelected.delete(id);if(watchEdit===id)newWatch();save();renderWatch();status("Candidate deleted.");}
  if(b.dataset.watchAnalysis)openCandidateAnalysis(x);
  if(b.dataset.watchPlan){const pf=$("plan-form");if(ticker(pf.elements.ticker.value)!==x.ticker){pf.reset();fill(pf,{ticker:x.ticker,fees:"0",mode:"Paper",order:"Limit"});}go("planner");status("Plan this candidate using independently verified levels.");}
@@ -516,9 +569,29 @@ function evaluateSim(){
  let fill=o.type==="Market"||o.type==="Stop"||(o.type==="Limit"||o.type==="Stop-limit")&&(buy?px<=o.limit:px>=o.limit);
  if(fill){o.status="Filled";o.fill=px;simLog(o.side+" "+o.qty+" shares filled at "+money(px)+" (fictional).");}else if(o.status==="Triggered")simLog("Limit not eligible at "+money(px)+"; order remains open.");else simLog("Limit condition not met.");
 }
+function simulatorExample(type,side,quote){
+ const buy=side==="Buy",size=Number(Math.max(0.01,quote*.02).toFixed(2)),stop=Number(Math.max(.01,quote+(buy?size:-size)).toFixed(2));
+ const limit=Number(Math.max(.01,type==="Stop-limit"?stop+(buy?size/2:-size/2):quote+(buy?-size:size)).toFixed(2));
+ return {qty:10,stop,limit,usesStop:["Stop","Stop-limit"].includes(type),usesLimit:["Limit","Stop-limit"].includes(type)};
+}
+function simulatorFieldHelp(type,side,quote){
+ const buy=side==="Buy",x=simulatorExample(type,side,quote);
+ const stop=buy?"Set the trigger above the current quote. If price rises to it, the stop activates.":"Set the trigger below the current quote. If price drops to it, the stop activates.";
+ const limit=buy?"Maximum price per share you are willing to pay. The simulated buy can fill at this price or lower.":"Minimum price per share you are willing to accept. The simulated sell can fill at this price or higher.";
+ const relation=type==="Stop-limit"?(buy?" In this exercise the buy limit is at or above its stop; even then, a jump above the limit can leave it unfilled.":" In this exercise the sell limit is at or below its stop; a drop below the limit can leave it unfilled."):"";
+ const settings=[side+" "+x.qty+" fictional shares",type==="Stop-limit"?"Stop-Limit":type];if(x.usesStop)settings.push("Stop "+money(x.stop));if(x.usesLimit)settings.push("Limit "+money(x.limit));
+ return {stop:stop,limit:limit+relation,example:"At a fictional quote of "+money(quote)+", try: "+settings.join(" · ")+". "+(x.usesStop||x.usesLimit?"Advance through quotes to see whether the order triggers or fills.":"No stop or limit fields are required; this model fills a market order at the displayed quote immediately.")};
+}
 function renderSim(){
- const type=$("sim-type").value,o=sim.order,px=simQuotes()[sim.index],active=o&&["Pending","Triggered"].includes(o.status);
+ const type=$("sim-type").value,o=sim.order,px=simQuotes()[sim.index],side=$("sim-side").value,active=o&&["Pending","Triggered"].includes(o.status);
  $("sim-stop-label").hidden=!["Stop","Stop-limit"].includes(type);$("sim-limit-label").hidden=!["Limit","Stop-limit"].includes(type);$("sim-explain").textContent=orderExplain(type);
+ const help=simulatorFieldHelp(type,side,px);
+ $("sim-stop-help").textContent=help.stop;
+ $("sim-limit-help").textContent=help.limit;
+ $("sim-example").textContent=help.example;
+ $("sim-scenario-help").textContent={normal:"Quotes change gradually up and down. Learn basic order triggers.",gapdown:"The quote jumps down, then partly recovers. Compare what happens to sell stop and stop-limit orders.",gapup:"The quote jumps up, then pulls back. Compare what happens to buy stop and stop-limit orders."}[$("sim-scenario").value];
+ $("sim-side-help").textContent=side==="Buy"?"Practice purchasing shares; a buy limit sets a maximum price.":"Practice selling shares you hypothetically hold; a sell limit sets a minimum price.";
+ $("sim-example-load").disabled=Boolean(o);
  $("sim-price").textContent=money(px);$("sim-status").textContent=o?o.status==="Triggered"?"Triggered / Pending":o.status:"Not Placed";$("sim-fill").textContent=o?.fill!==undefined?money(o.fill):"—";
  $("sim-next").disabled=sim.index>=simQuotes().length-1;$("sim-cancel").disabled=!active;$("sim-place").disabled=Boolean(o);
  ["scenario","side","type","qty","stop","limit"].forEach(k=>$("sim-"+k).disabled=Boolean(o));
@@ -526,7 +599,15 @@ function renderSim(){
  const levels=[];if(o?.stop)levels.push(o.stop);if(o?.limit)levels.push(o.limit);plot($("sim-chart"),simQuotes().slice(0,sim.index+1),{levels,currency:true,total:simQuotes().length,leftLabel:"Start",rightLabel:"End of scenario"});
 }
 function simReset(){sim={index:0,order:null,log:[]};renderSim();}
-$("sim-type").onchange=renderSim;$("sim-scenario").onchange=simReset;
+$("sim-type").onchange=renderSim;$("sim-side").onchange=renderSim;$("sim-scenario").onchange=simReset;
+$("sim-example-load").onclick=()=>{
+ if(sim.order)return;
+ const example=simulatorExample($("sim-type").value,$("sim-side").value,simQuotes()[sim.index]);
+ $("sim-qty").value=example.qty;
+ if(example.usesStop)$("sim-stop").value=example.stop;
+ if(example.usesLimit)$("sim-limit").value=example.limit;
+ renderSim();$("sim-log").textContent="Fictional example settings loaded. Select Place Simulated Order when ready.";
+};
 $("sim-place").onclick=()=>{const side=$("sim-side").value,type=$("sim-type").value,qty=n($("sim-qty").value),stop=n($("sim-stop").value),limit=n($("sim-limit").value),px=simQuotes()[sim.index];
  if(!Number.isSafeInteger(qty)||qty<1||(["Stop","Stop-limit"].includes(type)&&(!Number.isFinite(stop)||stop<=0||(side==="Buy"?stop<=px:stop>=px)))||(["Limit","Stop-limit"].includes(type)&&(!Number.isFinite(limit)||limit<=0))){$("sim-log").textContent="Enter a positive whole quantity and valid price levels. A buy stop should be above the current quote; a sell stop below it.";return;}
  sim.order={side,type,qty,stop:["Stop","Stop-limit"].includes(type)?stop:null,limit:["Limit","Stop-limit"].includes(type)?limit:null,status:"Pending"};simLog(type+" order placed. Not a real order.");evaluateSim();renderSim();};
@@ -542,7 +623,7 @@ function showJournalWorkflow(){
  const note=$("journal-workflow-note"),c=state.workflow.active;
  note.hidden=!workflowJournalId;
  note.textContent=workflowJournalId?(c?.id===workflowJournalId?"Linked to Guided Case · "+c.ticker+" · "+(c.route==="pass"?"No-Trade Review":"Paper Practice"):"Linked to a Saved Guided Case")+". Use New Lab to choose a different ticker.":"";
- jf.elements.ticker.readOnly=Boolean(workflowJournalId);$("journal-ticker-picker").hidden=Boolean(workflowJournalId);
+ jf.elements.ticker.readOnly=Boolean(workflowJournalId);jf._tjTickerSync?.();
 }
 function newJournal(){journalEdit=null;workflowJournalId=null;jf.reset();fill(jf,{date:today(),fees:"0"});showJournalWorkflow();previewJournal();}
 function openJournalRecord(x){newJournal();journalEdit=x.id;workflowJournalId=x.workflowId||null;fill(jf,x);showJournalWorkflow();previewJournal();}
@@ -835,12 +916,15 @@ function csv(rows,cols){return "\uFEFF"+[cols.map(c=>csvCell(c[0])).join(","),..
 function exportWatch(){download("Trading-Watchlist.csv",csv(state.watch,[["Ticker","ticker"],["Reviewed On","date"],["Source","source"],["Observed Price","price"],["Sector / Industry","sector"],["Chart Pattern","pattern"],["Research Status",wstage],["Next Review","nextReview"],["Lower Monitoring Level","lower"],["Upper Monitoring Level","upper"],["Price vs. Entered Levels",watchRange],["Conditions","trigger"],["Invalidation / Risks","invalidation"],["Evidence Score",wscore],...watchChecks.map((x,i)=>[x,r=>r["c"+i]?"Yes":"No"])]),"text/csv;charset=utf-8");}
 function exportJournal(){download("Trading-Journal.csv",csv(state.journal,[["Date","date"],["Ticker","ticker"],["Mode","mode"],["Status","status"],["Guided Case ID","workflowId"],["Shares","qty"],["Entry","entry"],["Exit","exit"],["Fees","fees"],["Net P/L",r=>Number.isFinite(pnl(r))?pnl(r).toFixed(2):""],["Planned risk","plannedRisk"],["Objective","objective"],["Evidence","evidence"],["Actual","actual"],["Worked well","well"],["Wrong","wrong"],["Next improvement","next"],["Plan adherence","discipline"]]),"text/csv;charset=utf-8");}
 $("watch-export").onclick=$("export-watch-bottom").onclick=exportWatch;$("journal-export").onclick=$("export-journal-bottom").onclick=exportJournal;
-$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.6.1",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
+$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.6.2",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
 $("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey guided cases, research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();watchSelected.clear();session=null;simWorkflowId=null;reviewWorkflowId=null;flowReviewDraft="";af.reset();fill(af,{date:today()});renderSavedResearch();renderTickerLink();renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
 const obs=new MutationObserver(()=>{if(current==="patterns")renderPattern();if(current==="simulator")renderSim();if(current==="performance")renderPerf();if(current==="analysis"&&$("analysis-form").elements.closes.value)renderAnalysisChart();});
 obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-hr-theme"]});
 // Independent picker instances; selection fills only the corresponding form's ticker.
-attachTickerPicker("workflow-ticker",symbol=>useFormTicker($("workflow-start"),symbol));
-attachTickerPicker("journal-ticker",symbol=>useFormTicker(jf,symbol));
+attachTickerPicker("ticker",af,symbol=>{if(ticker(af.elements.ticker.value)!==symbol&&!loadResearch(symbol,{ticker:symbol,date:today()}))return false;renderTickerLink();return true;});
+attachTickerPicker("watch-ticker",wf,symbol=>useFormTicker(wf,symbol));
+attachTickerPicker("plan-ticker",pf,symbol=>useFormTicker(pf,symbol));
+attachTickerPicker("workflow-ticker",$("workflow-start"),symbol=>useFormTicker($("workflow-start"),symbol));
+attachTickerPicker("journal-ticker",jf,symbol=>useFormTicker(jf,symbol));
 renderWorkflowHome();syncWorkspaceHash();if(!persistent)status("Local storage unavailable.");
 })();

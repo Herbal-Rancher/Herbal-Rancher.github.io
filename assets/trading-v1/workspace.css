@@ -262,3 +262,22 @@ html[data-hr-theme=dark] #tj{--tj-ink:#f2e9df;--tj-accent:#efd09c;--tj-muted:#cb
 #tj .tj-ready-step button{min-height:44px}
 #tj .tj-inline-link{display:inline;font:inherit;font-weight:600;min-height:0;padding:0;border:0;background:transparent;color:var(--tj-accent);text-decoration:underline}
 #tj .tj-check input:disabled{cursor:not-allowed;opacity:.65}
+
+/* v1.6.2 — universal single-field ticker autocomplete. */
+#tj .tj-smart-ticker{grid-column:1/-1;min-width:0;display:grid;gap:5px;position:relative}
+#tj .tj-smart-ticker input[hidden]{display:none!important}
+#tj .tj-smart-ticker input[role=combobox]{min-height:44px}
+#tj .tj-smart-ticker input[readonly]{background:var(--tj-tint);color:var(--tj-muted)}
+#tj .tj-ticker-selected{min-height:1.15em;color:var(--tj-muted);overflow-wrap:anywhere}
+#tj .tj-smart-panel{border:1px solid var(--tj-line);border-radius:8px;background:var(--tj-card);padding:5px;box-shadow:0 3px 10px #0001;min-width:0}
+#tj .tj-smart-options{max-height:min(315px,44vh);overflow:auto;overscroll-behavior:contain;display:grid;gap:3px;min-width:0}
+#tj .tj-smart-options .tj-smart-option{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 9px;text-align:left;width:100%;padding:8px 10px;background:var(--tj-card);min-height:47px}
+#tj .tj-smart-option strong{color:var(--tj-accent);overflow-wrap:anywhere}
+#tj .tj-smart-option .tj-smart-name{grid-column:1/-1;color:var(--tj-ink);font-size:.82rem;font-weight:400;overflow-wrap:anywhere}
+#tj .tj-smart-option .tj-smart-exchange{font-size:.72rem;color:var(--tj-muted);font-weight:400}
+#tj .tj-smart-options .tj-smart-option[aria-selected=true]{background:var(--tj-tint);border-color:var(--tj-accent);outline:2px solid var(--tj-accent);outline-offset:-2px}
+#tj .tj-smart-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px 1px}
+#tj .tj-smart-footer small{color:var(--tj-muted);flex:1;min-width:140px;font-size:.77rem}
+#tj .tj-smart-footer button{min-height:44px;font-size:.8rem}
+
+#tj .tj-sim-fields label{align-content:start}#tj .tj-sim-fields small{font-size:.78rem;font-weight:400;color:var(--tj-muted);line-height:1.45}

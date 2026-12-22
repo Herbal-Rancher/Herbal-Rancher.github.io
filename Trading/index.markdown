@@ -6,7 +6,7 @@ hr_journey: trading
 hr_header_title: "Trading Journey"
 hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 ---
-<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6.1">
+<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6.2">
 <div id="tj" markdown="0">
   <noscript><p>This trading workspace requires JavaScript. The educational reference pages and SEC resources remain available on the website.</p></noscript>
   <div id="tj-home">
@@ -31,17 +31,16 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <p class="tj-muted">A local practice record, not a trade signal. Start here after exploring the Learn &amp; Practice tools, or review them at any time. Follow research, watchlist, planning, readiness, simulated order practice, journal and review. No brokerage order is placed.</p>
     <form id="tj-workflow-start" class="tj-card tj-form">
       <h3>Start a Guided Case</h3>
-      <details id="tj-workflow-ticker-picker" class="tj-ticker-picker" open>
-      <summary>Find a Ticker</summary>
-      <div class="tj-stack tj-ticker-body">
-        <label>Search by Ticker or Company Name<input id="tj-workflow-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
-        <label>Choose a Ticker<select id="tj-workflow-ticker-options" aria-describedby="tj-workflow-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
-        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-workflow-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-workflow-ticker-prev" disabled>Previous</button><button type="button" id="tj-workflow-ticker-next" disabled>Next</button></div></div>
-        <p id="tj-workflow-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
-        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below.</small>
-      </div>
-    </details>
-      <div class="tj-grid"><label>Ticker (Manual Entry)<input name="ticker" maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" required placeholder="e.g. AAPL or DEMO" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Learning Path<select name="route"><option value="paper">Paper Practice</option><option value="pass">No-Trade Review</option></select></label></div>
+      <div class="tj-grid"><div class="tj-smart-ticker" id="tj-workflow-ticker-picker">
+          <label for="tj-workflow-ticker-search">Ticker or Company Name</label>
+          <input id="tj-workflow-ticker-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tj-workflow-ticker-options" aria-describedby="tj-workflow-ticker-selected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. AAPL or Apple" required>
+          <input type="text" name="ticker" hidden tabindex="-1" aria-hidden="true">
+          <small id="tj-workflow-ticker-selected" class="tj-ticker-selected" aria-live="polite">Type a symbol or company name.</small>
+          <div id="tj-workflow-ticker-panel" class="tj-smart-panel" hidden>
+            <div id="tj-workflow-ticker-options" role="listbox" aria-label="Matching Tickers" class="tj-smart-options"></div>
+            <div class="tj-smart-footer"><small id="tj-workflow-ticker-count" role="status" aria-live="polite"></small><button type="button" id="tj-workflow-ticker-all" hidden>Show All Matches</button></div>
+          </div>
+        </div><label>Learning Path<select name="route"><option value="paper">Paper Practice</option><option value="pass">No-Trade Review</option></select></label></div>
       <label>Practice Objective<textarea name="objective" required placeholder="What do you want to understand, test or improve?"></textarea></label>
       <button type="submit" class="tj-primary">Start Guided Case</button>
     </form>
@@ -70,19 +69,18 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       <label>Saved Research<select id="tj-saved-research"><option value="">Choose Saved Research</option></select></label>
       <div class="tj-row"><button type="button" id="tj-open-research" disabled>Open Saved Research</button><button type="button" id="tj-new-research">New Research</button></div>
     </div>
-    <details class="tj-ticker-picker" open>
-      <summary>Find a Ticker</summary>
-      <div class="tj-stack tj-ticker-body">
-        <label>Search by Ticker or Company Name<input id="tj-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
-        <label>Choose a Ticker<select id="tj-ticker-options" aria-describedby="tj-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
-        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-ticker-prev" disabled>Previous</button><button type="button" id="tj-ticker-next" disabled>Next</button></div></div>
-        <p id="tj-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
-        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below. Prices and analysis remain manual.</small>
-      </div>
-    </details>
     <form id="tj-analysis-form" class="tj-form">
       <div class="tj-grid tj-three">
-        <label>Ticker (Manual Entry)<input name="ticker" maxlength="12" placeholder="e.g. AAPL" required pattern="[A-Za-z0-9.\-]{1,12}" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+        <div class="tj-smart-ticker" id="tj-ticker-picker">
+          <label for="tj-ticker-search">Ticker or Company Name</label>
+          <input id="tj-ticker-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tj-ticker-options" aria-describedby="tj-ticker-selected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. AAPL or Apple" required>
+          <input type="text" name="ticker" hidden tabindex="-1" aria-hidden="true">
+          <small id="tj-ticker-selected" class="tj-ticker-selected" aria-live="polite">Type a symbol or company name.</small>
+          <div id="tj-ticker-panel" class="tj-smart-panel" hidden>
+            <div id="tj-ticker-options" role="listbox" aria-label="Matching Tickers" class="tj-smart-options"></div>
+            <div class="tj-smart-footer"><small id="tj-ticker-count" role="status" aria-live="polite"></small><button type="button" id="tj-ticker-all" hidden>Show All Matches</button></div>
+          </div>
+        </div>
         <label>Research Date<input name="date" type="date" required></label>
         <label>Research Horizon<select name="horizon"><option value="Daily / swing">Daily / Swing</option><option>Intraday</option><option value="Weekly / longer term">Weekly / Longer Term</option></select></label>
       </div>
@@ -145,7 +143,7 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
         <div class="tj-card tj-stack">
           <h3>Configure Practice</h3>
           <div class="tj-grid tj-three">
-            <label>Skill<select id="tj-lab-skill"><option value="mixed">Mixed Skills</option><option value="recognition">Recognition</option><option value="evidence">Structural Evidence</option><option value="invalidation">Invalidation</option></select></label>
+            <label>Skill<select id="tj-lab-skill"><option value="mixed">Mixed Skills</option><option value="recognition">Recognition</option><option value="evidence">Chart Evidence</option><option value="invalidation">What Would Change the Pattern?</option></select></label>
             <label>Pattern Category<select id="tj-lab-category"><option value="">All Categories</option></select></label>
             <label>Session Length<select id="tj-lab-length"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="18">18 Questions</option><option value="all">All Matching Questions</option></select></label>
           </div>
@@ -177,7 +175,16 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <div class="tj-grid tj-three" id="tj-watch-stats" aria-label="Watchlist Overview"></div>
     <details id="tj-watch-editor"><summary id="tj-watch-editor-title">Add Candidate</summary>
       <form id="tj-watch-form" class="tj-form">
-        <div class="tj-grid tj-three"><label>Ticker<input name="ticker" required maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" placeholder="ABC"></label><label>Reviewed On<input name="date" type="date" required></label><label>Observed Price ($)<input name="price" type="number" min=".01" step="any"></label></div>
+        <div class="tj-grid tj-three"><div class="tj-smart-ticker" id="tj-watch-ticker-picker">
+          <label for="tj-watch-ticker-search">Ticker or Company Name</label>
+          <input id="tj-watch-ticker-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tj-watch-ticker-options" aria-describedby="tj-watch-ticker-selected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. AAPL or Apple" required>
+          <input type="text" name="ticker" hidden tabindex="-1" aria-hidden="true">
+          <small id="tj-watch-ticker-selected" class="tj-ticker-selected" aria-live="polite">Type a symbol or company name.</small>
+          <div id="tj-watch-ticker-panel" class="tj-smart-panel" hidden>
+            <div id="tj-watch-ticker-options" role="listbox" aria-label="Matching Tickers" class="tj-smart-options"></div>
+            <div class="tj-smart-footer"><small id="tj-watch-ticker-count" role="status" aria-live="polite"></small><button type="button" id="tj-watch-ticker-all" hidden>Show All Matches</button></div>
+          </div>
+        </div><label>Reviewed On<input name="date" type="date" required></label><label>Observed Price ($)<input name="price" type="number" min=".01" step="any"></label></div>
         <label>Data Source<input name="source" required maxlength="300" placeholder="Chart / filing / market source"></label>
         <div class="tj-grid tj-three"><label>Sector / Industry<input name="sector" maxlength="100" placeholder="e.g. Technology"></label><label>Chart Pattern<select name="pattern"><option value="">Not Evaluated</option></select></label><label>Research Status<select name="stage"><option value="Researching">Researching</option><option value="Monitoring">Monitoring</option><option value="On Hold">On Hold</option><option value="Archived">Archived</option></select></label></div>
         <label>Conditions to Monitor<textarea name="trigger" required placeholder="What evidence would support or invalidate the setup?"></textarea></label>
@@ -209,7 +216,16 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <div class="tj-row tj-between"><h2 tabindex="-1">Trade Planner</h2><span class="tj-badge">Long Stock · Cash Only</span></div>
     <p class="tj-muted">Choose your own loss budget, planned levels and available cash. This educational calculator assumes whole shares and a long position; no leverage or short sales. Save your <button class="tj-inline-link" type="button" data-go="analysis">Stock Analysis</button> before completing Trade Readiness.</p>
     <form id="tj-plan-form" class="tj-form">
-      <div class="tj-grid tj-three"><label>Ticker<input name="ticker" maxlength="12" placeholder="ABC" pattern="[A-Za-z0-9.\-]{1,12}"></label><label>Available Cash ($)<input name="cash" type="number" min="0.01" step="any" placeholder="10000" required></label><label>Planned Loss Budget ($)<input name="budget" type="number" min="0.01" step="any" placeholder="100" required></label><label>Entry ($)<input name="entry" type="number" min="0.01" step="any" required></label><label>Stop Trigger ($)<input name="stop" type="number" min="0.01" step="any" required></label><label>Target ($)<input name="target" type="number" min="0.01" step="any" required></label><label>Estimated Round-Trip Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Intended Mode<select name="mode"><option>Paper</option><option value="Real-money plan (record only)">Real-Money Plan (Record Only)</option></select></label><label>Entry Order Type<select name="order"><option>Limit</option><option>Market</option><option>Stop</option><option value="Stop-limit">Stop-Limit</option></select></label></div>
+      <div class="tj-grid tj-three"><div class="tj-smart-ticker" id="tj-plan-ticker-picker">
+          <label for="tj-plan-ticker-search">Ticker or Company Name</label>
+          <input id="tj-plan-ticker-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tj-plan-ticker-options" aria-describedby="tj-plan-ticker-selected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. AAPL or Apple" required>
+          <input type="text" name="ticker" hidden tabindex="-1" aria-hidden="true">
+          <small id="tj-plan-ticker-selected" class="tj-ticker-selected" aria-live="polite">Type a symbol or company name.</small>
+          <div id="tj-plan-ticker-panel" class="tj-smart-panel" hidden>
+            <div id="tj-plan-ticker-options" role="listbox" aria-label="Matching Tickers" class="tj-smart-options"></div>
+            <div class="tj-smart-footer"><small id="tj-plan-ticker-count" role="status" aria-live="polite"></small><button type="button" id="tj-plan-ticker-all" hidden>Show All Matches</button></div>
+          </div>
+        </div><label>Available Cash ($)<input name="cash" type="number" min="0.01" step="any" placeholder="10000" required></label><label>Planned Loss Budget ($)<input name="budget" type="number" min="0.01" step="any" placeholder="100" required></label><label>Entry ($)<input name="entry" type="number" min="0.01" step="any" required></label><label>Stop Trigger ($)<input name="stop" type="number" min="0.01" step="any" required></label><label>Target ($)<input name="target" type="number" min="0.01" step="any" required></label><label>Estimated Round-Trip Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Intended Mode<select name="mode"><option>Paper</option><option value="Real-money plan (record only)">Real-Money Plan (Record Only)</option></select></label><label>Entry Order Type<select name="order"><option>Limit</option><option>Market</option><option>Stop</option><option value="Stop-limit">Stop-Limit</option></select></label></div>
       <label>Entry Condition &amp; Exit Rationale<textarea name="rationale" placeholder="Price confirmation, invalidation and exit management"></textarea></label>
       <div id="tj-plan-results" role="status"></div>
       <div class="tj-btnrow"><button type="button" id="tj-plan-example">Load Fictional Example</button><button class="tj-primary" type="submit">Save Plan &amp; Review Readiness</button></div>
@@ -220,11 +236,20 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
   <section class="tj-panel tj-stack" id="tj-simulator" data-view="simulator" hidden>
     <div class="tj-row tj-between"><h2 tabindex="-1">Trading Simulator</h2><span class="tj-badge">Practice Only · Fictional Quotes</span></div>
     <p>Learn the mechanics of stock orders without sending an order to a brokerage. Buy and sell examples are independent; no portfolio or short-selling engine is implied.</p>
-    <div class="tj-grid"><label>Price Scenario<select id="tj-sim-scenario"><option value="normal">Gradual Movement</option><option value="gapdown">Gap Down and Rebound</option><option value="gapup">Gap Up and Pullback</option></select></label><label>Side<select id="tj-sim-side"><option>Buy</option><option>Sell</option></select></label><label>Order Type<select id="tj-sim-type"><option>Market</option><option>Limit</option><option>Stop</option><option value="Stop-limit">Stop-Limit</option></select></label><label>Quantity<input id="tj-sim-qty" type="number" step="1" min="1" value="10"></label><label id="tj-sim-stop-label" hidden>Stop Trigger ($)<input id="tj-sim-stop" type="number" min=".01" step="any" value="98"></label><label id="tj-sim-limit-label" hidden>Limit Price ($)<input id="tj-sim-limit" type="number" min=".01" step="any" value="97"></label></div>
+    <div class="tj-grid tj-sim-fields">
+      <label>Price Scenario<select id="tj-sim-scenario" aria-describedby="tj-sim-scenario-help"><option value="normal">Gradual Movement</option><option value="gapdown">Gap Down and Rebound</option><option value="gapup">Gap Up and Pullback</option></select><small id="tj-sim-scenario-help"></small></label>
+      <label>Side<select id="tj-sim-side" aria-describedby="tj-sim-side-help"><option>Buy</option><option>Sell</option></select><small id="tj-sim-side-help"></small></label>
+      <label>Order Type<select id="tj-sim-type" aria-describedby="tj-sim-type-help"><option>Market</option><option>Limit</option><option>Stop</option><option value="Stop-limit">Stop-Limit</option></select><small id="tj-sim-type-help">How the order is allowed to execute. The choice determines which price fields appear.</small></label>
+      <label>Quantity<input id="tj-sim-qty" type="number" step="1" min="1" value="10" aria-describedby="tj-sim-qty-help"><small id="tj-sim-qty-help">The number of fictional shares to buy or sell. Use any positive whole number; 10 is a simple practice quantity.</small></label>
+      <label id="tj-sim-stop-label" hidden>Stop Trigger ($)<input id="tj-sim-stop" type="number" min=".01" step="any" value="98" aria-describedby="tj-sim-stop-help"><small id="tj-sim-stop-help"></small></label>
+      <label id="tj-sim-limit-label" hidden>Limit Price ($)<input id="tj-sim-limit" type="number" min=".01" step="any" value="97" aria-describedby="tj-sim-limit-help"><small id="tj-sim-limit-help"></small></label>
+    </div>
     <div id="tj-sim-explain" class="tj-notice"></div>
-    <div class="tj-grid tj-three"><div class="tj-stat"><small>Current Quote</small><strong id="tj-sim-price">$100.00</strong></div><div class="tj-stat"><small>Order Status</small><strong id="tj-sim-status">Not Placed</strong></div><div class="tj-stat"><small>Fill Price</small><strong id="tj-sim-fill">—</strong></div></div>
+    <div class="tj-card tj-stack"><h3>Try These Practice Settings</h3><p id="tj-sim-example" class="tj-muted"></p><button type="button" id="tj-sim-example-load">Load Example Settings</button></div>
+    <div class="tj-grid tj-three"><div class="tj-stat"><small>Current Quote (Fictional Price)</small><strong id="tj-sim-price">$100.00</strong></div><div class="tj-stat"><small>Order Status (Progress)</small><strong id="tj-sim-status">Not Placed</strong></div><div class="tj-stat"><small>Fill Price (Executed Price)</small><strong id="tj-sim-fill">—</strong></div></div>
     <canvas id="tj-sim-chart" width="760" height="220" aria-label="Fictional quote movement as simulation advances"></canvas>
     <div class="tj-btnrow"><button type="button" class="tj-primary" id="tj-sim-place">Place Simulated Order</button><button type="button" id="tj-sim-next">Next Quote →</button><button type="button" id="tj-sim-cancel">Cancel Order</button><button type="button" id="tj-sim-reset">Reset Scenario</button></div>
+    <small>Place Simulated Order starts the exercise. Next Quote moves to the next price; Cancel Order stops an unfilled order; Reset Scenario starts over. A fill is an execution. Pending means waiting; triggered means a stop has activated but a stop-limit order may still be waiting.</small>
     <div id="tj-sim-log" role="status" class="tj-muted"></div>
     <details><summary>Understand This Simulator</summary><p>Each fictional quote is treated as immediately available for the full quantity, and triggers use the displayed price. The model ignores spreads, liquidity, partial fills, latency, expiration and exchange mechanics. Real orders may behave differently. Try a sell stop at $98 versus a sell stop-limit at $98 with a $97 limit in the gap-down scenario.</p><p>Bracket orders and one-cancels-the-other (OCO) instructions vary by brokerage. They are explained in the Trade-cyclopedia; this release does not simulate linked orders.</p></details>
   </section>
@@ -251,17 +276,16 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <p class="tj-muted">Record paper or real-money outcomes manually. Record wins, losses and no-trade decisions; never confuse outcome with discipline.</p>
     <p id="tj-journal-workflow-note" class="tj-notice" hidden></p>
     <form id="tj-journal-form" class="tj-form">
-      <details id="tj-journal-ticker-picker" class="tj-ticker-picker" open>
-      <summary>Find a Ticker</summary>
-      <div class="tj-stack tj-ticker-body">
-        <label>Search by Ticker or Company Name<input id="tj-journal-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
-        <label>Choose a Ticker<select id="tj-journal-ticker-options" aria-describedby="tj-journal-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
-        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-journal-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-journal-ticker-prev" disabled>Previous</button><button type="button" id="tj-journal-ticker-next" disabled>Next</button></div></div>
-        <p id="tj-journal-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
-        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below.</small>
-      </div>
-    </details>
-      <div class="tj-grid tj-three"><label>Ticker (Manual Entry)<input name="ticker" required maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" placeholder="e.g. AAPL" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Date<input name="date" type="date" required></label><label>Mode<select name="mode"><option>Paper</option><option value="Real money (manual record)">Real Money (Manual Record)</option></select></label><label>Result<select name="status"><option>Closed</option><option>Open</option><option value="No trade">No Trade</option></select></label><label>Shares<input name="qty" type="number" min="1" step="1"></label><label>Entry Fill ($)<input name="entry" type="number" min=".01" step="any"></label><label>Exit Fill ($)<input name="exit" type="number" min=".01" step="any"></label><label>Total Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Original Planned Risk ($)<input name="plannedRisk" type="number" min=".01" step="any"></label></div>
+      <div class="tj-grid tj-three"><div class="tj-smart-ticker" id="tj-journal-ticker-picker">
+          <label for="tj-journal-ticker-search">Ticker or Company Name</label>
+          <input id="tj-journal-ticker-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tj-journal-ticker-options" aria-describedby="tj-journal-ticker-selected" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. AAPL or Apple" required>
+          <input type="text" name="ticker" hidden tabindex="-1" aria-hidden="true">
+          <small id="tj-journal-ticker-selected" class="tj-ticker-selected" aria-live="polite">Type a symbol or company name.</small>
+          <div id="tj-journal-ticker-panel" class="tj-smart-panel" hidden>
+            <div id="tj-journal-ticker-options" role="listbox" aria-label="Matching Tickers" class="tj-smart-options"></div>
+            <div class="tj-smart-footer"><small id="tj-journal-ticker-count" role="status" aria-live="polite"></small><button type="button" id="tj-journal-ticker-all" hidden>Show All Matches</button></div>
+          </div>
+        </div><label>Date<input name="date" type="date" required></label><label>Mode<select name="mode"><option>Paper</option><option value="Real money (manual record)">Real Money (Manual Record)</option></select></label><label>Result<select name="status"><option>Closed</option><option>Open</option><option value="No trade">No Trade</option></select></label><label>Shares<input name="qty" type="number" min="1" step="1"></label><label>Entry Fill ($)<input name="entry" type="number" min=".01" step="any"></label><label>Exit Fill ($)<input name="exit" type="number" min=".01" step="any"></label><label>Total Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Original Planned Risk ($)<input name="plannedRisk" type="number" min=".01" step="any"></label></div>
       <div class="tj-grid"><label>Objective / What Did I Plan?<textarea name="objective" required></textarea></label><label>Market Evidence / Why Did I Act?<textarea name="evidence"></textarea></label><label>What Actually Happened?<textarea name="actual" required></textarea></label><label>What Did I Do Well?<textarea name="well"></textarea></label><label>What Went Wrong / Why?<textarea name="wrong"></textarea></label><label>What Will I Change Next Time?<textarea name="next" required></textarea></label></div>
       <label>Did I Follow My Documented Plan?<select name="discipline"><option value="Not assessed">Not Assessed</option><option>Yes</option><option>Partly</option><option>No</option><option value="Not applicable">Not Applicable</option></select></label>
       <div id="tj-journal-preview" role="status"></div>
@@ -312,11 +336,11 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       <h3>Journal &amp; After Action Review</h3><p>Record paper and real trades, including no-trade decisions, losses and wins. Compare intended versus actual outcomes, what worked, what did not, and one improvement. Review process adherence alongside results.</p>
     </details>
     <details><summary>Privacy &amp; Downloads</summary><p>Guided case snapshots, research, plans, watchlists, journals, favorites and practice results stay in browser-local storage when available. The data is not encrypted; avoid account numbers, passwords or other sensitive information. Clearing browser data or using a different browser/origin can affect access. Download a copy before clearing. This version exports records but does not restore them from a file. No uploads, brokerage connections, automatic alerts or live market feeds are provided.</p><div class="tj-btnrow"><button type="button" id="tj-export-all">Download All Data (JSON)</button><button type="button" id="tj-export-watch-bottom">Download Watchlist CSV</button><button type="button" id="tj-export-journal-bottom">Download Journal CSV</button><button class="tj-danger" type="button" id="tj-clear-all">Delete Local Trading Data</button></div></details>
-    <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
-    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.1</p>
+    <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>All five ticker-entry tools use a single autocomplete field. Type one or more ticker letters or a company name, then tap a matching symbol. If the ticker is not listed, choose Use as Manual Ticker. Browse all matching symbols without pagination; no prices are fetched. The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
+    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.2</p>
   </section>
 </div>
 
-<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6.1"></script>
-<script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6.1"></script>
-<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.1"></script>
+<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6.2"></script>
+<script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6.2"></script>
+<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.2"></script>
