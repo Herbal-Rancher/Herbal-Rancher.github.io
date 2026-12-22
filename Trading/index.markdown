@@ -6,14 +6,15 @@ hr_journey: trading
 hr_header_title: "Trading Journey"
 hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 ---
-<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6">
+<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6.1">
 <div id="tj" markdown="0">
   <noscript><p>This trading workspace requires JavaScript. The educational reference pages and SEC resources remain available on the website.</p></noscript>
   <div id="tj-home">
     <h2 class="tj-home-head">Trading Workspace</h2>
+    <p class="tj-muted">New to trading? Follow the three groups in order, or resume a guided paper practice or no-trade case.</p>
     <details class="tj-home-workflow" id="tj-home-workflow">
       <summary><span><strong>Guided Trading Workflow</strong><small id="tj-home-workflow-status">Start a Paper Practice or No-Trade Review</small></span></summary>
-      <div class="tj-home-workflow-body"><p class="tj-muted">Follow your research through planning, practice, recording and reflection.</p><button type="button" class="tj-primary" data-go="workflow" id="tj-home-workflow-open">Open Guided Workflow</button></div>
+      <div class="tj-home-workflow-body"><p class="tj-muted">After learning the vocabulary, patterns and order mechanics, apply the process in a guided case.</p><button type="button" class="tj-primary" data-go="workflow" id="tj-home-workflow-open">Open Guided Workflow</button></div>
     </details>
     <div class="tj-workspace-groups" id="tj-tiles"></div>
     <div class="tj-home-foot">Prices and scenarios in the simulator are fictional. No live quotes, brokerage connection or automated recommendations.</div>
@@ -27,10 +28,20 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 
   <section class="tj-panel tj-stack" id="tj-workflow" data-view="workflow" hidden>
     <h2 tabindex="-1">Guided Trading Workflow</h2>
-    <p class="tj-muted">A local practice record, not a trade signal. Record checkpoints from your saved evidence and fictional simulator exercises. No order is sent to a brokerage.</p>
+    <p class="tj-muted">A local practice record, not a trade signal. Start here after exploring the Learn &amp; Practice tools, or review them at any time. Follow research, watchlist, planning, readiness, simulated order practice, journal and review. No brokerage order is placed.</p>
     <form id="tj-workflow-start" class="tj-card tj-form">
       <h3>Start a Guided Case</h3>
-      <div class="tj-grid"><label>Ticker<input name="ticker" maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" required placeholder="e.g. ABC or DEMO"></label><label>Learning Path<select name="route"><option value="paper">Paper Practice</option><option value="pass">No-Trade Review</option></select></label></div>
+      <details id="tj-workflow-ticker-picker" class="tj-ticker-picker" open>
+      <summary>Find a Ticker</summary>
+      <div class="tj-stack tj-ticker-body">
+        <label>Search by Ticker or Company Name<input id="tj-workflow-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
+        <label>Choose a Ticker<select id="tj-workflow-ticker-options" aria-describedby="tj-workflow-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
+        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-workflow-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-workflow-ticker-prev" disabled>Previous</button><button type="button" id="tj-workflow-ticker-next" disabled>Next</button></div></div>
+        <p id="tj-workflow-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
+        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below.</small>
+      </div>
+    </details>
+      <div class="tj-grid"><label>Ticker (Manual Entry)<input name="ticker" maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" required placeholder="e.g. AAPL or DEMO" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Learning Path<select name="route"><option value="paper">Paper Practice</option><option value="pass">No-Trade Review</option></select></label></div>
       <label>Practice Objective<textarea name="objective" required placeholder="What do you want to understand, test or improve?"></textarea></label>
       <button type="submit" class="tj-primary">Start Guided Case</button>
     </form>
@@ -39,7 +50,7 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
         <div class="tj-row tj-between"><h3 id="tj-workflow-case-title"></h3><span id="tj-workflow-progress-label" class="tj-badge"></span></div>
         <p id="tj-workflow-case-objective" class="tj-muted"></p>
         <div class="tj-meter" role="progressbar" id="tj-workflow-progress" aria-label="Documented Workflow Checkpoints" aria-valuemin="0" aria-valuemax="100"><span id="tj-workflow-progress-fill"></span></div>
-        <div class="tj-row"><button type="button" id="tj-workflow-pass">Choose No-Trade Review</button><button type="button" id="tj-workflow-archive" class="tj-danger">Archive Incomplete Case</button></div>
+        <div class="tj-row"><button type="button" id="tj-workflow-pass">Choose No-Trade Review</button><button type="button" id="tj-workflow-archive" class="tj-danger">Archive Incomplete Case</button><button type="button" id="tj-workflow-delete-active" class="tj-danger">Delete Active Case</button></div>
       </div>
       <div class="tj-card tj-stack tj-workflow-next">
         <h3 id="tj-workflow-next-title"></h3><p id="tj-workflow-next-hint"></p><p class="tj-notice" id="tj-workflow-next-status" role="status"></p>
@@ -48,8 +59,8 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       </div>
       <div id="tj-workflow-steps" class="tj-workflow-steps" aria-label="Workflow Steps"></div>
     </div>
-    <details id="tj-workflow-history"><summary>Saved Guided Cases</summary><div id="tj-workflow-history-list"></div></details>
-    <details><summary>How Checkpoints Work</summary><p>Each checkpoint stores a dated snapshot of the saved information used during this case. Open the recommended tool, complete and save its work, then record the checkpoint. Reopen an earlier checkpoint to revise it; later checkpoints will need to be recorded again but underlying research, watchlist and journal records remain. A no-trade review skips watchlist, planning, readiness and simulation. Simulator results are fictional order-mechanics exercises; journal entries require your own recorded observations.</p></details>
+    <details id="tj-workflow-history" open><summary id="tj-workflow-history-summary">Saved Guided Cases</summary><p class="tj-muted">Expand a completed or incomplete case to review or delete it. Deleting a case retains its saved research, plans, watchlist, and trading journal records.</p><div id="tj-workflow-history-list"></div></details>
+    <details><summary>How Checkpoints Work</summary><p>Each checkpoint stores a dated snapshot of the saved information used during this case. Open the recommended tool, complete and save its work, then record the checkpoint. Reopen an earlier checkpoint to revise it; later checkpoints will need to be recorded again but underlying research, watchlist and journal records remain. A no-trade review skips watchlist, planning, readiness and simulation. Simulator results are fictional order-mechanics exercises; journal entries require your own recorded observations. Delete Active Case removes the current case without archiving it. Delete Case removes an archived case after confirmation; linked journal entries become independent records.</p></details>
   </section>
 
   <section class="tj-panel tj-stack" id="tj-analysis" data-view="analysis" hidden>
@@ -196,7 +207,7 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 
   <section class="tj-panel tj-stack" id="tj-planner" data-view="planner" hidden>
     <div class="tj-row tj-between"><h2 tabindex="-1">Trade Planner</h2><span class="tj-badge">Long Stock · Cash Only</span></div>
-    <p class="tj-muted">Choose your own loss budget, planned levels and available cash. This educational calculator assumes whole shares and a long position; no leverage or short sales.</p>
+    <p class="tj-muted">Choose your own loss budget, planned levels and available cash. This educational calculator assumes whole shares and a long position; no leverage or short sales. Save your <button class="tj-inline-link" type="button" data-go="analysis">Stock Analysis</button> before completing Trade Readiness.</p>
     <form id="tj-plan-form" class="tj-form">
       <div class="tj-grid tj-three"><label>Ticker<input name="ticker" maxlength="12" placeholder="ABC" pattern="[A-Za-z0-9.\-]{1,12}"></label><label>Available Cash ($)<input name="cash" type="number" min="0.01" step="any" placeholder="10000" required></label><label>Planned Loss Budget ($)<input name="budget" type="number" min="0.01" step="any" placeholder="100" required></label><label>Entry ($)<input name="entry" type="number" min="0.01" step="any" required></label><label>Stop Trigger ($)<input name="stop" type="number" min="0.01" step="any" required></label><label>Target ($)<input name="target" type="number" min="0.01" step="any" required></label><label>Estimated Round-Trip Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Intended Mode<select name="mode"><option>Paper</option><option value="Real-money plan (record only)">Real-Money Plan (Record Only)</option></select></label><label>Entry Order Type<select name="order"><option>Limit</option><option>Market</option><option>Stop</option><option value="Stop-limit">Stop-Limit</option></select></label></div>
       <label>Entry Condition &amp; Exit Rationale<textarea name="rationale" placeholder="Price confirmation, invalidation and exit management"></textarea></label>
@@ -221,12 +232,18 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
   <section class="tj-panel tj-stack" id="tj-readiness" data-view="readiness" hidden>
     <h2 tabindex="-1">Trade Readiness</h2>
     <p>Review the evidence and plan before considering a trade. “Complete” means you checked the preparation items, not that the trade is safe or likely profitable.</p>
+    <div class="tj-card tj-stack tj-ready-prerequisites">
+      <h3>Complete These Prerequisites in Order</h3>
+      <div class="tj-ready-step"><div><strong>1. Stock Analysis Center</strong><small id="tj-ready-research-status" role="status"></small></div><button type="button" data-go="analysis">Open Analysis</button></div>
+      <div class="tj-ready-step"><div><strong>2. Trade Planner</strong><small id="tj-ready-plan-status" role="status"></small></div><button type="button" data-go="planner">Open Planner</button></div>
+    </div>
     <div id="tj-ready-plan" class="tj-notice"></div>
-    <div class="tj-row tj-between"><h3 id="tj-ready-score">0 / 10 Checked</h3><span id="tj-ready-label" class="tj-badge">Incomplete</span></div>
+    <div id="tj-ready-gate" role="status"></div>
+    <div class="tj-row tj-between"><h3 id="tj-ready-score">0 / 10 Checked</h3><span id="tj-ready-label" class="tj-badge">Prerequisites Needed</span></div>
     <div class="tj-meter"><span id="tj-ready-meter" style="width:0%"></span></div>
     <div id="tj-ready-checks"></div>
-    <div id="tj-ready-gate" role="status"></div>
-    <div class="tj-btnrow"><button type="button" data-go="analysis">Review Analysis</button><button type="button" data-go="planner">Review Plan</button><button type="button" class="tj-primary" data-go="journal">Open Journal</button><button type="button" id="tj-ready-reset">Reset Checklist</button></div>
+    <div class="tj-btnrow"><button type="button" class="tj-primary" data-go="journal">Open Journal</button><button type="button" id="tj-ready-reset">Reset Checklist</button></div>
+    <small>A no-trade journal decision can be recorded at any time.</small>
   </section>
 
   <section class="tj-panel tj-stack" id="tj-journal" data-view="journal" hidden>
@@ -234,7 +251,17 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <p class="tj-muted">Record paper or real-money outcomes manually. Record wins, losses and no-trade decisions; never confuse outcome with discipline.</p>
     <p id="tj-journal-workflow-note" class="tj-notice" hidden></p>
     <form id="tj-journal-form" class="tj-form">
-      <div class="tj-grid tj-three"><label>Ticker<input name="ticker" required maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}"></label><label>Date<input name="date" type="date" required></label><label>Mode<select name="mode"><option>Paper</option><option value="Real money (manual record)">Real Money (Manual Record)</option></select></label><label>Result<select name="status"><option>Closed</option><option>Open</option><option value="No trade">No Trade</option></select></label><label>Shares<input name="qty" type="number" min="1" step="1"></label><label>Entry Fill ($)<input name="entry" type="number" min=".01" step="any"></label><label>Exit Fill ($)<input name="exit" type="number" min=".01" step="any"></label><label>Total Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Original Planned Risk ($)<input name="plannedRisk" type="number" min=".01" step="any"></label></div>
+      <details id="tj-journal-ticker-picker" class="tj-ticker-picker" open>
+      <summary>Find a Ticker</summary>
+      <div class="tj-stack tj-ticker-body">
+        <label>Search by Ticker or Company Name<input id="tj-journal-ticker-search" type="search" placeholder="e.g. AAPL or Apple" autocomplete="off" spellcheck="false"></label>
+        <label>Choose a Ticker<select id="tj-journal-ticker-options" aria-describedby="tj-journal-ticker-count"><option value="">Loading Symbol Directory</option></select></label>
+        <div class="tj-row tj-between tj-ticker-actions"><button type="button" id="tj-journal-ticker-use" class="tj-primary" disabled>Use Selected Ticker</button><div class="tj-row"><button type="button" id="tj-journal-ticker-prev" disabled>Previous</button><button type="button" id="tj-journal-ticker-next" disabled>Next</button></div></div>
+        <p id="tj-journal-ticker-count" class="tj-muted tj-tight" role="status" aria-live="polite"></p>
+        <small>SEC symbol directory snapshot; listings may have changed. Select a ticker or enter your own below.</small>
+      </div>
+    </details>
+      <div class="tj-grid tj-three"><label>Ticker (Manual Entry)<input name="ticker" required maxlength="12" pattern="[A-Za-z0-9.\-]{1,12}" placeholder="e.g. AAPL" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Date<input name="date" type="date" required></label><label>Mode<select name="mode"><option>Paper</option><option value="Real money (manual record)">Real Money (Manual Record)</option></select></label><label>Result<select name="status"><option>Closed</option><option>Open</option><option value="No trade">No Trade</option></select></label><label>Shares<input name="qty" type="number" min="1" step="1"></label><label>Entry Fill ($)<input name="entry" type="number" min=".01" step="any"></label><label>Exit Fill ($)<input name="exit" type="number" min=".01" step="any"></label><label>Total Fees ($)<input name="fees" type="number" min="0" step="any" value="0"></label><label>Original Planned Risk ($)<input name="plannedRisk" type="number" min=".01" step="any"></label></div>
       <div class="tj-grid"><label>Objective / What Did I Plan?<textarea name="objective" required></textarea></label><label>Market Evidence / Why Did I Act?<textarea name="evidence"></textarea></label><label>What Actually Happened?<textarea name="actual" required></textarea></label><label>What Did I Do Well?<textarea name="well"></textarea></label><label>What Went Wrong / Why?<textarea name="wrong"></textarea></label><label>What Will I Change Next Time?<textarea name="next" required></textarea></label></div>
       <label>Did I Follow My Documented Plan?<select name="discipline"><option value="Not assessed">Not Assessed</option><option>Yes</option><option>Partly</option><option>No</option><option value="Not applicable">Not Applicable</option></select></label>
       <div id="tj-journal-preview" role="status"></div>
@@ -275,9 +302,9 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <details><summary>Appearance &amp; Settings</summary><div data-hr-theme-controls></div><p>Choose Light or Dark. Your preference stays in this browser across Herbal Rancher pages.</p></details>
     <details><summary>Study Guide &amp; Learning Tools</summary>
       <h3>Guided Trading Workflow</h3><p>Start a ticker-specific paper practice or no-trade review. Save your work in each tool, record the next checkpoint, and reflect on your lessons. Resume your active case or view archived case snapshots at any time.</p><h3>Purpose &amp; Learning Philosophy</h3><p>Build disciplined judgment through a repeatable process: Learn → Understand → Practice → Document → Review → Improve → Teach.</p>
-      <h3>Learn &amp; Practice</h3><p>Explore the Pattern Recognition Lab, browse Trade-cyclopedia, practice simulated stock orders and review Trade Readiness. Start with paper practice; a decision not to trade is valid.</p>
-      <h3>Research &amp; Opportunities</h3><p>Document market and sector conditions, company fundamentals, chart structure and risks in Stock Analysis Center. Use the Top 10 Watchlist to search, filter, compare and monitor your own candidates. Its default order measures evidence completeness, not predicted returns. Record a next review date and optional price-reference levels. Each ticker’s latest saved research is retained separately; update it as new evidence arrives.</p>
-      <h3>Plan, Record &amp; Improve</h3><p>Define your own entry, exit conditions, costs and planned risk in Trade Planner. Record results and lessons in Trading Journal; review outcomes and adherence in Performance Dashboard.</p>
+      <h3>Learn &amp; Practice</h3><p>Start with Trade-cyclopedia, explore chart examples and test recognition in the Pattern Recognition Lab, then practice fictional order mechanics with Trading Simulator.</p>
+      <h3>Research &amp; Prepare</h3><p>Document market and sector conditions, company fundamentals, chart structure and risks in Stock Analysis Center. Use the Top 10 Watchlist to search, filter, compare and monitor your own candidates. Its default order measures evidence completeness, not predicted returns. Record a next review date and optional price-reference levels. Each ticker’s latest saved research is retained separately; update it as new evidence arrives. Next, use Trade Planner to document the entry, exit, costs, planned risk and rationale. Trade Readiness is last: its checklist becomes available once matching research and plan records are saved.</p>
+      <h3>Record &amp; Improve</h3><p>Record paper observations and no-trade decisions in Trading Journal, complete an After Action Review, then review process adherence and outcomes in Performance Dashboard.</p>
       <p><strong>Preparation Is Not Prediction.</strong> A pattern, indicator or completed checklist does not guarantee a profitable result. Actual losses may exceed planned losses.</p>
     </details>
     <details><summary>Pattern Practice, Trading Journal &amp; Review</summary>
@@ -286,10 +313,10 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     </details>
     <details><summary>Privacy &amp; Downloads</summary><p>Guided case snapshots, research, plans, watchlists, journals, favorites and practice results stay in browser-local storage when available. The data is not encrypted; avoid account numbers, passwords or other sensitive information. Clearing browser data or using a different browser/origin can affect access. Download a copy before clearing. This version exports records but does not restore them from a file. No uploads, brokerage connections, automatic alerts or live market feeds are provided.</p><div class="tj-btnrow"><button type="button" id="tj-export-all">Download All Data (JSON)</button><button type="button" id="tj-export-watch-bottom">Download Watchlist CSV</button><button type="button" id="tj-export-journal-bottom">Download Journal CSV</button><button class="tj-danger" type="button" id="tj-clear-all">Delete Local Trading Data</button></div></details>
     <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
-    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6</p>
+    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.1</p>
   </section>
 </div>
 
-<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6"></script>
-<script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6"></script>
-<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6"></script>
+<script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6.1"></script>
+<script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6.1"></script>
+<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.1"></script>

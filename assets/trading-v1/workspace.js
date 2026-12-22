@@ -28,19 +28,19 @@ function fill(f,obj){for(const e of f.elements){if(e.name&&Object.prototype.hasO
 const stat=(k,v)=>'<div class="tj-stat"><small>'+esc(tc(k))+'</small><strong>'+esc(v)+'</strong></div>';
 const empty=t=>'<div class="tj-empty">'+esc(t)+'</div>';
 const workspaces=[
- ["Learn & Practice","Build and test your skills.",[
-  ["readiness","✓","Trade Readiness","Review your preparation."],
-  ["patterns","⌁","Pattern Recognition Lab","Explore charts and test recognition."],
-  ["knowledge","A–Z","Trade-cyclopedia","Search and browse definitions."],
-  ["simulator","⇄","Trading Simulator","Practice stock order mechanics."]
+ ["Learn & Practice","Learn the language, study patterns, test and practice orders.",[
+  ["knowledge","A–Z","Trade-cyclopedia","Learn key vocabulary, concepts and order types."],
+  ["patterns","⌁","Pattern Recognition Lab","Study chart examples, then test your recognition."],
+  ["simulator","⇄","Trading Simulator","Practice fictional stock order mechanics before planning a case."]
  ]],
- ["Research & Opportunities","Evaluate market evidence.",[
-  ["analysis","▥","Stock Analysis Center","Review market, fundamentals and charts."],
-  ["watchlist","☷","Top 10 Watchlist","Organize your researched candidates."]
+ ["Research & Prepare","Research candidates, save a plan, then check readiness.",[
+  ["analysis","▥","Stock Analysis Center","Document market, company, chart and risk evidence."],
+  ["watchlist","☷","Top 10 Watchlist","Organize and compare your researched candidates."],
+  ["planner","±","Trade Planner","Use your saved research to define entry, exit and planned risk."],
+  ["readiness","✓","Trade Readiness","After saving matching research and a trade plan, review the ten preparation checks."]
  ]],
- ["Plan, Record & Improve","Develop a repeatable process.",[
-  ["planner","±","Trade Planner","Define entry, exit and planned risk."],
-  ["journal","✎","Trading Journal & Labs","Record decisions, outcomes and lessons."],
+ ["Record & Improve","Document your decisions, review results and improve.",[
+  ["journal","✎","Trading Journal & Labs","Record decisions, paper observations, outcomes and lessons."],
   ["performance","↗","Performance Dashboard","Review outcomes and process adherence."]
  ]]
 ];
@@ -142,23 +142,33 @@ const tickerData=window.TJ_TICKERS||{};
 const tickerEntries=Array.isArray(tickerData.entries)?tickerData.entries:[];
 const tickerMap=new Map(tickerEntries.map(row=>[row[0],row]));
 const tickerPageSize=50;
-let tickerPage=0;
 function tickerResults(query){
  const q=String(query||"").trim().toUpperCase();if(!q)return tickerEntries;
  const words=q.split(/\s+/).filter(Boolean);
  const rank=row=>row[0]===q?0:row[0].startsWith(q)?1:row[1].toUpperCase().startsWith(q)?2:3;
  return tickerEntries.filter(row=>words.every(word=>row.join(" ").toUpperCase().includes(word))).sort((a,b)=>rank(a)-rank(b)||a[0].localeCompare(b[0]));
 }
-function renderTickerDirectory(){
- const input=$("ticker-search"),select=$("ticker-options"),prior=select.value;
- const rows=tickerResults(input.value),pages=Math.max(1,Math.ceil(rows.length/tickerPageSize));
- tickerPage=Math.max(0,Math.min(tickerPage,pages-1));
- const start=tickerPage*tickerPageSize,slice=rows.slice(start,start+tickerPageSize);
- select.innerHTML='<option value="">'+(rows.length?"Choose a Ticker":"No Matching Tickers")+'</option>'+slice.map(([symbol,name,exchange])=>'<option value="'+esc(symbol)+'">'+esc(symbol+" — "+name+" · "+exchange)+'</option>').join("");
- select.value=slice.some(x=>x[0]===prior)?prior:"";
- select.disabled=!rows.length;$("ticker-use").disabled=!select.value;
- $("ticker-prev").disabled=tickerPage===0;$("ticker-next").disabled=tickerPage>=pages-1;
- $("ticker-count").textContent=!tickerEntries.length?"Symbol directory unavailable. Enter a ticker manually below.":!rows.length?"No matches. Try a different search or enter the ticker manually below.":(start+1).toLocaleString("en-US")+"–"+(start+slice.length).toLocaleString("en-US")+" of "+rows.length.toLocaleString("en-US")+" matching symbols · Snapshot: "+tickerData.retrieved;
+function attachTickerPicker(prefix,onSelect){
+ const input=$(prefix+"-search"),select=$(prefix+"-options"),use=$(prefix+"-use"),prev=$(prefix+"-prev"),next=$(prefix+"-next"),count=$(prefix+"-count");
+ let page=0;
+ function render(){
+  const prior=select.value,rows=tickerResults(input.value),pages=Math.max(1,Math.ceil(rows.length/tickerPageSize));
+  page=Math.max(0,Math.min(page,pages-1));
+  const start=page*tickerPageSize,slice=rows.slice(start,start+tickerPageSize);
+  select.innerHTML='<option value="">'+(rows.length?"Choose a Ticker":"No Matching Tickers")+'</option>'+slice.map(([symbol,name,exchange])=>'<option value="'+esc(symbol)+'">'+esc(symbol+" — "+name+" · "+exchange)+'</option>').join("");
+  select.value=slice.some(x=>x[0]===prior)?prior:"";
+  select.disabled=!rows.length;use.disabled=!select.value;
+  prev.disabled=page===0;next.disabled=page>=pages-1;
+  count.textContent=!tickerEntries.length?"Symbol directory unavailable. Enter a ticker manually below.":!rows.length?"No matches. Try a different search or enter the ticker manually below.":(start+1).toLocaleString("en-US")+"–"+(start+slice.length).toLocaleString("en-US")+" of "+rows.length.toLocaleString("en-US")+" matching symbols · Snapshot: "+tickerData.retrieved;
+ }
+ input.addEventListener("input",()=>{page=0;render();});
+ input.addEventListener("keydown",e=>{if(e.key==="Enter")e.preventDefault();});
+ input.closest?.("form")?.addEventListener("reset",()=>setTimeout(()=>{page=0;render();},0));
+ select.addEventListener("change",()=>{use.disabled=!select.value;});
+ prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};
+ use.onclick=()=>{const symbol=select.value;if(tickerMap.has(symbol))onSelect(symbol);};
+ render();
+ return render;
 }
 function renderTickerLink(){
  const symbol=ticker(af.elements.ticker.value),link=$("yahoo-quote"),company=$("ticker-company");
@@ -168,16 +178,19 @@ function renderTickerLink(){
  const row=tickerMap.get(symbol)||tickerMap.get(yahooSymbol);
  company.textContent=row?row[1]+" · "+row[2]:validTicker(symbol)?"Manual symbol — verify the current listing.":"";
 }
-$("ticker-search").addEventListener("input",()=>{tickerPage=0;renderTickerDirectory();});
-$("ticker-options").addEventListener("change",()=>{$("ticker-use").disabled=!$("ticker-options").value;});
-$("ticker-prev").onclick=()=>{tickerPage--;renderTickerDirectory();};
-$("ticker-next").onclick=()=>{tickerPage++;renderTickerDirectory();};
-$("ticker-use").onclick=()=>{
- const symbol=$("ticker-options").value;if(!tickerMap.has(symbol))return;
+const renderTickerDirectory=attachTickerPicker("ticker",symbol=>{
  if(ticker(af.elements.ticker.value)!==symbol){if(!loadResearch(symbol,{ticker:symbol,date:today()}))return;}
  renderTickerLink();af.elements.ticker.focus({preventScroll:true});
-};
-renderTickerDirectory();renderTickerLink();
+});
+renderTickerLink();
+// Journal and workflow pickers share the same bundled directory with independent search/page state.
+function useFormTicker(form,symbol){
+ const field=form.elements.ticker;
+ if(field.readOnly)return;
+ field.value=symbol;
+ field.dispatchEvent(new Event("input",{bubbles:true}));
+ field.focus({preventScroll:true});
+}
 // End ticker directory
 
 $("saved-research").onchange=()=>{$("open-research").disabled=!$("saved-research").value;};
@@ -466,15 +479,25 @@ pf.addEventListener("submit",e=>{e.preventDefault();const d=fields(pf),r=planCal
 // Readiness
 const readyChecks=["Market and sector context reviewed","Company fundamentals and risks reviewed","Chart structure and timeframe identified","Required entry evidence specified","Earnings, news, liquidity and spread checked","Entry, stop and exit conditions defined","Quantity and loss budget reviewed","Gap, slippage and non-execution risks understood","Order behavior verified with brokerage or simulator","Willing to follow plan or choose no trade"];
 $("ready-checks").innerHTML=readyChecks.map((x,i)=>'<label class="tj-check"><input type="checkbox" data-ready="'+i+'">'+esc(tc(x))+'</label>').join("");
-function renderReady(){
- const p=state.plan,r=planCalc(p),count=state.ready.filter(Boolean).length,planDraft=fields(pf),analysisDraft=fields(af);planDraft.ticker=ticker(planDraft.ticker);analysisDraft.ticker=ticker(analysisDraft.ticker);const dirtyPlan=JSON.stringify(planDraft)!==JSON.stringify(p),dirtyAnalysis=!equalFields(analysisDraft,state.analysis),hasPlan=validTicker(p.ticker)&&r&&r.qty>0,matching=hasPlan&&analysisOK(state.analysis)&&ticker(state.analysis.ticker)===ticker(p.ticker)&&state.analysis.market&&state.analysis.marketNotes?.trim()&&state.analysis.fund&&state.analysis.fundNotes?.trim()&&state.analysis.pattern&&state.analysis.techNotes?.trim()&&state.analysis.risks?.trim()&&state.analysis.date<=today();
- $("ready-plan").textContent=hasPlan?p.ticker+" · "+p.mode+" · "+r.qty+" shares · planned loss scenario "+money(r.loss)+" · entry "+money(n(p.entry))+" · stop "+money(n(p.stop))+" · target "+money(n(p.target)):"No valid saved plan. Complete the Trade Planner first.";
- $("ready-score").textContent=count+" / 10 Checked ("+count*10+"%)";$("ready-meter").style.width=count*10+"%";
- $("ready-label").textContent=count===10&&matching&&!dirtyPlan&&!dirtyAnalysis&&p.rationale?.trim()?"Preparation Documented":"Review Needed";
- $("ready-checks").querySelectorAll("input").forEach((e,i)=>e.checked=Boolean(state.ready[i]));
- $("ready-gate").innerHTML=!hasPlan?'<p class="tj-notice">Save a valid plan before using this checklist.</p>':dirtyPlan||dirtyAnalysis?'<p class="tj-notice">There are unsaved research or plan changes. Save the latest evidence and plan before marking preparation documented.</p>':!matching?'<p class="tj-notice">Save matching research with market, company, chart and risk evidence before marking preparation documented. Confirm the date and refresh stale data.</p>':!p.rationale?.trim()?'<p class="tj-notice">Add your entry and exit rationale to the saved plan.</p>':count!==10?'<p class="tj-muted">Review missing preparation steps. A no-trade choice is valid.</p>':'<p class="tj-notice">Checklist and records are complete. This is not a trade recommendation or a forecast of success. You may still choose to wait or pass.</p>';
+function readinessPrerequisites(){
+ const p=state.plan,d=state.analysis,r=planCalc(p),planDraft=fields(pf),analysisDraft=fields(af);
+ planDraft.ticker=ticker(planDraft.ticker);analysisDraft.ticker=ticker(analysisDraft.ticker);
+ const dirtyPlan=!equalFields(planDraft,p)||!equalFields(p,planDraft),dirtyAnalysis=!equalFields(analysisDraft,d)||!equalFields(d,analysisDraft);
+ const hasPlan=Boolean(validTicker(p.ticker)&&r&&r.qty>0),researchSaved=Boolean(analysisOK(d)&&d.market&&d.marketNotes?.trim()&&d.fund&&d.fundNotes?.trim()&&d.pattern&&d.techNotes?.trim()&&d.risks?.trim());
+ const matching=researchSaved&&hasPlan&&ticker(d.ticker)===ticker(p.ticker),rationale=Boolean(p.rationale?.trim());
+ return {p,d,r,dirtyPlan,dirtyAnalysis,hasPlan,researchSaved,matching,rationale,ready:matching&&rationale&&!dirtyPlan&&!dirtyAnalysis};
 }
-$("ready-checks").addEventListener("change",e=>{if(e.target.dataset.ready!==undefined){state.ready[Number(e.target.dataset.ready)]=e.target.checked;save();renderReady();}});
+function renderReady(){
+ const q=readinessPrerequisites(),{p,d,r,dirtyPlan,dirtyAnalysis,hasPlan,researchSaved,matching,rationale}=q,count=state.ready.filter(Boolean).length;
+ $("ready-research-status").textContent=!researchSaved?"Research Needed":dirtyAnalysis?"Save Research Changes":"Saved · "+ticker(d.ticker);
+ $("ready-plan-status").textContent=!hasPlan?"Plan Needed":!rationale?"Add Plan Rationale":researchSaved&&!matching?"Match to "+ticker(d.ticker):dirtyPlan?"Save Plan Changes":"Saved · "+ticker(p.ticker);
+ $("ready-plan").textContent=hasPlan?p.ticker+" · "+p.mode+" · "+r.qty+" shares · planned loss scenario "+money(r.loss)+" · entry "+money(n(p.entry))+" · stop "+money(n(p.stop))+" · target "+money(n(p.target)):"No valid saved plan.";
+ $("ready-score").textContent=count+" / 10 Checked ("+count*10+"%)";$("ready-meter").style.width=count*10+"%";
+ $("ready-label").textContent=count===10&&q.ready?"Preparation Documented":q.ready?"Review Needed":"Prerequisites Needed";
+ $("ready-checks").querySelectorAll("input").forEach((e,i)=>{e.checked=Boolean(state.ready[i]);e.disabled=!q.ready;});
+ $("ready-gate").innerHTML=!researchSaved?'<p class="tj-notice">First save dated market, company, chart and risk evidence in Stock Analysis Center. Then save a matching plan.</p>':dirtyAnalysis?'<p class="tj-notice">Save your current research changes before checking readiness.</p>':!hasPlan?'<p class="tj-notice">Next save a valid matching Trade Planner record.</p>':!matching?'<p class="tj-notice">The saved analysis and plan must use the same ticker. Update the plan or open the matching research.</p>':!rationale?'<p class="tj-notice">Add your entry and exit rationale to the saved plan.</p>':dirtyPlan?'<p class="tj-notice">Save the latest plan before checking readiness.</p>':count!==10?'<p class="tj-muted">Review and mark the ten preparation checks. A no-trade choice is valid.</p>':'<p class="tj-notice">Checklist and records are complete. This is not a trade recommendation or a forecast of success. You may still choose to wait or pass.</p>';
+}
+$("ready-checks").addEventListener("change",e=>{if(e.target.dataset.ready!==undefined){if(!readinessPrerequisites().ready){renderReady();return;}state.ready[Number(e.target.dataset.ready)]=e.target.checked;save();renderReady();}});
 $("ready-reset").onclick=()=>{resetReady();save();renderReady();};
 // Simplified deterministic order engine
 const scenes={normal:[100,101,99,98,97,99,102,104,103,106],gapdown:[100,101,100,94,92,95,97,99,103],gapup:[100,101,106,109,106,104,102,99,101]};
@@ -518,7 +541,8 @@ function previewJournal(){const d=fields(jf),v=pnl(d);$("journal-preview").textC
 function showJournalWorkflow(){
  const note=$("journal-workflow-note"),c=state.workflow.active;
  note.hidden=!workflowJournalId;
- note.textContent=workflowJournalId?(c?.id===workflowJournalId?"Linked to Guided Case · "+c.ticker+" · "+(c.route==="pass"?"No-Trade Review":"Paper Practice"):"Linked to a Saved Guided Case"):"";
+ note.textContent=workflowJournalId?(c?.id===workflowJournalId?"Linked to Guided Case · "+c.ticker+" · "+(c.route==="pass"?"No-Trade Review":"Paper Practice"):"Linked to a Saved Guided Case")+". Use New Lab to choose a different ticker.":"";
+ jf.elements.ticker.readOnly=Boolean(workflowJournalId);$("journal-ticker-picker").hidden=Boolean(workflowJournalId);
 }
 function newJournal(){journalEdit=null;workflowJournalId=null;jf.reset();fill(jf,{date:today(),fees:"0"});showJournalWorkflow();previewJournal();}
 function openJournalRecord(x){newJournal();journalEdit=x.id;workflowJournalId=x.workflowId||null;fill(jf,x);showJournalWorkflow();previewJournal();}
@@ -544,10 +568,10 @@ $("perf-mode").onchange=renderPerf;
 // Guided workflow — explicitly captured, dated paper/no-trade checkpoints.
 const flowSteps=[
  ["analysis","Stock Analysis Center","analysis","Save ticker research with a date, source, market, company, chart and risk evidence."],
- ["watchlist","Opportunity Watchlist","watchlist","Save the candidate and its monitoring conditions. This is a research record, not a recommendation."],
+ ["watchlist","Top 10 Watchlist","watchlist","Save the candidate and its monitoring conditions. This is a research record, not a recommendation."],
  ["plan","Trade Planner","planner","Save a paper plan for this ticker with a valid quantity, loss budget, entry, exit and rationale."],
  ["ready","Trade Readiness","readiness","Complete all ten preparation checks against the saved research and plan. Completion documents preparation only."],
- ["sim","Trading Simulator","simulator","Open the fictional exercise, place a simulated order, and observe its fill, cancellation or unfilled outcome."],
+ ["sim","Trading Simulator","simulator","Rehearse order mechanics with a fictional exercise and observe its fill, cancellation or unfilled outcome. The standalone simulator is also available during Learn & Practice."],
  ["journal","Trading Journal","journal","Save a linked paper or no-trade journal entry with what happened. Enter actual paper observations yourself."],
  ["aar","After Action Review","journal","In the linked journal, record what went well, what did not, your next improvement and plan adherence."],
  ["review","Performance Review","performance","Review the paper dashboard, return here, and document what you learned."]
@@ -665,12 +689,29 @@ function renderWorkflow(){
   }).join("");
  }
  const history=state.workflow.history;
- $("workflow-history-list").innerHTML=history.length?history.slice().reverse().map(x=>'<details class="tj-flow-history-item"><summary>'+esc(x.ticker)+' · '+esc(x.finished.slice(0,10))+' · '+esc(x.status)+'</summary><p><strong>Objective:</strong> '+esc(x.objective)+'</p><p><strong>Path:</strong> '+esc(x.route==="pass"?"No-Trade Review":"Paper Practice")+'</p><ul>'+flowSteps.filter(([key])=>x.checkpoints[key]&&!flowSkipped(x,key)).map(([key,title])=>'<li><strong>'+esc(title)+':</strong> '+esc(flowStageText(x,key))+'</li>').join("")+'</ul></details>').join(""):empty("No guided cases archived yet.");
+ $("workflow-history-summary").textContent="Saved Guided Cases ("+history.length+")";
+ $("workflow-history-list").innerHTML=history.length?history.slice().reverse().map(x=>'<details class="tj-flow-history-item"><summary>'+esc(x.ticker)+' · '+esc(x.finished.slice(0,10))+' · '+esc(x.status)+'</summary><p><strong>Objective:</strong> '+esc(x.objective)+'</p><p><strong>Path:</strong> '+esc(x.route==="pass"?"No-Trade Review":"Paper Practice")+'</p><ul>'+flowSteps.filter(([key])=>x.checkpoints[key]&&!flowSkipped(x,key)).map(([key,title])=>'<li><strong>'+esc(title)+':</strong> '+esc(flowStageText(x,key))+'</li>').join("")+'</ul><div class="tj-btnrow"><button type="button" class="tj-danger" data-flow-delete="'+esc(x.id)+'">Delete Case</button></div></details>').join(""):empty("No guided cases archived yet.");
  renderWorkflowHome();renderWorkflowBar();
 }
 function flowArchive(statusName){
  const c=state.workflow.active;if(!c)return;
- state.workflow.history.push({...flowCopy(c),status:statusName,finished:new Date().toISOString()});state.workflow.active=null;flowReviewDraft="";simWorkflowId=null;reviewWorkflowId=null;workflowJournalId=null;showJournalWorkflow();save();renderWorkflow();status(statusName==="Completed"?"Guided case completed and saved.":"Incomplete case archived. Existing tool records retained.");
+ state.workflow.history.push({...flowCopy(c),status:statusName,finished:new Date().toISOString()});state.workflow.active=null;flowReviewDraft="";simWorkflowId=null;reviewWorkflowId=null;workflowJournalId=null;showJournalWorkflow();save();$("workflow-history").open=true;renderWorkflow();status(statusName==="Completed"?"Guided case completed and saved.":"Incomplete case archived. Existing tool records retained.");
+}
+// Remove only the requested guided case; retain the underlying tool records.
+function flowDelete(id){
+ const active=state.workflow.active?.id===id;
+ const record=active?state.workflow.active:state.workflow.history.find(x=>x.id===id);
+ if(!record)return false;
+ if(!confirm("Permanently delete "+record.ticker+" "+(active?"active":record.status.toLowerCase())+" guided case? Saved research, watchlist, plan and journal records remain; linked journal entries become independent. This cannot be undone."))return false;
+ if(active){state.workflow.active=null;flowReviewDraft="";}
+ else state.workflow.history=state.workflow.history.filter(x=>x.id!==id);
+ if(simWorkflowId===id)simWorkflowId=null;
+ if(reviewWorkflowId===id)reviewWorkflowId=null;
+ for(const entry of state.journal)if(entry.workflowId===id)delete entry.workflowId;
+ if(workflowJournalId===id){workflowJournalId=null;showJournalWorkflow();}
+ save();renderJournal();renderWorkflow();
+ status("Guided case deleted. Saved tool and journal records retained.");
+ return true;
 }
 function flowRecord(){
  const c=state.workflow.active;if(!c)return;
@@ -740,6 +781,8 @@ $("workflow-pass").onclick=()=>{
  save();renderWorkflow();status("No-Trade Review selected.");
 };
 $("workflow-archive").onclick=()=>{if(confirm("Archive this incomplete case? Saved tool records remain available."))flowArchive("Incomplete");};
+$("workflow-delete-active").onclick=()=>{const c=state.workflow.active;if(c&&flowDelete(c.id))$("workflow-history-summary").focus?.();};
+$("workflow-history-list").addEventListener("click",e=>{const b=e.target.closest("[data-flow-delete]");if(b&&flowDelete(b.dataset.flowDelete))$("workflow-history-summary").focus?.();});
 $("workflow-steps").addEventListener("click",e=>{
  const b=e.target.closest("[data-flow-reopen]"),c=state.workflow.active;if(!b||!c)return;
  const i=flowSteps.findIndex(([key])=>key===b.dataset.flowReopen);if(i<0||!c.checkpoints[b.dataset.flowReopen]||!confirm("Reopen this checkpoint? Later checkpoints must be recorded again; underlying tool records are retained."))return;
@@ -792,9 +835,12 @@ function csv(rows,cols){return "\uFEFF"+[cols.map(c=>csvCell(c[0])).join(","),..
 function exportWatch(){download("Trading-Watchlist.csv",csv(state.watch,[["Ticker","ticker"],["Reviewed On","date"],["Source","source"],["Observed Price","price"],["Sector / Industry","sector"],["Chart Pattern","pattern"],["Research Status",wstage],["Next Review","nextReview"],["Lower Monitoring Level","lower"],["Upper Monitoring Level","upper"],["Price vs. Entered Levels",watchRange],["Conditions","trigger"],["Invalidation / Risks","invalidation"],["Evidence Score",wscore],...watchChecks.map((x,i)=>[x,r=>r["c"+i]?"Yes":"No"])]),"text/csv;charset=utf-8");}
 function exportJournal(){download("Trading-Journal.csv",csv(state.journal,[["Date","date"],["Ticker","ticker"],["Mode","mode"],["Status","status"],["Guided Case ID","workflowId"],["Shares","qty"],["Entry","entry"],["Exit","exit"],["Fees","fees"],["Net P/L",r=>Number.isFinite(pnl(r))?pnl(r).toFixed(2):""],["Planned risk","plannedRisk"],["Objective","objective"],["Evidence","evidence"],["Actual","actual"],["Worked well","well"],["Wrong","wrong"],["Next improvement","next"],["Plan adherence","discipline"]]),"text/csv;charset=utf-8");}
 $("watch-export").onclick=$("export-watch-bottom").onclick=exportWatch;$("journal-export").onclick=$("export-journal-bottom").onclick=exportJournal;
-$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.6",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
+$("export-all").onclick=()=>download("Trading-Journey-Data.json",JSON.stringify({version:"1.6.1",exportedAt:new Date().toISOString(),...state},null,2),"application/json");
 $("clear-all").onclick=()=>{if(!confirm("Permanently delete all saved Trading Journey guided cases, research, watchlist, plan, checklist, labs, favorites and practice results from this browser? Download a copy first."))return;try{localStorage.removeItem(K);}catch(e){persistent=false;}state=base();watchSelected.clear();session=null;simWorkflowId=null;reviewWorkflowId=null;flowReviewDraft="";af.reset();fill(af,{date:today()});renderSavedResearch();renderTickerLink();renderAnalysisMetrics();$("chart-results").textContent="";$("analysis-chart").hidden=true;pf.reset();fill(pf,state.plan);newWatch();newJournal();modeQuiz(false);simReset();renderPlan();renderReady();renderWatch();renderJournal();renderPerf();go("home");status("Trading workspace cleared.");};
 const obs=new MutationObserver(()=>{if(current==="patterns")renderPattern();if(current==="simulator")renderSim();if(current==="performance")renderPerf();if(current==="analysis"&&$("analysis-form").elements.closes.value)renderAnalysisChart();});
 obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-hr-theme"]});
+// Independent picker instances; selection fills only the corresponding form's ticker.
+attachTickerPicker("workflow-ticker",symbol=>useFormTicker($("workflow-start"),symbol));
+attachTickerPicker("journal-ticker",symbol=>useFormTicker(jf,symbol));
 renderWorkflowHome();syncWorkspaceHash();if(!persistent)status("Local storage unavailable.");
 })();

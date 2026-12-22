@@ -251,3 +251,14 @@ html[data-hr-theme=dark] #tj{--tj-ink:#f2e9df;--tj-accent:#efd09c;--tj-muted:#cb
   #tj .tj-ticker-picker>summary{min-height:44px}
   #tj input:not([type=checkbox]):not([type=radio]),#tj textarea,#tj select{font-size:16px;min-height:44px}
 }
+
+/* v1.6.1 — visible prerequisite sequence. */
+#tj .tj-ready-prerequisites{gap:9px;padding:12px}
+#tj .tj-ready-prerequisites h3{margin:0}
+#tj .tj-ready-step{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--tj-line);padding-top:9px}
+#tj .tj-ready-step div{flex:1;min-width:160px}
+#tj .tj-ready-step strong,#tj .tj-ready-step small{display:block}
+#tj .tj-ready-step small{color:var(--tj-muted);overflow-wrap:anywhere}
+#tj .tj-ready-step button{min-height:44px}
+#tj .tj-inline-link{display:inline;font:inherit;font-weight:600;min-height:0;padding:0;border:0;background:transparent;color:var(--tj-accent);text-decoration:underline}
+#tj .tj-check input:disabled{cursor:not-allowed;opacity:.65}
