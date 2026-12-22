@@ -59,13 +59,14 @@ const navItems=items=>items.map(([id,_,label])=>'<button type="button" data-go="
 $("nav").innerHTML='<button type="button" data-go="home">← Workspace</button><button type="button" data-go="workflow">Guided Workflow</button>'+workspaces.map(([title,_,items])=>'<details class="tj-desktop-tools" data-tj-menu><summary>'+esc(title)+'</summary><div class="tj-nav-list">'+navItems(items)+'</div></details>').join("")+'<details class="tj-mobile-tools" data-tj-menu><summary>Tools</summary><div class="tj-nav-list tj-mobile-tool-list">'+workspaces.map(([title,_,items])=>'<div class="tj-mobile-tool-group"><p class="tj-mobile-tool-heading">'+esc(title)+'</p>'+navItems(items)+'</div>').join("")+'</div></details>';
 let current="home";
 function go(id,changeHash=true,focus=true){
- if(id==="help"){if(changeHash){try{history.replaceState(null,"","#help");}catch(e){location.hash="help";}}document.getElementById("help").scrollIntoView({block:"start"});return;}
+ if(id==="help"){if(changeHash){try{history.replaceState(null,"","#help");}catch(e){location.hash="help";}}document.dispatchEvent(new Event("hr:routechange"));document.getElementById("help").scrollIntoView({block:"start"});return;}
  if(!["home","workflow",...nav.map(v=>v[0])].includes(id))id="home";
  current=id; $("home").hidden=id!=="home"; $("nav").hidden=id==="home";
  root.querySelectorAll("[data-view]").forEach(e=>e.hidden=e.dataset.view!==id);
  $("nav").querySelectorAll("button").forEach(e=>{if(e.dataset.go===id)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current");});
  $("nav").querySelectorAll("details[data-tj-menu]").forEach(m=>{m.dataset.active=String(Boolean(m.querySelector('[aria-current="page"]')));m.open=false;});
  if(changeHash){const hash=id==="home"?"#workspace":"#"+id;if(location.hash!==hash){try{history.replaceState(null,"",hash);}catch(e){location.hash=hash;}}}
+ document.dispatchEvent(new Event("hr:routechange"));
  if(id==="home")renderWorkflowHome();if(id==="workflow")renderWorkflow();if(id==="watchlist")renderWatch();if(id==="planner")renderPlan();if(id==="readiness")renderReady();if(id==="journal")renderJournal();if(id==="performance")renderPerf();if(id==="patterns")renderPattern();if(id==="simulator")renderSim();if(id==="knowledge")renderTerms();if(id==="analysis"){renderSavedResearch();renderTickerLink();renderAnalysisMetrics();if(af.elements.closes.value)renderAnalysisChart();}
  renderWorkflowBar();
  if(focus){const h=id==="home"?$("home").querySelector("h2"):root.querySelector('[data-view="'+id+'"] h2');if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true});root.scrollIntoView({behavior:"auto",block:"start"});}}

@@ -12,7 +12,9 @@
   {%- if hr_u contains '/practice/' or hr_u contains '/exercises/' or hr_u contains '/performance/' or hr_u contains 'exam-prep' or hr_u contains 'practice-engine' or hr_u contains 'troubleshooting' or hr_u contains '/labs/' or hr_p contains '_posts/labs/' or hr_p contains '_posts/test-prep/' -%}network-lab{%- else -%}network{%- endif -%}
 {%- elsif hr_u contains '/wellness/fitness/' or hr_u contains '/wellness/music/' -%}
   fitness
-{%- elsif hr_u contains '/wellness/recipes/' -%}
+{%- elsif hr_u contains '/shop/' -%}
+  shop
+{%- elsif hr_u contains '/wellness/recipes/' or hr_u contains '/wellness/nutrition/' -%}
   nutrition
 {%- elsif hr_u contains '/wellness/' or hr_p contains 'wellness/' -%}
   wellness

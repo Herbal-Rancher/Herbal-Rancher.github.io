@@ -5,16 +5,14 @@
 {%- when 'security-lab' -%}{%- assign crumb_family = 'security' -%}
 {%- when 'fitness','nutrition' -%}{%- assign crumb_family = 'wellness' -%}
 {%- endcase -%}
-{% if page.url == '/' or page.url == '/index.html' %}
-<nav class="hr-breadcrumb" aria-label="Breadcrumb"><span aria-current="page">Home</span></nav>
-{% elsif page.url == '/bible-study/' or page.url == '/bible-study/index.html' %}
-<nav class="hr-breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Bible Study</span></nav>
-{% else %}
 <nav class="hr-breadcrumb" aria-label="Breadcrumb">
+  {% if page.url == '/' or page.url == '/index.html' %}
+  <a href="{{ '/' | relative_url }}" aria-current="page">Home</a>
+  {% else %}
   <a href="{{ '/' | relative_url }}">Home</a>
   {% for journey in site.data.hr_navigation %}
   {% if journey.family == crumb_family and journey.family != 'home' and page.url != journey.url %}<span aria-hidden="true">/</span><a href="{{ journey.url | relative_url }}">{{ journey.label | escape }}</a>{% endif %}
   {% endfor %}
-  {% if page.title %}<span aria-hidden="true">/</span><span aria-current="page">{{ page.hr_header_title | default: page.title | escape }}</span>{% endif %}
+  <span aria-hidden="true">/</span><a href="{{ page.url | relative_url }}" data-hr-current-crumb aria-current="page">{{ page.hr_header_title | default: page.title | default: 'Current Page' | escape }}</a>
+  {% endif %}
 </nav>
-{% endif %}

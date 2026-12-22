@@ -1,0 +1,66 @@
+---
+layout: page
+title: My Health
+permalink: /wellness/health/
+hr_journey: wellness
+hr_header_description: "Record laboratory values, compare trends and prepare for informed conversations with your clinician."
+---
+{% include wellness-nav.html %}
+<div id="hf-health" class="hr-foundation">
+<noscript><p>JavaScript is needed for local calculations and record management. No records are sent to a server.</p></noscript>
+<div class="hf-notice"><strong>Private by Default.</strong> Use this tool without an account. New entries remain in this open page unless you opt into saving on this device. Do not enter names, medical record numbers or identifying notes. This is not a diagnostic or emergency monitoring tool.</div>
+<section class="hf-section hf-no-print">
+<h2>Storage &amp; Data Controls</h2>
+<label class="hf-check"><input type="checkbox" id="hf-remember"> Remember My Records on This Device</label>
+<p class="hf-muted">Browser storage is not encrypted and may be accessible to other scripts or people using this browser. Uncheck to remove saved copies while retaining the open session. Downloads contain sensitive data; protect them yourself.</p>
+<div class="hf-row"><button type="button" id="hf-export" class="hf-secondary">Download Records (JSON)</button><button type="button" id="hf-csv" class="hf-secondary">Download Lab Results (CSV)</button><button type="button" id="hf-clear" class="hf-secondary">Delete My Health Data</button><button type="button" id="hf-print" class="hf-secondary">Print Report</button></div>
+<p id="hf-status" role="status" aria-live="polite"></p>
+</section>
+<details class="hf-section" open>
+<summary>My Measurements</summary>
+<p class="hf-muted">Optional adult screening calculation. Height and weight alone do not determine normal bloodwork. No weight goal or calorie target is prescribed.</p>
+<form id="hf-measure" autocomplete="off">
+<div class="hf-grid">
+<label>Measurement Date<input type="date" name="date" required></label>
+<label>Age (Years, Optional)<input type="number" min="18" max="120" step="1" name="age"></label>
+<label>Height (Inches)<input type="number" min="36" max="100" step="0.1" required name="height"></label>
+<label>Weight (Pounds)<input type="number" min="50" max="1000" step="0.1" required name="weight"></label>
+</div>
+<button type="submit">Save Measurement</button>
+</form>
+<div id="hf-measure-results" aria-live="polite"></div>
+</details>
+<section class="hf-section">
+<h2>Enter a Laboratory Result</h2>
+<p>Enter one biomarker at a time, exactly as printed on the report. Reference limits are optional; use your lab's own units and limits, not height- or weight-based estimates. The tool will not infer a personalized treatment target.</p>
+<form id="hf-lab" autocomplete="off">
+<div class="hf-grid">
+<label>Test Date<input type="date" name="date" required></label>
+<label>Biomarker<select name="test" required id="hf-test"></select></label>
+<label>Result<input type="number" name="value" min="0" max="1000000" step="any" required></label>
+<label>Unit<select name="unit" id="hf-unit" required></select></label>
+<label>Lower Reference Limit (Optional)<input type="number" name="lower" min="0" max="1000000" step="any"></label>
+<label>Upper Reference Limit (Optional)<input type="number" name="upper" min="0" max="1000000" step="any"></label>
+<label>Laboratory Alias (Optional)<input name="lab" placeholder="e.g. Lab A" maxlength="40"></label>
+<label>Fasting Status<select name="fasted"><option>Not Recorded</option><option>Fasting</option><option>Non-Fasting</option></select></label>
+</div>
+<div class="hf-row"><button type="submit" id="hf-lab-save">Save Lab Result</button><button type="button" id="hf-cancel" class="hf-secondary" hidden>Cancel Edit</button></div>
+</form>
+<p class="hf-muted">Reference status is a simple comparison to the limits entered (inclusive); an in-range value does not establish good health. Different labs and methods may not be comparable. <a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" target="_blank" rel="noopener noreferrer">How to Understand Your Lab Results — MedlinePlus</a>.</p>
+</section>
+<section class="hf-section">
+<h2>Lab Trends &amp; Comparisons</h2>
+<label>Choose a Biomarker, Unit &amp; Lab<select id="hf-series"></select></label>
+<div id="hf-lab-stats" aria-live="polite"></div>
+<canvas id="hf-chart" width="900" height="380" role="img" aria-label="Lab trend chart; equivalent data are listed in the results table"></canvas>
+<div id="hf-history" class="hf-table"></div>
+<p class="hf-muted">Change = current minus earlier value. Percentage change divides by the earlier value; unavailable if that value is zero. Changes are descriptive, not automatically good or bad. Dates are plotted on a calendar scale.</p>
+</section>
+<details class="hf-section">
+<summary>Optional AI Assistance — Manual Copy</summary>
+<p>AI is not connected to this website. If you choose, generate a minimal educational question containing only the selected series' values and dates as relative sequence numbers (no name, age, height, weight, dates or laboratory alias). Review the preview before copying. Pasting into another service subjects the data to its terms and privacy policy. You can instead ask a clinician without using AI.</p>
+<div class="hf-row"><button id="hf-ai-preview" type="button" class="hf-secondary">Preview Selected Values</button><button id="hf-ai-copy" type="button" disabled>Copy Preview</button></div>
+<label>Preview (Review Before Sharing)<textarea id="hf-ai-text" rows="6" readonly></textarea></label>
+</details>
+</div>
+<script defer src="{{ '/assets/hr-wellness/foundation.js' | relative_url }}?v=1.1"></script>

@@ -94,3 +94,16 @@
   .hr-journey-hero[data-hr-journey]{break-inside:avoid;box-shadow:none}
   .hr-journey-hero[data-hr-journey]::after{display:none}
 }
+
+/* v1.1: distinct repeating motifs, concentrated toward the illustration edge.
+   Title and subtitle remain above the art. All backgrounds are local CSS. */
+.hr-journey-hero[data-hr-journey]::after{z-index:0;inset:0 0 0 45%;opacity:.30;mask-image:linear-gradient(90deg,transparent 0%,#000 75%);}
+.hr-journey-hero[data-hr-journey] > *{position:relative;z-index:1}
+.hr-journey-hero[data-hr-journey="home"]{--hr-j-motif:repeating-radial-gradient(circle at 100% 0%,transparent 0 22px,var(--hr-j-art) 23px 24px,transparent 25px 43px)}
+.hr-journey-hero[data-hr-journey="bible"]{--hr-j-motif:repeating-radial-gradient(ellipse at 100% 50%,transparent 0 24px,var(--hr-j-art) 25px 26px,transparent 27px 49px)}
+.hr-journey-hero[data-hr-journey="shop"]{--hr-j-start:#efd4df;--hr-j-mid:#fff8f8;--hr-j-end:#ebd6c1;--hr-j-title:#64283b;--hr-j-ink:#39272e;--hr-j-line:#cba6b0;--hr-j-art:#9b6d51;--hr-j-motif:repeating-linear-gradient(45deg,transparent 0 16px,var(--hr-j-art) 17px 18px,transparent 19px 38px),repeating-linear-gradient(-45deg,transparent 0 16px,var(--hr-j-art) 17px 18px,transparent 19px 38px)}
+/* Preserve Bible's bespoke header and its artwork rather than replacing it. */
+#blc #blc-top::before{content:"";position:absolute;inset:0 0 0 40%;pointer-events:none;opacity:.30;background:repeating-radial-gradient(ellipse at 100% 50%,transparent 0 24px,#a585cd 25px 26px,transparent 27px 49px);mask-image:linear-gradient(90deg,transparent,#000);z-index:0}
+@media(max-width:600px){.hr-journey-hero[data-hr-journey]::after{opacity:.17;inset:0 0 0 40%}#blc #blc-top::before{opacity:.16}}
+@media print{.hr-journey-hero[data-hr-journey]::after,#blc #blc-top::before{display:none}}
+.hr-standalone-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:3px}

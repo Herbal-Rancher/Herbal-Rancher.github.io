@@ -37,6 +37,7 @@ header_pages:
   - Trading/index.markdown
   - wellness/index.markdown
   - Bible/index.markdown
+  - shop/index.markdown
   - About/index.markdown
 
 # Build settings
@@ -73,3 +74,5 @@ exclude:
   - HR-V1.0-INSTALL.md
   - JOURNEY-HEADERS-INSTALL.md
   - SITE-WIDE-THEME.md
+  - INSTALL-HERBAL-RANCHER-V1.1.md
+  - admin-template

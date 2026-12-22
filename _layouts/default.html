@@ -13,7 +13,8 @@
     <link rel="stylesheet" href="{{ '/assets/css/hr-signature.css' | relative_url }}?v=1.0">
     {% include hr-appearance.html %}
     {% include hr-journey-headers.html %}
-    <link rel="stylesheet" href="{{ '/assets/hr-journey/site.css' | relative_url }}?v=1.0.1">
+    <script defer src="{{ '/assets/hr-journey/breadcrumb.js' | relative_url }}?v=1.1"></script>
+    <link rel="stylesheet" href="{{ '/assets/hr-journey/site.css' | relative_url }}?v=1.1">
   </head>
   {%- endcapture -%}
   {{ hr_head | replace: '</head>', hr_css }}

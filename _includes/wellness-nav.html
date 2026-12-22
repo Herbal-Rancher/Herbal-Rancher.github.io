@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="{{ '/assets/css/wellness.css' | relative_url }}?v=012">
+<link rel="stylesheet" href="{{ '/assets/hr-wellness/foundation.css' | relative_url }}?v=1.1">
 <nav class="w-nav" aria-label="Wellness">
-<a href="{{ '/wellness/' | relative_url }}"{% if page.url == '/wellness/' %} aria-current="page"{% endif %}>Wellness</a>
-<a href="{{ '/wellness/fitness/' | relative_url }}"{% if page.url == '/wellness/fitness/' %} aria-current="page"{% endif %}>Fitness Studio</a>
-<a href="{{ '/wellness/recipes/' | relative_url }}"{% if page.url == '/wellness/recipes/' %} aria-current="page"{% endif %}>Recipes</a>
-<a href="{{ '/wellness/education/' | relative_url }}"{% if page.url == '/wellness/education/' %} aria-current="page"{% endif %}>Health Education</a>
+{% assign wellness_items = 'Wellness|/wellness/,My Health|/wellness/health/,Fitness Studio|/wellness/fitness/,Nutrition Center|/wellness/nutrition/,Recipes|/wellness/recipes/,Fasting Education|/wellness/fasting/,Health Education|/wellness/education/' | split: ',' %}
+{% for item in wellness_items %}{% assign parts = item | split: '|' %}<a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>{% endfor %}
 </nav>

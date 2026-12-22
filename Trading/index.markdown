@@ -17,7 +17,7 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
       <div class="tj-home-workflow-body"><p class="tj-muted">After learning the vocabulary, patterns and order mechanics, apply the process in a guided case.</p><button type="button" class="tj-primary" data-go="workflow" id="tj-home-workflow-open">Open Guided Workflow</button></div>
     </details>
     <div class="tj-workspace-groups" id="tj-tiles"></div>
-    <div class="tj-home-foot">Prices and scenarios in the simulator are fictional. No live quotes, brokerage connection or automated recommendations.</div>
+    <p><a href="{{ '/trading/research-guide/' | relative_url }}">Learn How to Research Market, Fundamentals, Technicals &amp; Risks →</a></p><div class="tj-home-foot">Prices and scenarios in the simulator are fictional. No live quotes, brokerage connection or automated recommendations.</div>
   </div>
   <nav id="tj-nav" class="tj-nav" aria-label="Trading workspace sections" hidden></nav>
   <div id="tj-workflow-bar" class="tj-workflow-bar" hidden>
@@ -65,6 +65,11 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
   <section class="tj-panel tj-stack" id="tj-analysis" data-view="analysis" hidden>
     <div class="tj-row tj-between"><h2 tabindex="-1">Stock Analysis Center</h2></div>
     <p class="tj-muted">Review Market &amp; Sector, Fundamentals, and Technicals in one place. Enter verified, dated data from your chosen sources; nothing is retrieved automatically.</p>
+    <details class="tj-card"><summary>How to Research a Stock — Step by Step</summary>
+      <p>Begin with the broad market and sector, evaluate the business, review price and volume, then check events and liquidity. Record specific evidence and dates. Mixed evidence is a valid result.</p>
+      <ol><li><strong>Market &amp; Sector:</strong> compare identical periods using the broad index, sector benchmark and stock; record relative performance and trend.</li><li><strong>Fundamentals:</strong> open SEC filings and compare revenue, earnings, cash flow, debt and valuation with earlier periods and peers.</li><li><strong>Technicals:</strong> examine trend, support/resistance, moving averages and volume on the chosen time frame. Identify invalidation evidence.</li><li><strong>Risks:</strong> verify news and earnings dates, examine bid/ask and volume, and check upcoming economic events.</li></ol>
+      <p><a class="tj-btn" href="{{ '/trading/research-guide/' | relative_url }}">Open Market Research &amp; Risk Guide →</a></p>
+    </details>
     <div class="tj-card tj-research-picker">
       <label>Saved Research<select id="tj-saved-research"><option value="">Choose Saved Research</option></select></label>
       <div class="tj-row"><button type="button" id="tj-open-research" disabled>Open Saved Research</button><button type="button" id="tj-new-research">New Research</button></div>
@@ -92,7 +97,14 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
         <div class="tj-card tj-stack"><h3>Technicals</h3><label>Chart Structure<select name="pattern"><option value="">Not Evaluated</option></select></label><label>Evidence<textarea name="techNotes" placeholder="Time frame, trend, price levels and volume"></textarea></label></div>
       </div>
       <div class="tj-grid tj-three"><label>Observed Price ($)<input name="price" type="number" min="0.01" step="any"></label><label>Support ($)<input name="support" type="number" min="0.01" step="any"></label><label>Resistance ($)<input name="resistance" type="number" min="0.01" step="any"></label></div>
-      <label>News, Earnings Date, Liquidity and Other Risks<textarea name="risks" placeholder="What events or conditions might invalidate the setup?"></textarea></label>
+      <details><summary>How to Find &amp; Evaluate News, Earnings, Liquidity and Other Risks</summary>
+      <ul><li>News: check dated company investor-relations releases and SEC 8-K filings; verify a claim against its original source.</li><li>Earnings: confirm date and session with company investor relations; note if estimated. Earnings gaps can exceed planned risk.</li><li>Liquidity: inspect timestamped bid, ask, quote size, and average daily volume in your broker. A spread is ask minus bid; percent spread is spread divided by midpoint × 100.</li><li>Other risks: macro announcements, company financing or litigation, trading halts, volatility, gaps and slippage. Consider research-further or no-trade if evidence is missing.</li></ul>
+      <p><a href="{{ '/trading/research-guide/' | relative_url }}">Examples and Research Sources</a></p>
+      <div id="tj-spread-lab" class="tj-card"><h3>Liquidity Practice Calculator</h3><p class="tj-muted">Manual hypothetical quotes only. This does not retrieve market data or decide trade readiness.</p>
+       <div class="tj-grid"><label>Bid ($)<input id="tj-edu-bid" type="number" min=".01" step="any" value="59.90"></label><label>Ask ($)<input id="tj-edu-ask" type="number" min=".01" step="any" value="60.10"></label></div><p id="tj-edu-spread" aria-live="polite"></p>
+      </div>
+    </details>
+    <label>News, Earnings Date, Liquidity and Other Risks<textarea name="risks" placeholder="News date/source; earnings confirmed or estimated and session; bid/ask/volume and timestamp; macro events; gaps/slippage; what challenges your thesis?"></textarea></label>
       <details><summary>Market &amp; Sector Comparison</summary>
         <p class="tj-muted">Optional: Enter percentage changes for the same date range, currency basis and return convention. Differences are percentage points; they are not forecasts.</p>
         <label>Comparison Period<input name="comparePeriod" placeholder="e.g. 20 trading days ending on research date"></label>
@@ -327,7 +339,7 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     <details><summary>Study Guide &amp; Learning Tools</summary>
       <h3>Guided Trading Workflow</h3><p>Start a ticker-specific paper practice or no-trade review. Save your work in each tool, record the next checkpoint, and reflect on your lessons. Resume your active case or view archived case snapshots at any time.</p><h3>Purpose &amp; Learning Philosophy</h3><p>Build disciplined judgment through a repeatable process: Learn → Understand → Practice → Document → Review → Improve → Teach.</p>
       <h3>Learn &amp; Practice</h3><p>Start with Trade-cyclopedia, explore chart examples and test recognition in the Pattern Recognition Lab, then practice fictional order mechanics with Trading Simulator.</p>
-      <h3>Research &amp; Prepare</h3><p>Document market and sector conditions, company fundamentals, chart structure and risks in Stock Analysis Center. Use the Top 10 Watchlist to search, filter, compare and monitor your own candidates. Its default order measures evidence completeness, not predicted returns. Record a next review date and optional price-reference levels. Each ticker’s latest saved research is retained separately; update it as new evidence arrives. Next, use Trade Planner to document the entry, exit, costs, planned risk and rationale. Trade Readiness is last: its checklist becomes available once matching research and plan records are saved.</p>
+      <h3>Research &amp; Prepare</h3><p><a href="{{ '/trading/research-guide/' | relative_url }}">Market Research &amp; Risk Guide</a></p><p>Document market and sector conditions, company fundamentals, chart structure and risks in Stock Analysis Center. Use the Top 10 Watchlist to search, filter, compare and monitor your own candidates. Its default order measures evidence completeness, not predicted returns. Record a next review date and optional price-reference levels. Each ticker’s latest saved research is retained separately; update it as new evidence arrives. Next, use Trade Planner to document the entry, exit, costs, planned risk and rationale. Trade Readiness is last: its checklist becomes available once matching research and plan records are saved.</p>
       <h3>Record &amp; Improve</h3><p>Record paper observations and no-trade decisions in Trading Journal, complete an After Action Review, then review process adherence and outcomes in Performance Dashboard.</p>
       <p><strong>Preparation Is Not Prediction.</strong> A pattern, indicator or completed checklist does not guarantee a profitable result. Actual losses may exceed planned losses.</p>
     </details>
@@ -337,10 +349,12 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     </details>
     <details><summary>Privacy &amp; Downloads</summary><p>Guided case snapshots, research, plans, watchlists, journals, favorites and practice results stay in browser-local storage when available. The data is not encrypted; avoid account numbers, passwords or other sensitive information. Clearing browser data or using a different browser/origin can affect access. Download a copy before clearing. This version exports records but does not restore them from a file. No uploads, brokerage connections, automatic alerts or live market feeds are provided.</p><div class="tj-btnrow"><button type="button" id="tj-export-all">Download All Data (JSON)</button><button type="button" id="tj-export-watch-bottom">Download Watchlist CSV</button><button type="button" id="tj-export-journal-bottom">Download Journal CSV</button><button class="tj-danger" type="button" id="tj-clear-all">Delete Local Trading Data</button></div></details>
     <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>All five ticker-entry tools use a single autocomplete field. Type one or more ticker letters or a company name, then tap a matching symbol. If the ticker is not listed, choose Use as Manual Ticker. Browse all matching symbols without pagination; no prices are fetched. The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
-    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.2</p>
+    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.3</p>
   </section>
 </div>
 
 <script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6.2"></script>
 <script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6.2"></script>
-<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.2"></script>
+<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.3"></script>
+
+<script defer src="{{ '/assets/trading-v1/research-guide.js' | relative_url }}?v=1.6.3"></script>

@@ -1,0 +1,47 @@
+---
+layout: page
+title: Nutrition Center
+permalink: /wellness/nutrition/
+hr_journey: nutrition
+hr_header_description: "Understand your meals and nutrient intake without prescribing a restrictive diet."
+---
+{% include wellness-nav.html %}
+<div class="hr-foundation" id="hf-nutrition">
+<p class="hf-notice"><strong>Private by Default.</strong> Records remain in this page unless you opt into device storage. Use Nutrition Facts labels or <a href="https://fdc.nal.usda.gov/food-search/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a> to find values per serving. No external food search or AI request is made automatically.</p>
+<section class="hf-section hf-no-print">
+<h2>Storage &amp; Download</h2>
+<label class="hf-check"><input type="checkbox" id="hf-remember"> Remember My Food Records on This Device</label>
+<p class="hf-muted">Not encrypted. Avoid personal identifiers. Clearing browser data can remove saved records.</p>
+<div class="hf-row"><button id="hf-export" type="button" class="hf-secondary">Download Food Records (JSON)</button><button id="hf-csv" type="button" class="hf-secondary">Download Meal Log (CSV)</button><button id="hf-clear" type="button" class="hf-secondary">Delete Food Records</button></div>
+<p id="hf-status" role="status" aria-live="polite"></p>
+</section>
+<section class="hf-section">
+<h2>Log a Food or Meal</h2>
+<form id="hf-food" autocomplete="off">
+<div class="hf-grid">
+<label>Date<input name="date" type="date" required></label>
+<label>Meal<select name="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Other</option></select></label>
+<label>Food or Meal Name<input name="food" maxlength="100" required placeholder="e.g. Plain Greek Yogurt"></label>
+<label>Number of Servings<input name="servings" type="number" min="0.01" max="100" step="any" value="1" required></label>
+<label>Calories per Serving<input name="calories" type="number" min="0" max="10000" step="any" required></label>
+<label>Protein per Serving (g)<input name="protein" type="number" min="0" max="1000" step="any" required></label>
+<label>Total Carbs per Serving (g)<input name="carbs" type="number" min="0" max="1000" step="any" required></label>
+<label>Total Fat per Serving (g)<input name="fat" type="number" min="0" max="1000" step="any" required></label>
+<label>Fiber per Serving (g, Optional)<input name="fiber" type="number" min="0" max="1000" step="any"></label>
+<label>Saturated Fat per Serving (g, Optional)<input name="sat" type="number" min="0" max="1000" step="any"></label>
+<label>Added Sugar per Serving (g, Optional)<input name="sugar" type="number" min="0" max="1000" step="any"></label>
+<label>Sodium per Serving (mg, Optional)<input name="sodium" type="number" min="0" max="100000" step="any"></label>
+</div>
+<p class="hf-muted">Use the same serving size for every value. Blank optional nutrients are unknown, not zero. Total carbohydrates include fiber on most U.S. labels.</p>
+<div class="hf-row"><button type="submit" id="hf-food-save">Save Food</button><button type="button" id="hf-cancel" class="hf-secondary" hidden>Cancel Edit</button></div>
+</form>
+</section>
+<section class="hf-section">
+<h2>Daily Meal Summary</h2>
+<label>Review Date<input id="hf-food-day" type="date"></label>
+<div id="hf-food-stats" aria-live="polite"></div>
+<div id="hf-food-list" class="hf-table"></div>
+<p class="hf-muted">Totals represent logged foods only; partial days and missing nutrients do not reveal adequacy. These are descriptive calculations, not calorie or weight-loss goals.</p>
+</section>
+</div>
+<script defer src="{{ '/assets/hr-wellness/foundation.js' | relative_url }}?v=1.1"></script>
