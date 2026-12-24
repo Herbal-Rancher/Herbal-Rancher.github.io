@@ -9,6 +9,15 @@ hr_header_description: "Build networking knowledge through coursework, labs and 
 
 Welcome to my Network+ portfolio page! This is where I document my learning, hands-on labs, and technical labs as I progress through my IT coursework.
 
+<div class="hr-reader hr-portfolio-start" markdown="0">
+  <h2>Start Learning</h2>
+  <div class="hr-discover-actions">
+    <a class="hr-action" aria-describedby="network-study-note" href="{{ '/network-portfolio/network-plus/' | relative_url }}">Explore Network+ Certification Study Center</a>
+    <a class="hr-action hr-action-secondary" href="{{ '/learning-paths/' | relative_url }}#journey-network">Guided Learning Paths</a>
+  </div>
+  <p id="network-study-note">Objective review and independent practice.</p>
+</div>
+
 ## Purpose
 
 This portfolio is designed to:
@@ -25,11 +34,6 @@ To learn more about my background, learning philosophy, use of AI tools, and cre
 ---
 ---
 
-## Certification Study Centers
-
-* **[Network+ Certification Study Center](/network-portfolio/network-plus/)** — Objective review and interactive practice.
-* **[Security+ Certification Study Center - TBD](/security-portfolio/security-plus/)** — Objective review and interactive practice.
-
 ## Learning Structure
 
 This portfolio supports both conceptual learning and practical application by providing a structured framework to document, organize, review, and demonstrate networking technologies and related technical skills.
@@ -40,7 +44,6 @@ The portfolio is organized into three primary sections that connect theory, visu
 * **[VIDEO WALKTHROUGHS](/network-portfolio/videos/)** — Narration-free demonstrations of labs, Packet Tracer activities, troubleshooting exercises, and technical projects.
 * **[STUDY DIAGRAMS](/network-portfolio/study-diagrams/)** — AI-assisted visual resources that simplify networking concepts, protocols, architectures, and troubleshooting workflows.
 * **[NETWORK TROUBLESHOOTING CHECKLIST](/network-portfolio/network-troubleshooting-checklist/)** - Interactive IT Network Technician Troubleshooting checklist to easily and effectively troubleshoot any network problems.
-- [**NETWORK+ CERTIFICATION STUDY CENTER**](/network-portfolio/network-plus/) — Comprehensive certification study guides, exam objective reviews, interactive learning resources, and structured learning paths.
 - [**TEST READINESS LAB**](/test-readiness-lab/) — Interactive certification and career examination preparation, featuring Network+, SF 1041 Networks Specialty, scenario-based questions, and mastery tracking.
 
 ---
@@ -49,8 +52,6 @@ The portfolio is organized into three primary sections that connect theory, visu
 <div style="height: 3px; background: #f4b400; margin: 30px 0;"></div>
 
 ## Network+ Learning Journey
-
-My [Network+ portfolio](/network-portfolio/) remains a separate learning journey. Its [Network+ Certification Study Center](/network-portfolio/network-plus/) includes foundational networking topics that support my network administration studies.
 
 This section organizes my hands-on CompTIA Network+ studies into topic areas and skill paths. Labs include TestOut exercises, Cisco networking concepts, troubleshooting scenarios, security analysis, packet captures, remote administration, and technical documentation.
 

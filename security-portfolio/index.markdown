@@ -9,6 +9,15 @@ hr_header_description: "Explore cybersecurity concepts, projects and security-fo
 
 Welcome to my Security+ portfolio! This is where I document my cybersecurity education at Calbright College, practical skills, projects, and preparation for CompTIA Security+.
 
+<div class="hr-reader hr-portfolio-start" markdown="0">
+  <h2>Start Learning</h2>
+  <div class="hr-discover-actions">
+    <a class="hr-action" aria-describedby="security-study-note" href="{{ '/security-portfolio/security-plus/' | relative_url }}">Explore Security+ Certification Study Center</a>
+    <a class="hr-action hr-action-secondary" href="{{ '/learning-paths/' | relative_url }}#journey-security">Guided Learning Paths</a>
+  </div>
+  <p id="security-study-note">In Development — visit the center to see its current status.</p>
+</div>
+
 ## Purpose
 
 This portfolio is designed to:
@@ -27,12 +36,7 @@ Learn more about my background, learning philosophy, and use of AI on my [About 
 ---
 ---
 
-## Certification Study Centers
-
-* **[Security+ Certification Study Center - TBD](/security-portfolio/security-plus/)** — Objective review and interactive practice.
-* **[Network+ Certification Study Center](/network-portfolio/network-plus/)** — Objective review and interactive practice.
-
-## Learning structure
+## Learning Structure
 
 This portfolio supports both conceptual learning and practical application by providing a structured framework to document, organize, review, and demonstrate cybersecurity concepts, security technologies, and related technical skills.
 
@@ -44,8 +48,8 @@ The following areas are planned for development as my studies progress:
 - [**VIDEO WALKTHROUGHS — TBD**](/security-portfolio/videos/) — Narration-free demonstrations of hands-on cybersecurity labs, security configurations, troubleshooting exercises, and technical projects.
 - [**STUDY DIAGRAMS — TBD**](/security-portfolio/study-diagrams/) — AI-assisted interactive diagrams and technical references that simplify cybersecurity concepts, protocols, architectures, and workflows.
 - [**SECURITY TROUBLESHOOTING CHECKLIST — TBD**](/security-portfolio/security-troubleshooting-checklist/) — Interactive, structured workflows for identifying, diagnosing, mitigating, and resolving cybersecurity issues.
-- [**SECURITY+ CERTIFICATION STUDY CENTER — TBD**](/security-portfolio/security-plus/) — Comprehensive certification study guides, exam objective reviews, and structured learning paths.
 - [**CYBERSECURITY PROJECTS & SECURITY OPERATIONS — TBD**](/security-portfolio/cybersecurity-projects/) — Practical security implementations, threat analysis, vulnerability management, incident response, and defensive security projects.
+- **[SF 1041 Security Exam Prep](/security-portfolio/sf-1041-security-exam-prep/)** — Targeted security examination practice.
 - [**TEST READINESS LAB**](/test-readiness-lab/) — Interactive certification and career examination preparation, featuring Security+, security-focused examinations, scenario-based questions, and mastery tracking.
 
 ---
@@ -54,8 +58,6 @@ The following areas are planned for development as my studies progress:
 <div style="height: 3px; background: #f4b400; margin: 30px 0;"></div>
 
 ## Security+ Learning Journey
-
-My [Security+ portfolio](/security-portfolio/) remains a separate learning journey. Its [Security+ Certification Study Center - TBD](/security-portfolio/security-plus/) includes foundational network security topics that support my cybersecurity studies.
 
 This section organizes my hands-on CompTIA Security+ studies into topic areas and skill paths. Labs include TestOut exercises, Cisco security concepts, troubleshooting scenarios, security analysis, packet captures, remote administration, and technical documentation.
 

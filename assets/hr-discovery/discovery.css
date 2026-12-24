@@ -129,3 +129,21 @@ html[data-hr-read-contrast=high] .hr-reader .hr-home-card,html[data-hr-read-cont
 .hr-home-flow #search:focus-visible{outline:3px solid var(--hr-link);outline-offset:3px}
 @media(max-width:760px){.hr-home-flow .hr-cycle-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.hr-home-flow .hr-cycle-steps{grid-template-columns:minmax(0,1fr)}}
+
+
+/* v1.7.1 — Shared row alignment without visual/keyboard order divergence.
+   Flexbox is the fallback; subgrid shares header, content and action tracks
+   within each card row even when long titles or enlarged text wrap. */
+.hr-home-flow .hr-home-grid{align-items:stretch}
+.hr-home-flow .hr-home-card-body{display:flex;flex-direction:column;gap:.8em;min-width:0}
+.hr-home-flow .hr-home-card-content{min-width:0;flex:1}
+.hr-home-flow .hr-home-actions{margin-top:0;gap:.3em}
+.hr-home-flow .hr-home-card .hr-home-secondary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.35em .25em;text-align:center;text-decoration:underline;overflow-wrap:anywhere}
+.hr-home-flow .hr-home-card-body>.hr-home-action{display:flex;align-items:center;justify-content:center;min-block-size:max(44px,3.6em);margin-top:auto;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.hr-portfolio-start{margin:1.1em 0 1.4em}
+.hr-portfolio-start p{margin:.55em 0 0}
+@supports (grid-template-rows:subgrid){
+  .hr-home-flow .hr-home-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  .hr-home-flow .hr-home-card-body{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.8em}
+  .hr-home-flow .hr-home-card-body>.hr-home-action{margin-top:0;align-self:stretch}
+}
