@@ -1,0 +1,95 @@
+{% assign shelf = site.data.hr_resources | where: "family", page.hr_theme %}
+{% assign known = shelf | map: "url" %}
+{% assign types = "Assessment|Discussion|Lab|Video|Study Diagram" | split: "|" %}
+{% capture entries %}
+{% for kind in types %}
+{% assign group = shelf | where: "resource_type", kind | sort: "title" %}
+{% if group.size > 0 %}
+<details><summary>{{ kind }}s · {{ group.size }}</summary><ul>
+{% for item in group %}
+<li data-terms="{{ item.keywords | escape }} {{ kind }}"><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+{% endfor %}
+</ul></details>
+{% endif %}
+{% endfor %}
+{% assign track = page.hr_theme | append: "-plus" %}
+{% assign cats = "networking-fundamentals|infrastructure|security|systems-administration|technical-communication|cisco-networking-labs" | split: "|" %}
+{% capture extra %}
+{% for post in site.posts %}
+{% unless known contains post.url %}
+{% assign prefix = post.url | split: "/" %}
+{% assign section = page.hr_theme | append: "-portfolio" %}
+{% assign show_post = false %}
+{% if post.portfolio == track or prefix[1] == section %}
+{% assign show_post = true %}
+{% elsif page.hr_theme == "network" and post.portfolio == nil and cats contains post.category %}
+{% assign show_post = true %}
+{% endif %}
+{% if show_post %}
+<li data-terms="{{ post.tags | join: ' ' | escape }}"><a href="{{ post.url | relative_url }}">{{ post.title | default: post.lab_title | escape }}</a></li>
+{% endif %}
+{% endunless %}
+{% endfor %}
+{% endcapture %}
+{% assign extra = extra | strip %}
+{% if extra != empty %}<details><summary>Additional Posts</summary><ul>{{ extra }}</ul></details>{% endif %}
+{% endcapture %}
+{% assign entries = entries | strip %}
+{% if entries != empty %}
+<section id="work">
+<h2>Browse My Work</h2>
+<p>Open a group to see the original pages, or search by topic or lesson number.</p>
+<div class="hrp-find" hidden><label for="hrp-q">Search My Work</label><input type="search" id="hrp-q" placeholder="Try IPv4 or 13.0"><button type="button">Clear</button><span role="status"></span></div>
+{{ entries }}
+</section>
+{% endif %}
+<style>
+.hrp{--tone:#215e98;--edge:#5383b3;line-height:1.6;overflow-wrap:anywhere}
+.hrp[data-track=security]{--tone:#186044;--edge:#328465}
+.hrp .hrp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
+.hrp-grid section,.hrp-case,.hrp details{border:1px solid var(--edge);border-radius:12px;padding:1rem}
+.hrp-grid section{display:flex;flex-direction:column;border-top:5px solid var(--edge)}
+.hrp-grid small{align-self:flex-start;background:var(--tone);color:#fff;padding:.12rem .65rem;border-radius:2rem;font-weight:bold;letter-spacing:.08em}
+.hrp h2{font-size:1.3em;line-height:1.25;margin:.55rem 0}
+.hrp-grid ul{list-style:none;padding:0;margin:auto 0 0}
+.hrp-grid li{border-top:1px solid #8885;margin:0}
+.hrp a,.hrp summary{font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+.hrp-grid a,.hrp details a{display:block;padding:.58em 0}
+.hrp-case{border-left:5px solid var(--edge);margin-bottom:1.7rem;background:color-mix(in srgb,var(--edge) 6%,transparent)}
+.hrp-case ol,.hrp-more,.hrp-find{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin:.8rem 0;padding:0}
+.hrp-case li{margin-left:1.6rem}
+.hrp details{margin:.6rem 0;padding:.25em 1em}
+.hrp summary{cursor:pointer;padding:.65em 0}
+.hrp details ul{margin:0;padding-left:1.25em}
+.hrp [hidden]{display:none!important}
+.hrp-find input,.hrp-find button{font:inherit;color:inherit;background:transparent;border:1px solid var(--edge);border-radius:6px;padding:.5em;min-width:0;max-width:100%;box-sizing:border-box}
+.hrp-find input{flex:1 1 14rem}
+.hrp-find button{cursor:pointer}
+.hrp-more{margin-top:1.5em}
+#work{scroll-margin-top:6rem}
+@media(max-width:54em){.hrp .hrp-grid{grid-template-columns:1fr}.hrp-case ol{display:grid}}
+</style>
+<script>
+(()=>{
+const root=document.querySelector('.hrp #work');
+if(!root)return;
+const bar=root.querySelector('.hrp-find'),q=bar.querySelector('input'),groups=root.querySelectorAll('details');
+bar.hidden=false;
+function filter(){
+ const term=q.value.trim().toLowerCase();
+ let n=0;
+ for(const group of groups){
+  let hits=0;
+  for(const row of group.querySelectorAll('li')){
+   row.hidden=!(row.textContent+' '+row.dataset.terms).toLowerCase().includes(term);
+   if(!row.hidden)hits++;
+  }
+  group.hidden=!hits;group.open=!!term&&!!hits;n+=hits;
+ }
+ bar.querySelector('span').textContent=n?n+(n===1?' result':' results'):'No matches. Try another topic.';
+}
+q.addEventListener('input',filter);
+bar.querySelector('button').onclick=()=>{q.value='';filter();q.focus()};
+filter();
+})();
+</script>
