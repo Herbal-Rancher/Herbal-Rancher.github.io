@@ -1,22 +1,23 @@
 ---
-title: Trading+
+title: Trading
 layout: page
 permalink: /trading/
 hr_journey: trading
 hr_header_title: "Trading Journey"
 hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
 ---
-<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v=1.6.2">
+<link rel="stylesheet" href="{{ '/assets/trading-v1/workspace.css' | relative_url }}?v={{ site.hr_platform_version }}">
 <div id="tj" markdown="0">
   <noscript><p>This trading workspace requires JavaScript. The educational reference pages and SEC resources remain available on the website.</p></noscript>
-  <div id="tj-home">
+  <div id="tj-home" class="hr-journey-launch">
+    <nav class="hr-launch-nav" id="tj-landing-nav" data-paths="{{ '/learning-paths/' | relative_url }}#journey-trading" aria-label="Trading Sections"></nav>
     <h2 class="tj-home-head">Trading Workspace</h2>
-    <p class="tj-muted">New to trading? Follow the three groups in order, or resume a guided paper practice or no-trade case.</p>
+    <p>Explore the learning tools, research workspace and practice records. Start with Learn &amp; Practice or open the guided workflow.</p>
     <details class="tj-home-workflow" id="tj-home-workflow">
       <summary><span><strong>Guided Trading Workflow</strong><small id="tj-home-workflow-status">Start a Paper Practice or No-Trade Review</small></span></summary>
       <div class="tj-home-workflow-body"><p class="tj-muted">After learning the vocabulary, patterns and order mechanics, apply the process in a guided case.</p><button type="button" class="tj-primary" data-go="workflow" id="tj-home-workflow-open">Open Guided Workflow</button></div>
     </details>
-    <div class="tj-workspace-groups" id="tj-tiles"></div>
+    <div class="hr-launch-groups" id="tj-tiles"></div>
     <p><a href="{{ '/trading/research-guide/' | relative_url }}">Learn How to Research Market, Fundamentals, Technicals &amp; Risks →</a></p><div class="tj-home-foot">Prices and scenarios in the simulator are fictional. No live quotes, brokerage connection or automated recommendations.</div>
   </div>
   <nav id="tj-nav" class="tj-nav" aria-label="Trading workspace sections" hidden></nav>
@@ -333,28 +334,11 @@ hr_header_description: "Analyze. Plan. Practice. Execute. Improve."
     </div>
   </section>
 
-  <section id="tj-help" aria-labelledby="help">
-    <h2 id="help" tabindex="-1">Help &amp; Resources</h2>
-    <details><summary>Appearance &amp; Settings</summary><div data-hr-theme-controls></div><p>Choose Light or Dark. Your preference stays in this browser across Herbal Rancher pages.</p></details>
-    <details><summary>Study Guide &amp; Learning Tools</summary>
-      <h3>Guided Trading Workflow</h3><p>Start a ticker-specific paper practice or no-trade review. Save your work in each tool, record the next checkpoint, and reflect on your lessons. Resume your active case or view archived case snapshots at any time.</p><h3>Purpose &amp; Learning Philosophy</h3><p>Build disciplined judgment through a repeatable process: Learn → Understand → Practice → Document → Review → Improve → Teach.</p>
-      <h3>Learn &amp; Practice</h3><p>Start with Trade-cyclopedia, explore chart examples and test recognition in the Pattern Recognition Lab, then practice fictional order mechanics with Trading Simulator.</p>
-      <h3>Research &amp; Prepare</h3><p><a href="{{ '/trading/research-guide/' | relative_url }}">Market Research &amp; Risk Guide</a></p><p>Document market and sector conditions, company fundamentals, chart structure and risks in Stock Analysis Center. Use the Top 10 Watchlist to search, filter, compare and monitor your own candidates. Its default order measures evidence completeness, not predicted returns. Record a next review date and optional price-reference levels. Each ticker’s latest saved research is retained separately; update it as new evidence arrives. Next, use Trade Planner to document the entry, exit, costs, planned risk and rationale. Trade Readiness is last: its checklist becomes available once matching research and plan records are saved.</p>
-      <h3>Record &amp; Improve</h3><p>Record paper observations and no-trade decisions in Trading Journal, complete an After Action Review, then review process adherence and outcomes in Performance Dashboard.</p>
-      <p><strong>Preparation Is Not Prediction.</strong> A pattern, indicator or completed checklist does not guarantee a profitable result. Actual losses may exceed planned losses.</p>
-    </details>
-    <details><summary>Pattern Practice, Trading Journal &amp; Review</summary>
-      <h3>Pattern Recognition Lab</h3><p>Explore the grouped chart library, or configure a practice session by skill, category and length. Reveal fictional prices one step at a time, check your answer, review the rationale and retry mistakes. Lab scores reflect recognition of teaching examples, not the likelihood of profitable trades.</p>
-      <h3>Journal &amp; After Action Review</h3><p>Record paper and real trades, including no-trade decisions, losses and wins. Compare intended versus actual outcomes, what worked, what did not, and one improvement. Review process adherence alongside results.</p>
-    </details>
-    <details><summary>Privacy &amp; Downloads</summary><p>Guided case snapshots, research, plans, watchlists, journals, favorites and practice results stay in browser-local storage when available. The data is not encrypted; avoid account numbers, passwords or other sensitive information. Clearing browser data or using a different browser/origin can affect access. Download a copy before clearing. This version exports records but does not restore them from a file. No uploads, brokerage connections, automatic alerts or live market feeds are provided.</p><div class="tj-btnrow"><button type="button" id="tj-export-all">Download All Data (JSON)</button><button type="button" id="tj-export-watch-bottom">Download Watchlist CSV</button><button type="button" id="tj-export-journal-bottom">Download Journal CSV</button><button class="tj-danger" type="button" id="tj-clear-all">Delete Local Trading Data</button></div></details>
-    <details><summary>Independent Research &amp; Educational Resources</summary><p>Verify current quotes, fees, market hours, financial statements and brokerage-specific order behavior with the relevant source.</p><h3>Ticker Directory &amp; Market Research</h3><p>All five ticker-entry tools use a single autocomplete field. Type one or more ticker letters or a company name, then tap a matching symbol. If the ticker is not listed, choose Use as Manual Ticker. Browse all matching symbols without pagination; no prices are fetched. The searchable directory is a bundled snapshot of <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC EDGAR ticker and exchange associations</a> retrieved December 21, 2026. It includes 7,603 distinct symbols mapped to Nasdaq, NYSE, CBOE or TXSE; it is not exhaustive, real-time or a list of recommended securities. Verify the current listing, security type and symbol before researching. Manual entry is available for symbols outside the snapshot. The Yahoo Finance link opens an external research page; no Yahoo quotes or API data are fetched or stored by this workspace.</p><div id="tj-source-list"></div><h3>About This Resource</h3><p>Herbal Rancher Trading Journey is an independent educational and research companion, not an investment adviser or brokerage. No commercial course material or branding is included. External resources are subject to their own terms and privacy policies.</p><p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p></details>
-    <p class="tj-home-foot">Independent educational resource · Trading involves risk, including loss of principal · v1.6.3</p>
-  </section>
+  
 </div>
 
 <script defer src="{{ '/assets/trading-v1/content.js' | relative_url }}?v=1.6.2"></script>
 <script defer src="{{ '/assets/trading-v1/ticker-directory.js' | relative_url }}?v=1.6.2"></script>
-<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v=1.6.3"></script>
+<script defer src="{{ '/assets/trading-v1/workspace.js' | relative_url }}?v={{ site.hr_platform_version }}"></script>
 
 <script defer src="{{ '/assets/trading-v1/research-guide.js' | relative_url }}?v=1.6.3"></script>

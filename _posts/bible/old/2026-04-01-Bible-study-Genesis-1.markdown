@@ -32,7 +32,7 @@ topics: [markdown, yaml, liquid, jekyll, github-pages, technical-writing, docume
 
 tools: [Markdown, Jekyll, GitHub, GitHub-Pages, Liquid, VS-Code]
 
-date:	2026-04-09 10:00:00 -0200
+date: 2026-04-09 10:00:00 -0200
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "0004.0 Milestone Assessment | Network Troubleshooting Incident Investigation Report"
+title: "04.0 Milestone Assessment | Network Troubleshooting Incident Investigation Report"
 lab_title: "Network Troubleshooting Incident Investigation Report"
 
 lesson: "04.0"
@@ -38,7 +38,7 @@ pdf: "/assets/pdfs/04-0-Milestone-Assessment-Network-Troubleshooting.pdf"
 
 topics:
   - troubleshooting-methodology
-  - incident-tradeigation
+  - incident-investigation
   - network-performance
   - network-security
   - root-cause-analysis
@@ -62,7 +62,7 @@ tools:
 
 ## Overview
 
-This milestone assessment documents a structured network incident tradeigation involving degraded network performance, intermittent connectivity, and suspicious network activity. A systematic troubleshooting methodology was used to identify root causes, implement corrective actions, and validate successful resolution.
+This milestone assessment documents a structured network incident investigation involving degraded network performance, intermittent connectivity, and suspicious network activity. A systematic troubleshooting methodology was used to identify root causes, implement corrective actions, and validate successful resolution.
 
 ---
 
@@ -70,9 +70,9 @@ This milestone assessment documents a structured network incident tradeigation i
 
 * Structured troubleshooting methodology
 * Root cause analysis
-* Network performance tradeigation
+* Network performance investigation
 * Connectivity testing
-* Security event tradeigation
+* Security event investigation
 * Evidence collection and analysis
 * Incident response documentation
 
@@ -86,7 +86,7 @@ This milestone assessment documents a structured network incident tradeigation i
 
 ## Reflection
 
-This milestone assessment strengthened my ability to approach complex network incidents using a structured, evidence-based troubleshooting process. Rather than making assumptions, I learned to gather information, analyze network behavior with appropriate diagnostic tools, verify findings, implement corrective actions, and validate successful recovery while documenting each stage of the tradeigation.
+This milestone assessment strengthened my ability to approach complex network incidents using a structured, evidence-based troubleshooting process. Rather than making assumptions, I learned to gather information, analyze network behavior with appropriate diagnostic tools, verify findings, implement corrective actions, and validate successful recovery while documenting each stage of the investigation.
 
 ---
 ---

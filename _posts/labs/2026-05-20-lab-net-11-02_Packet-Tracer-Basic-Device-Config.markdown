@@ -41,8 +41,8 @@ video_id: "zwGWxiwK79o"
 video_url: "https://www.youtube.com/watch?v=zwGWxiwK79o"
 thumbnail: "https://img.youtube.com/vi/zwGWxiwK79o/hqdefault.jpg"
 
-lab_pdf: "/assets/pdfs/Module-11-Lab-02-Packet-Tracer-Basic-Device-Config.pdf"
-completed_lab: "/assets/pdfs/Module-11-Lab-02-Packet-Tracer-Basic-Device-Config.pdf"
+lab_pdf: "/assets/pdfs/Module-11-Lab-02-Packet-Tracer-Basic-Device-Configuration.pdf"
+completed_lab: "/assets/pdfs/Module-11-Lab-02-Packet-Tracer-Basic-Device-Configuration.pdf"
 diagram: ""
 
 protocols: []

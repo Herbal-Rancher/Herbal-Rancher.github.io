@@ -1,0 +1,27 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict"),path=require("node:path");
+const source=fs.readFileSync(path.join(__dirname,"../assets/hr-learning/pathways.js"),"utf8");
+const {ORDER,validCompleted,parseSaved,markdown}=require("../assets/hr-learning/pathways.js");
+assert.deepEqual(validCompleted(["improve","learn","unknown","learn"]),["learn","improve"]);
+assert.deepEqual(validCompleted(null),[]);
+assert.deepEqual(parseSaved('{"optIn":true,"completed":["reflect","learn","malformed"]}'),["learn","reflect"]);
+assert.equal(parseSaved('{"completed":["learn"]}'),null);assert.equal(parseSaved("garbage"),null);
+const ws=markdown({title:"Test Path",outcome:"Outcome",prerequisites:"Before",artifact:"Artifact",completed:["learn"],stages:[{id:"explore",title:"Explore",activity:"Read",evidence:"Explain",label:"A",url:"/a/"},{id:"learn",title:"Learn",activity:"Act",evidence:"Show",label:"B",url:"/b/"}]});
+assert.ok(ws.includes("- [ ] Explore"));assert.ok(ws.includes("- [x] Learn"));assert.ok(ws.includes("My Notes:"));assert.ok(ws.includes("/b/"));
+function el(props={}){return Object.assign({hidden:true,checked:false,textContent:"",dataset:{},events:{},addEventListener(name,fn){this.events[name]=fn},fire(name){this.events[name]?.({target:this})},removeAttribute(n){if(n==="hidden")this.hidden=false},getAttribute(){return null}},props)}
+const storage=new Map([["other-journey","preserved"]]);let writes=0,removed=0,printed=0,downloads=0,blobText="";
+const controls=el(),remember=el(),label=el(),progress=el(),status=el(),reset=el(),download=el(),print=el();
+const rows=ORDER.map(id=>{const wrap=el();const row=el({dataset:{hrStage:id},querySelector(s){return s==="a.hr-path-resource"?{textContent:"Resource",getAttribute(){return "/resource/"}}:el({textContent:"Step "+id})}});const check=el({dataset:{hrCheck:id},closest(s){return s==="[data-hr-stage]"?row:wrap}});return {id,row,check,wrap}});
+const nodes={"[data-hr-path-controls]":controls,"[data-hr-remember]":remember,"[data-hr-progress-label]":label,"progress":progress,"[data-hr-path-status]":status,"[data-hr-reset]":reset,"[data-hr-download]":download,"[data-hr-print]":print};
+const mount=el({dataset:{hrPath:"test-path"},querySelector(s){return nodes[s]||el({textContent:"Plan"})},querySelectorAll(s){return s==="[data-hr-check]"?rows.map(r=>r.check):rows.map(r=>r.row)}});
+const fakeDoc={readyState:"complete",querySelectorAll(){return [mount]},body:{appendChild(){}},createElement(){return {click(){downloads++},remove(){}}}};
+const win={document:fakeDoc,sessionStorage:{getItem:k=>storage.get(k)||null,setItem(k,v){writes++;storage.set(k,v)},removeItem(k){removed++;storage.delete(k)}},print(){printed++},Blob:class {constructor(parts){blobText=parts.join("")}},URL:{createObjectURL(){return "blob:fake"},revokeObjectURL(){}},setTimeout(fn){fn()}};
+vm.runInNewContext(source,{window:win});
+assert.equal(controls.hidden,false);assert.equal(progress.value,0);assert.ok(rows.every(r=>!r.wrap.hidden));
+rows[0].check.checked=true;rows[0].check.fire("change");assert.equal(progress.value,1);assert.equal(writes,0);
+remember.checked=true;remember.fire("change");assert.deepEqual(JSON.parse(storage.get("hr-path-session-v1:test-path")).completed,["explore"]);
+rows[1].check.checked=true;rows[1].check.fire("change");assert.equal(progress.value,2);assert.equal(writes,2);
+download.fire("click");assert.equal(downloads,1);assert.ok(blobText.includes("- [x] Step explore"));
+print.fire("click");assert.equal(printed,1);
+remember.checked=false;remember.fire("change");assert.ok(!storage.has("hr-path-session-v1:test-path"));assert.equal(progress.value,2);
+remember.checked=true;remember.fire("change");reset.fire("click");assert.equal(progress.value,0);assert.equal(remember.checked,false);assert.equal(storage.get("other-journey"),"preserved");assert.ok(!storage.has("hr-path-session-v1:test-path"));
+console.log("Learning-path logic, worksheet, opt-in, completion, storage separation, reset and print fixture passed.");

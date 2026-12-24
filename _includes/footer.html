@@ -3,13 +3,37 @@
     <div><a class="hr-footer-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><p>{{ site.description | escape }}</p></div>
     <div class="hr-footer-links">
       <a href="{{ '/about/' | relative_url }}">About the Portfolio</a>
-      <a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Safety</a>
+      <a href="{{ '/my-learning/' | relative_url }}">My Learning</a>
+      <a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a>
+      <a href="{{ '/' | relative_url }}#search">Search Learning Resources</a>
       <a href="{{ '/intellectual-property/' | relative_url }}">Intellectual Property</a>
       {% if site.email %}<a href="mailto:{{ site.email | escape }}">Contact</a>{% endif %}
       {% if site.github_username %}<a href="https://github.com/{{ site.github_username | escape }}">GitHub</a>{% endif %}
       {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | escape }}/">LinkedIn</a>{% endif %}
       {% if site.twitter_username %}<a href="https://x.com/{{ site.twitter_username | escape }}">X</a>{% endif %}
     </div>
-    <p class="hr-footer-note">Independent educational resource · Herbal Rancher &amp; ChatGPT collaboration · v1.1 · © Herbal Rancher · Rights claimed only in eligible human-authored material</p>
+    <div class="hr-footer-support">
+      <details class="hr-footer-appearance" id="appearance-settings">
+        <summary>Appearance &amp; Settings</summary>
+        <div data-hr-theme-controls></div>
+        <p><a href="{{ '/accessibility/' | relative_url }}">Reading Preferences &amp; Accessibility</a></p>
+      </details>
+      <details class="hr-footer-help" id="help-resources">
+        <summary>Help &amp; Resources</summary>
+        <div class="hr-footer-help-links">
+          <a href="{{ '/site-help/' | relative_url }}">Website Help &amp; Learning Guidance</a>
+          <a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Safety</a>
+          <a href="{{ '/my-learning/' | relative_url }}#ml-data">My Learning Data &amp; Privacy</a>
+          <a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a>
+          {% if page.url != '/bible-study/' %}<a href="{{ '/bible-study/' | relative_url }}#help-resources">Bible Study Help &amp; Downloads</a>{% endif %}
+          {% if page.url != '/trading/' %}<a href="{{ '/trading/' | relative_url }}#help-resources">Trading Help &amp; Downloads</a>{% endif %}
+        </div>
+        {% if page.url == '/bible-study/' %}{% include hr-bible-help.html %}{% endif %}
+        {% if page.url == '/trading/' %}{% include hr-trading-help.html %}{% endif %}
+      </details>
+    </div>
+    <p class="hr-footer-note">Independent educational resource · Herbal Rancher &amp; ChatGPT collaboration · <a href="{{ '/site-help/' | relative_url }}#release">Platform v{{ site.hr_platform_version | default: '1.4' | escape }}</a> · © Herbal Rancher · Rights claimed only in eligible human-authored material</p>
   </div>
 </footer>
+
+<script defer src="{{ '/assets/hr-journey/footer-help.js' | relative_url }}?v={{ site.hr_platform_version }}"></script>

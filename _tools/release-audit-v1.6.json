@@ -1,0 +1,194 @@
+{
+  "mode": "source",
+  "counts": {
+    "route_aliases": 894,
+    "source_pages_and_templates": 324
+  },
+  "summary": {
+    "warning": 29,
+    "info": 1
+  },
+  "external_resource_hosts": {},
+  "findings": [
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-29_Packet-Tracer-vlsm-design-implementation-practice.md",
+      "detail": "completed_lab: /assets/pdfs/module-16-lab-29-Packet-Tracer-VLSM-VLSM-Design-Implementation.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-29_Packet-Tracer-vlsm-design-implementation-practice.md",
+      "detail": "lab_pdf: /assets/pdfs/module-16-lab-29-Packet-Tracer-VLSM-VLSM-Design-Implementation.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-30_Packet-Tracer-deploy-cable-devices.md",
+      "detail": "completed_lab: /assets/pdfs/module-16-lab-30-Packet-Tracer-Deployment-Cable-Devices.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-30_Packet-Tracer-deploy-cable-devices.md",
+      "detail": "lab_pdf: /assets/pdfs/module-16-lab-30-Packet-Tracer-Deployment-Cable-Devices.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-31_Packet-Tracer-implement-subnetted-ipv6-addressing-scheme.md",
+      "detail": "completed_lab: /assets/pdfs/module-16-lab-31-Packet-Tracer-IPv6-Subnet-Addressing.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-09-26-lab-net-16-31_Packet-Tracer-implement-subnetted-ipv6-addressing-scheme.md",
+      "detail": "lab_pdf: /assets/pdfs/module-16-lab-31-Packet-Tracer-IPv6-Subnet-Addressing.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-32_Packet-Tracer-use-cisco-ios-show-commands.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-32-Packet-Tracer-Use-Cisco-IOS-Show-Commands.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-32_Packet-Tracer-use-cisco-ios-show-commands.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-32-Packet-Tracer-Use-Cisco-IOS-Show-Commands.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-33_Packet-Tracer-connect-to-a-web-server.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-33-Packet-Tracer-Connect-to-Web-Server.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-33_Packet-Tracer-connect-to-a-web-server.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-33-Packet-Tracer-Connect-to-Web-Server.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-34_Packet-Tracer-use-ftp-services.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-34-Packet-Tracer-Use-FTP-Server.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-34_Packet-Tracer-use-ftp-services.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-34-Packet-Tracer-Use-FTP-Server.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-35_Packet-Tracer-use-telnet-and-ssh.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-35-Packet-Tracer-Use-Telnet-SSH.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-35_Packet-Tracer-use-telnet-and-ssh.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-35-Packet-Tracer-Use-Telnet-SSH.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-36_Packet-Tracer-use-icmp-to-test-and-correct-connectivity.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-36-Packet-Tracer-Use-ICMP-to-Test-Connectivity.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-36_Packet-Tracer-use-icmp-to-test-and-correct-connectivity.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-36-Packet-Tracer-Use-ICMP-to-Test-Connectivity.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-37_Packet-Tracer-use-ping-and-traceroute-to-test-connectivity.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-37-Packet-Tracer-Use-Ping-Traceroute.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-37_Packet-Tracer-use-ping-and-traceroute-to-test-connectivity.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-37-Packet-Tracer-Use-Ping-Traceroute.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-38_Packet-Tracer-ipv6-neighbor-discovery.md",
+      "detail": "completed_lab: /assets/pdfs/module-17-lab-38-Packet-Tracer-IPV6-Neighgor-Discovery.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-15-lab-net-17-38_Packet-Tracer-ipv6-neighbor-discovery.md",
+      "detail": "lab_pdf: /assets/pdfs/module-17-lab-38-Packet-Tracer-IPV6-Neighgor-Discovery.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-19-lab-net-18-41_Packet-Tracer-observe-data-flow-in-a-lan.md",
+      "detail": "completed_lab: /assets/pdfs/module-18-lab-41-Packet-Tracer-Observe-Data-Flow-in-a-LAN.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-19-lab-net-18-42_Packet-Tracer-examine-the-arp-table.md",
+      "detail": "completed_lab: /assets/pdfs/module-18-lab-42-Packet-Tracer-Examine-the-ARP-Table.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-19-lab-net-18-43_Packet-Tracer-tcp-and-udp-communications.md",
+      "detail": "completed_lab: /assets/pdfs/module-18-lab-43-Packet-Tracer-TCP-and-UDP-Communications.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-19-lab-net-18-44_Packet-Tracer-the-client-interaction.md",
+      "detail": "completed_lab: /assets/pdfs/module-18-lab-44-Packet-Tracer-The-Client-Interaction.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/labs/2026-11-19-lab-net-18-45_Packet-Tracer-observe-web-request.md",
+      "detail": "completed_lab: /assets/pdfs/module-18-lab-45-Packet-Tracer-Observe-Web-Request.pdf"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/videos/2026-05-20-06-04-08-video-lab-troubleshoot-ip-configuration-1-internet.markdown",
+      "detail": "image: /assets/images/network/troubleshooting-ip-config.webp"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/videos/2026-05-20-06-04-09-video-lab-troubleshoot-ip-configuration-2-dhcp.markdown",
+      "detail": "image: /assets/images/network/dhcp-troubleshooting.webp"
+    },
+    {
+      "severity": "warning",
+      "code": "FRONT_ASSET",
+      "source": "_posts/videos/2026-05-20-06-04-10-video-lab-troubleshoot-ip-configuration-3-dhcp.markdown",
+      "detail": "image: /assets/images/network/dhcp-troubleshooting.webp"
+    },
+    {
+      "severity": "warning",
+      "code": "GEMFILE",
+      "source": "Gemfile",
+      "detail": "Missing from snapshot; use the actual repository's Gemfile."
+    },
+    {
+      "severity": "info",
+      "code": "SOURCE_SCOPE",
+      "source": "_config.yml",
+      "detail": "Literal root-relative links only; verify unresolved references in built-site mode."
+    }
+  ]
+}

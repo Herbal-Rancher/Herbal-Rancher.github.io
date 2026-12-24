@@ -1,0 +1,29 @@
+/* v1.4.1 — Shared landing pages and one site support footer. */
+.hr-journey-launch{font:inherit;color:var(--hr-text);min-width:0}
+.hr-launch-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.4rem;align-items:center}
+.hr-journey-launch .hr-launch-nav :is(a,button),#tj .hr-launch-nav :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .83rem;border:1px solid var(--hr-accent);border-radius:10px;background:var(--hr-surface);color:var(--hr-link);font:650 .91rem/1.25 system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;box-shadow:none}
+.hr-journey-launch .hr-launch-nav [aria-current=page],#tj .hr-launch-nav [aria-current=page]{background:var(--hr-tone);color:#fff;border-color:var(--hr-tone)}
+.hr-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.hr-journey-launch .hr-launch-card,#tj .hr-launch-card{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,2.5vw,22px);margin:0;background:var(--hr-surface);border:1px solid var(--hr-line);border-radius:14px;color:var(--hr-text)}
+.hr-journey-launch .hr-launch-card :is(h2,h3),#tj .hr-launch-card :is(h2,h3){font:normal 1.55rem/1.25 Georgia,serif;margin:0 0 .55rem;color:var(--hr-heading);overflow-wrap:anywhere}
+.hr-journey-launch .hr-launch-card p,#tj .hr-launch-card p{margin:.45rem 0 .8rem;line-height:1.55}
+.hr-journey-launch .hr-launch-action,#tj .hr-launch-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;align-self:flex-start;margin-top:auto;padding:10px 14px;border-radius:8px;border:1px solid var(--hr-tone);background:var(--hr-tone);color:white;font:600 .9rem/1.3 Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer;white-space:normal}
+.hr-journey-launch :is(a,button,summary):focus-visible,#tj .hr-journey-launch :is(a,button,summary):focus-visible,.hr-footer-support :is(a,button,summary):focus-visible{outline:3px solid var(--hr-link);outline-offset:3px}
+#tj .hr-launch-group{padding:0;margin:1rem 0;border:0;background:transparent}
+#tj .hr-launch-group>summary{color:var(--hr-heading);font:normal 1.42rem/1.3 Georgia,serif;padding:.65rem 0;min-height:44px;border-bottom:1px solid var(--hr-line);cursor:pointer}
+#tj .hr-launch-group>p{margin:.65rem 0}
+#tj .hr-journey-launch{font-size:16px;line-height:1.55}
+.hr-footer-support{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.hr-footer-support>details{border:1px solid var(--hr-line);border-radius:10px;background:var(--hr-surface);padding:0 14px;color:var(--hr-text)}
+.hr-footer-support>details>summary{min-height:48px;padding:13px 0;font-weight:700;color:var(--hr-heading);cursor:pointer}
+.hr-footer-support>details[open]{padding-bottom:14px}
+.hr-footer-help-links{display:flex;flex-wrap:wrap;gap:12px;margin:.5rem 0}
+.hr-footer-support .hr-bible-footer,.hr-footer-support .hr-trading-footer{margin-top:14px}
+.hr-home-directory{background:var(--hr-surface);border:1px solid var(--hr-line);border-radius:12px;padding:0 14px;margin:0 0 1.8rem}
+.hr-home-directory>summary{padding:15px 0;cursor:pointer;font-weight:700;color:var(--hr-heading);min-height:44px}
+.hr-home-directory[open]{padding-bottom:12px}
+#search,#journeys,[id^="resources-"],[id^="tj-group-"],#help-resources,#appearance-settings{scroll-margin-top:15px}
+.hr-explore-controls{margin-bottom:.65rem}
+@media(max-width:760px){.hr-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.hr-launch-grid{grid-template-columns:1fr}.hr-launch-nav{gap:7px}.hr-launch-nav :is(a,button){white-space:normal}}
+@media(forced-colors:active){.hr-launch-card,.hr-launch-nav :is(a,button),.hr-launch-action,.hr-footer-support>details,.hr-home-directory{border:1px solid CanvasText}}

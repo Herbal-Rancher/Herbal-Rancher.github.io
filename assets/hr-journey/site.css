@@ -122,3 +122,22 @@ body.hr-theme-shop{--hr-accent:#89563c;--hr-bright:#e8be9c;--hr-tone:#6b3a25;--h
 .hr-nav-link[data-hr-nav-family="shop"]{--hr-nav-ink:#6b3a25;--hr-nav-accent:#89563c;--hr-nav-tint:#f7eddf;--hr-nav-bright:#e8be9c;--hr-nav-dark-tint:#493328}
 .hr-breadcrumb a[aria-current=page]{color:var(--hr-link);text-decoration:underline;text-underline-offset:3px}
 .hr-home-card[data-family=shop]{--hr-card-action:#6b3a25}
+
+/* v1.2 shared accessibility, responsive shell and help/recovery surfaces. */
+.hr-site-shell,.hr-content-wrap,.hr-footer-inner{min-width:0}
+.hr-site-header .hr-site-brand{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.hr-site-header .hr-mobile-menu{flex-shrink:0}
+.hr-mobile-nav{width:min(280px,calc(100vw - 28px));overscroll-behavior:contain;max-height:min(70vh,420px)}
+.hr-mobile-menu:not([open]) .hr-mobile-nav{display:none}
+.hr-site-header :is(summary,a):focus-visible,.hr-breadcrumb a:focus-visible,.hr-site-footer a:focus-visible,.hr-site-settings summary:focus-visible,.hr-back-to-top a:focus-visible,.hr-help a:focus-visible{outline:2px solid var(--hr-link);outline-offset:3px}
+.hr-breadcrumb a[aria-current=page]{font-weight:700;overflow-wrap:anywhere}
+.hr-breadcrumb span{flex-shrink:0}
+.hr-help{display:grid;gap:16px}
+.hr-help section{border:1px solid var(--hr-line);border-radius:12px;padding:clamp(14px,3vw,22px);background:var(--hr-surface)}
+.hr-help h2{color:var(--hr-heading);font-size:1.35rem;margin:0 0 10px}
+.hr-help p:last-child,.hr-help ul:last-child{margin-bottom:0}
+.hr-help-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.hr-help-links a{padding:12px;border:1px solid var(--hr-line);border-radius:8px;font-weight:600;background:var(--hr-surface);text-decoration:none}
+.hr-help-links a:hover{border-color:var(--hr-accent);text-decoration:underline}
+@media(max-width:380px){.hr-site-header .hr-site-shell{gap:8px;padding-inline:12px}.hr-site-brand{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}.hr-site-header *, .hr-help *, .hr-site-settings *{transition:none!important;animation:none!important}}

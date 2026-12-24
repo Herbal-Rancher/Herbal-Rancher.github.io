@@ -66,7 +66,10 @@ plugins:
 #   - vendor/gems/
 #   - vendor/ruby/
 
-# Release v1.0: source/build-only files are not published.
+# Global platform version (journey versions remain independent).
+hr_platform_version: "1.7"
+
+# Release v1.4: source/build-only files are not published.
 exclude:
   - vendor
   - Gemfile
@@ -76,3 +79,22 @@ exclude:
   - SITE-WIDE-THEME.md
   - INSTALL-HERBAL-RANCHER-V1.1.md
   - admin-template
+  - _tools
+  - INSTALL-HERBAL-RANCHER-V1.2.md
+  - INSTALL-HERBAL-RANCHER-V1.3.md
+  - INSTALL-HERBAL-RANCHER-V1.4.md
+  - INSTALL-HERBAL-RANCHER-V1.4.1.md
+  - INSTALL-HERBAL-RANCHER-V1.5.md
+  - INSTALL-HERBAL-RANCHER-V1.6.md
+  - INSTALL-HERBAL-RANCHER-V1.7.md
+  - CONTENT-STANDARDS.md
+  - README.md
+  - AI-PRODUCTION-LOG.csv
+  - AUTHORSHIP-REGISTER.csv
+  - LICENSE-REGISTER.csv
+  - MASTER-ROADMAP.md
+  - PRODUCT-REVIEW-TEMPLATE.md
+  - THREAT-MODEL.md
+  - private-admin
+  - admin
+  - release-notes

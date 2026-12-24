@@ -5,7 +5,7 @@ lab_title: "Secure Access to a Switch 2"
 
 lesson: "03.0"
 lesson_id: "10.04.03"
-sort_order: "100403"	
+sort_order: "100403" 
 
 categories: [portfolio, videos]
 

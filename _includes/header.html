@@ -1,11 +1,12 @@
-<header class="site-header hr-site-header" id="hr-site-top" role="banner">
+<header class="site-header hr-site-header" id="hr-site-top" tabindex="-1" role="banner">
   <div class="hr-site-shell">
     <a class="hr-site-brand" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <div class="hr-site-toolbar"><a href="{{ '/my-learning/' | relative_url }}"{% if page.url == '/my-learning/' %} aria-current="page"{% endif %}>My Learning</a><a class="hr-toolbar-paths" href="{{ '/learning-paths/' | relative_url }}"{% if page.url == '/learning-paths/' %} aria-current="page"{% endif %}>Learning Paths</a><a href="{{ '/' | relative_url }}#search">Search</a></div>
     <nav class="hr-site-nav" aria-label="Main navigation">{% include hr-navigation-links.html %}</nav>
     <details class="hr-mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary>
-      <nav class="hr-mobile-nav" aria-label="Main navigation">{% include hr-navigation-links.html %}</nav>
+      <nav class="hr-mobile-nav" aria-label="Mobile Navigation">{% include hr-navigation-links.html %}<a class="hr-nav-link" href="{{ '/my-learning/' | relative_url }}"{% if page.url == '/my-learning/' %} aria-current="page"{% endif %}>My Learning</a><a class="hr-nav-link" href="{{ '/learning-paths/' | relative_url }}"{% if page.url == '/learning-paths/' %} aria-current="page"{% endif %}>Guided Learning Paths</a><a class="hr-nav-link" href="{{ '/' | relative_url }}#search">Search</a></nav>
     </details>
   </div>
 </header>
 
-<script defer src="{{ '/assets/hr-journey/menu.js' | relative_url }}?v=1.6.2"></script>
+<script defer src="{{ '/assets/hr-journey/menu.js' | relative_url }}?v={{ site.hr_platform_version | default: "1.4" }}"></script>

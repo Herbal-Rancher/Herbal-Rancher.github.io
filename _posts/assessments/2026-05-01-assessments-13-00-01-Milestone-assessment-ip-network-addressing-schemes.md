@@ -29,7 +29,7 @@ tags:
 - dns
 - static-addressing
 
-pdf: /assets/pdfs/13.0-Milestone-Assessment-Network-IP-Addressing.pdf
+pdf: /assets/pdfs/13-0-Milestone-Assessment-Network-IP-Addressing.pdf
 permalink: /network-portfolio/formative-modules/lesson-13-0/milestone-ip-network-addressing-schemes/
 status: complete
 

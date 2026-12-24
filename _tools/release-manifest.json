@@ -1,0 +1,1221 @@
+{
+  "platform_version": "1.7",
+  "baseline": "Original v1.1 supplied snapshot OR v1.2 OR v1.3 OR v1.4 OR v1.4.1 OR v1.5 OR v1.6 release candidate",
+  "hash": "SHA-256 with CRLF normalized to LF",
+  "files": [
+    {
+      "path": "404.html",
+      "before": [
+        "6bfa6df18ee2ce69f067540f7ab81427b3b8760110918a0a42343d22c078df80",
+        "b33743868721d9d48e6a039745340f5569a516b46978780a33607288669d3164",
+        "4825a282169a646cb1db3317a8a45e2b8f632c677f67f9be21350cab4d35d505",
+        "bd7ade689c9b84fa001a87d4d7f2e82e81d0a2b80ca314c0a8652aab218117bf",
+        "8bd5b2bd6ebbc95a1ed0ad47867f1e4ddfe993bdba2be906147be7c09f0fd9b0"
+      ],
+      "after": "6bfa6df18ee2ce69f067540f7ab81427b3b8760110918a0a42343d22c078df80"
+    },
+    {
+      "path": "Bible/index.markdown",
+      "before": [
+        "6c2b6c1223e29bf2491d24b60c2aa793d4dd8b6e5779698c8c435bab6ad3cefb",
+        "127c6ae3da98dc0fcc770bd1bbb4ff1ae4479307242235855ff17fc2708bfadd"
+      ],
+      "after": "769bc39b79c4d39900a92d5e52590b9a6a262dc509d63fde4e11c681ee5c6976"
+    },
+    {
+      "path": "CONTENT-STANDARDS.md",
+      "before": [
+        "3d183137a13cdc04530b490d0078c5cbed4d1258e3a49516967ff15500790349",
+        null
+      ],
+      "after": "3d183137a13cdc04530b490d0078c5cbed4d1258e3a49516967ff15500790349"
+    },
+    {
+      "path": "Trading/index.markdown",
+      "before": [
+        "26ddbd46b1c6bc3e42c8e624e298e526fe7d3b93a6451a67289bbc65e20a59d8",
+        "2643281c68aa591ac3cda06d754af697a11e56f8e8f034347de078954af3d5cd"
+      ],
+      "after": "99a8d61bd7f81ff366bc74fba542ada90e96fa1815163c37b1c422541842e31a"
+    },
+    {
+      "path": "_config.yml",
+      "before": [
+        "091d450f837fadfadfa8b79cbcc85259f3015b7325fa025ece05c87e5ffa83e4",
+        "37521c09ad9b9b7dd7d6a72d28f417779a0f2747a7851a70c194d220c6f4f114",
+        "066b32f19398e0e7358accc63e0591c3a7c28e4ae4678e85b802ab3a950decd7",
+        "2d06c8766d8ccefaa0d1ae1b6e5edec1ba62bb3838af3387ca7138e62519362f",
+        "463382ff98f2639862b97213525ecebd4bda15d58d0a63db8fb7f8bcb2b8c187",
+        "affe35e5bc39d5653da456152f3e79693c7a98454787fe11ef1820f7767e7248",
+        "6760f76a50bfb315b7199703420cf2ad2e6ada864eb4b91b5012f8b632acaf24"
+      ],
+      "after": "87d0ed12af098583a01cc920352b2e999114943dd2ddc2ad50c656acc1bde193"
+    },
+    {
+      "path": "_data/hr_discovery_groups.yml",
+      "before": [
+        "76fff3bffba3504ce3741c5adb7f670b4d2230a761dc9f117747d32a80757dfd",
+        "206e59f5aa6ea2b20612eceb6f2ba5fbaa2071b36c1a33b2270f61a0e7ab0eda",
+        null
+      ],
+      "after": "76fff3bffba3504ce3741c5adb7f670b4d2230a761dc9f117747d32a80757dfd"
+    },
+    {
+      "path": "_data/hr_featured_resources.yml",
+      "before": [
+        "47f7b9a201dcfb68c88b7e45b6c68c410b7599126799c0d869dfdba4623759bb",
+        "0a75fdedda30d9df2cabc1998b0b7fd120e8e0c027723b0e841d5b681ea51273",
+        "4e58bce0467615445b9ccc767315deea45c0ffaa83171ca7a0cbbc2c8705c210",
+        "7a1994508dba0d65f9c1992e9dabb16dd3686c8b46557d489376eba0d7e34b43",
+        null
+      ],
+      "after": "47f7b9a201dcfb68c88b7e45b6c68c410b7599126799c0d869dfdba4623759bb"
+    },
+    {
+      "path": "_data/hr_learning_paths.yml",
+      "before": [
+        "a01984ed36beb37c91eebd83606ebea84ad0baf55d021fd265e5e51bf4599e59",
+        null
+      ],
+      "after": "a01984ed36beb37c91eebd83606ebea84ad0baf55d021fd265e5e51bf4599e59"
+    },
+    {
+      "path": "_data/hr_navigation.yml",
+      "before": [
+        "68303b099e75382147b631921383b21e7f305e6341491c8e632ff7d63f93edbd",
+        "ac4d6314fc27fe09d4ad0331dec1bcf256bcb568dd7dde585e5848b8cea79bf0",
+        null
+      ],
+      "after": "c02d7254cce66d337ff8858569b8e882735ba9bfe1107ec4908ed8a8ae4decc7"
+    },
+    {
+      "path": "_data/hr_resources.yml",
+      "before": [
+        "45342d1e8b4e0766facefd676970a897b8a1e3f32a0bdc8bbfc14a78c45d1524",
+        "d17b8fd7d6c59ba5424811ce9a554f74172e819341880dbf4ee12a3a967bd262",
+        "ab44093bc2701b0faac373c2158f4c9db5006708c0dab3845c52ac9897b97a77",
+        "8c5b2863e21a97fdcc5c66cce017cf6b25cd8d388e3a19b6964e5f753b7be48c",
+        null
+      ],
+      "after": "45342d1e8b4e0766facefd676970a897b8a1e3f32a0bdc8bbfc14a78c45d1524"
+    },
+    {
+      "path": "_includes/footer.html",
+      "before": [
+        "7eba84521dce8238c6157e250c006a8f75a35bd4131613f02ba0df184f66326b",
+        "423c86934de6c7c2e44c630689ccb8d0722f0e356e32fae77f6db341a9a1db83",
+        "8b85fd2fc7f71f225ba37d48f9336a52a225f2e2ea1f8480befc7faec1a955c5",
+        "7a3e19c9be1423d2ba712986da1dc483b28543b9c3549433ee0972c934ce53b7",
+        "07af45e9d7836d97c4efadb5cf9a3508212eba9ab6c2eb937e492f3ee39d4451",
+        "3ace33d7ce1d7e6c96fd42456a7123a5ed5cfb0945d42c1644594dcb22b944b3"
+      ],
+      "after": "7eba84521dce8238c6157e250c006a8f75a35bd4131613f02ba0df184f66326b"
+    },
+    {
+      "path": "_includes/header.html",
+      "before": [
+        "1df657966a16c6fcfc5be613aba1e2b160c89cc3e3b8d94b5cb94ccbbff4c911",
+        "141d5f1a51a19c48fe5fb010c4dc6e38748c418deab1e438e7bf0bdf2f78dd35",
+        "443cc9f7760c54d0102ceaecb9cb3fb7112fbfee1ce0d970a38025b63f3dd409",
+        "ba712b7186e08a4e039cbcad861437aff62e5003ba752d902630701cab722237",
+        "c9800bacd5355ca8b1ad6231607547d03874286697154c2e9abc1513d9169f88",
+        "ac55dbd983eefd5b294c6aab34cbbc6b67385e336af0d0983b4e65e7dfd5254d"
+      ],
+      "after": "1df657966a16c6fcfc5be613aba1e2b160c89cc3e3b8d94b5cb94ccbbff4c911"
+    },
+    {
+      "path": "_includes/hr-appearance.html",
+      "before": [
+        "4961bd0af4da1ee32f7284d5a4f9102fcef51d2472b6fc315b54c4132547c8a8",
+        "5fa19af85957a344c63c6672094980ef07ee2efb77dcc0a450ce5ba9e65c66bc",
+        "9e4156bfb2092c931cc256948bac32dfd445f431b85914473c63199ac9043514",
+        "239954b47d38d52556be6ddb6b9c5bc46e603ca42096840ad11d2140e655a9b6"
+      ],
+      "after": "4961bd0af4da1ee32f7284d5a4f9102fcef51d2472b6fc315b54c4132547c8a8"
+    },
+    {
+      "path": "_includes/hr-bible-help.html",
+      "before": [
+        "381094eb64abbec307a3a5eebde9b2c41aba2bfcd3ebf340f9ff8f413df972dc",
+        null
+      ],
+      "after": "381094eb64abbec307a3a5eebde9b2c41aba2bfcd3ebf340f9ff8f413df972dc"
+    },
+    {
+      "path": "_includes/hr-bible-landing.html",
+      "before": [
+        "814c00cbc0f639bf3de802607ab35c526ad10e470938ba520d133143ba7ff710",
+        null
+      ],
+      "after": "814c00cbc0f639bf3de802607ab35c526ad10e470938ba520d133143ba7ff710"
+    },
+    {
+      "path": "_includes/hr-breadcrumb.html",
+      "before": [
+        "bad3f5ca9e702387df55dca7e42352c662f83a6a49d4993ba52593e6d94a3a4a",
+        "6f8206655743cd343a31594a932778e71b504b0535cd20ed06b0d04a4db90d29"
+      ],
+      "after": "bad3f5ca9e702387df55dca7e42352c662f83a6a49d4993ba52593e6d94a3a4a"
+    },
+    {
+      "path": "_includes/hr-guided-learning-link.html",
+      "before": [
+        "3f3617308fa16fa53a1995b15ff5d9311442b647ff71a94081cdd2b2683b8bb5",
+        "7133007f5b4746a279e067b13fbfcb4aa7836c76938a9bbe9ea1fee2f5918f9b",
+        null
+      ],
+      "after": "3f3617308fa16fa53a1995b15ff5d9311442b647ff71a94081cdd2b2683b8bb5"
+    },
+    {
+      "path": "_includes/hr-home-directory.html",
+      "before": [
+        "1b09b528f9ff285febace9ac7a39a14f2eec7f49f9b60cbb6754e5f1db36cef1",
+        "c9f0201bba2124a5e751c3825d5dcb9591295161408b4c93eec1a123e70231bb",
+        null
+      ],
+      "after": "5dcd8a3547ec34b2524496d38a4b4709c5a8c0a119a703c492dd286eda3b009c"
+    },
+    {
+      "path": "_includes/hr-journey-header.html",
+      "before": [
+        "0715f570c6b1fc35dcbd5de01ca8b861249fc7c1c032d73bd05cdb9d48d20e9b",
+        "b59cbbe80e347ef28c19d5676296aa8c2708edcf1108c60020787b3effa0a2ca"
+      ],
+      "after": "0715f570c6b1fc35dcbd5de01ca8b861249fc7c1c032d73bd05cdb9d48d20e9b"
+    },
+    {
+      "path": "_includes/hr-journey-headers.html",
+      "before": [
+        "aa34898503f70796bf8e770e2cd5976fbbaeb9694959a6aac7f65da57cfc9b30",
+        "ae659b5ea26ebdd8e25b832c910c1fa50388828da17fdf88a313a6f497eb4112"
+      ],
+      "after": "aa34898503f70796bf8e770e2cd5976fbbaeb9694959a6aac7f65da57cfc9b30"
+    },
+    {
+      "path": "_includes/hr-learning-cycle.html",
+      "before": [
+        "9e44f66e5981ea555b4482c314c88fa79a30a11510b27ed300900f3854b359a7",
+        "307bd89f4944fa243531c1e500b6faf4e7084497cba3c42e63f669861bc84185",
+        "99fe9bbd3f5bba85256b6865d4533450d1cc97814925394e8b694f567d624d4e",
+        null
+      ],
+      "after": "fba5caac21611726a97ecd3675880ad72b086f682b9a67aa3b89827de746f73a"
+    },
+    {
+      "path": "_includes/hr-my-learning-actions.html",
+      "before": [
+        "fd3f0fef5c28918d02a304d026d54f7da7536d20bbb01346cab212e15e7871f8",
+        null
+      ],
+      "after": "fd3f0fef5c28918d02a304d026d54f7da7536d20bbb01346cab212e15e7871f8"
+    },
+    {
+      "path": "_includes/hr-navigation-links.html",
+      "before": [
+        "b5f44eff4f2e853f3025fdc8323752657f388cb22938d87fb2337fe376de6cd9",
+        "71b174f76894be30d3ee7c001df65c4ad1cc311be7e42913b457564e9a4b0d19"
+      ],
+      "after": "b5f44eff4f2e853f3025fdc8323752657f388cb22938d87fb2337fe376de6cd9"
+    },
+    {
+      "path": "_includes/hr-search-entry.html",
+      "before": [
+        "734ba3698874c23104f1cec8ee5189bc590e90e386eba1942c9e22c7fb64479f",
+        "548b6136ca63fadc0b314432df9de8553cf03d1f76bab60e88e090aefcd93971",
+        "46d190a8150a30402859de6c7af9e30cde2b72467c598fa03622dd13838bac40",
+        null
+      ],
+      "after": "734ba3698874c23104f1cec8ee5189bc590e90e386eba1942c9e22c7fb64479f"
+    },
+    {
+      "path": "_includes/hr-site-settings.html",
+      "before": [
+        "10651914b3417b934dd78058a51cb4b9ead39adf68c2e5f6b89d47ef73d77f29",
+        "cf97fa5b8fbd9be0a58d8057ba036cdee449167c587984d1aa42a29c18bb1ea7",
+        "e9209041b9004d0c75eff73a2cba11128c2e942693456e20c7a7dcc4361aace1",
+        "1bd0793bc4ee6876605acb48b4e6e4b99a313a4b00f7545f3aa14641933fb70e",
+        "25735922e111fb1db847a587c8994d16ed73c3a1d4c0aa324e2bd3de3c9b1a5a"
+      ],
+      "after": "10651914b3417b934dd78058a51cb4b9ead39adf68c2e5f6b89d47ef73d77f29"
+    },
+    {
+      "path": "_includes/hr-trading-help.html",
+      "before": [
+        "03eb3fdd2940c723c76139d846cbdb229c44f55bdbdaf4ffe3922e1682f8a45a",
+        null
+      ],
+      "after": "03eb3fdd2940c723c76139d846cbdb229c44f55bdbdaf4ffe3922e1682f8a45a"
+    },
+    {
+      "path": "_layouts/default.html",
+      "before": [
+        "0b4c1398bcb61f14ecb016754054e890de5d6004ffb314d4d6a73e946d428fe0",
+        "87b741e7dad81628290ce4da233097d41700bc132b71d0c13c56a74ad124733a",
+        "0c95f75362127dd433b416c39dfa0bcdb89f95ebeae0f8aa33df722df9ee2a6f",
+        "8ea500c084b31ea64fbb53637890d59a8f7eda36ebf7a7c7698625df656dd940",
+        "b12cac4ec27960aced47b94377e624aa9b9512b0a70e50b85dc1e9700f080d50",
+        "00f07439dcd6e36fa2400d767f5fef3575f462b98e8d4f8639f197285a2aab2f",
+        "0efe8df00a6d2974fd80c63be4c69a6f71f697f1e8817913ce7b7282f5fb3c8b"
+      ],
+      "after": "0b4c1398bcb61f14ecb016754054e890de5d6004ffb314d4d6a73e946d428fe0"
+    },
+    {
+      "path": "_posts/assessments/2026-05-01-assessments-04-00-02-Milestone-Network-Incident-Investigation-Report.markdown",
+      "before": [
+        "e383ae46b2a56ab8319a5e2b5320847e012c044ca8ba4052c9a53a34d45f3190",
+        "93e1e13124516d8c8d119c1dc062f3f0cadd87e562853a830292320ae356ff64"
+      ],
+      "after": "e383ae46b2a56ab8319a5e2b5320847e012c044ca8ba4052c9a53a34d45f3190"
+    },
+    {
+      "path": "_posts/assessments/2026-05-01-assessments-05-00-01-Milestone-assessment-network-infrastructure-design.md",
+      "before": [
+        "92c3cb417a27eb32c4c249c57923e1e5f6faee50024651892b34570dc6fe5ff8",
+        "b32411b1753796d857b736ccfbdc8ff071c4693c9df763b0fadcc13f6539554d"
+      ],
+      "after": "92c3cb417a27eb32c4c249c57923e1e5f6faee50024651892b34570dc6fe5ff8"
+    },
+    {
+      "path": "_posts/assessments/2026-05-01-assessments-05-00-02-Summative-assessment-network-infrastructure-design.md",
+      "before": [
+        "fbec67d42bd12c2843936bc513cfe89e71b234f277482500e4cdf879d58b957f",
+        "aa403a4a615d8279317ab33effe0f0782556253972f7d62bbb01f63087659ffc"
+      ],
+      "after": "fbec67d42bd12c2843936bc513cfe89e71b234f277482500e4cdf879d58b957f"
+    },
+    {
+      "path": "_posts/assessments/2026-05-01-assessments-13-00-01-Milestone-assessment-ip-network-addressing-schemes.md",
+      "before": [
+        "b8c5fdcc81d7f7b5fc9d03c636616131ab830219b218d49b7b5704f0a5500d6b",
+        "3c6e6aeddf709f159c96dd25945e5206f1eb25b43e129ff3c3b443ef69de92f2"
+      ],
+      "after": "b8c5fdcc81d7f7b5fc9d03c636616131ab830219b218d49b7b5704f0a5500d6b"
+    },
+    {
+      "path": "_posts/assessments/2026-05-01-assessments-13-00-02-Summative-assessment-ip-network-addressing-schemes.md",
+      "before": [
+        "719ee5912182cb918aae49214822e7c19dc5d63da73ba6a87fe99c6e4c81ed19",
+        "89429d0fbcbc0054914da31c9af2e038bcc28ec8c0db0a4d4986221720e14d10"
+      ],
+      "after": "719ee5912182cb918aae49214822e7c19dc5d63da73ba6a87fe99c6e4c81ed19"
+    },
+    {
+      "path": "_posts/bible/old/2026-04-01-Bible-study-Genesis-1.markdown",
+      "before": [
+        "1935d16bcfb2183aadbcbe5a917e936dbe5b54a1de70733305f291a29619e0e1",
+        "8c186c24f315e8151cd15e19058109404f16fd3d2c3754ff0ae350ffc57aed0e"
+      ],
+      "after": "1935d16bcfb2183aadbcbe5a917e936dbe5b54a1de70733305f291a29619e0e1"
+    },
+    {
+      "path": "_posts/bible/old/2026-04-01-Bible-study-Genesis-2.markdown",
+      "before": [
+        "80e66c7b250d79af6e414a1ede9c300b496f866d9033ff98a72d4d382195d8b5",
+        "b42218e97cdb2c56c81a48cee879ca0517f3e1adece869e9c9e028a0141f87f2"
+      ],
+      "after": "80e66c7b250d79af6e414a1ede9c300b496f866d9033ff98a72d4d382195d8b5"
+    },
+    {
+      "path": "_posts/bible/old/2026-04-01-Bible-study-John-1.markdown",
+      "before": [
+        "1e561789f5be4d435b120fb74482e0928cb6c5bfb1c8a5eecc2d74fafe96a0a4",
+        "307cfba4caa0ebe11e3220b736fc21d5ff564b82f3b811dc0a6c255005bab410"
+      ],
+      "after": "1e561789f5be4d435b120fb74482e0928cb6c5bfb1c8a5eecc2d74fafe96a0a4"
+    },
+    {
+      "path": "_posts/bible/old/2026-04-01-Bible-study-Phillipians-1.markdown",
+      "before": [
+        "073a6435266dd4a94df043ba3ee258857f79869af6bd11cebdd98e67d1ab0503",
+        "63408a55a6d34786e310ac29892398b0a879256270972e9b00f8007a5234ad0a"
+      ],
+      "after": "073a6435266dd4a94df043ba3ee258857f79869af6bd11cebdd98e67d1ab0503"
+    },
+    {
+      "path": "_posts/diagrams/2026-05-20-diagram-media-structured-cabling-systems.markdown",
+      "before": [
+        "4a4c4ade4aa5715fc88eae447c790b1889176a248e1407771bec7d34e57405aa",
+        "2b5be23e6edd79bf1070c0edbba7100b0f7a87a9d8be125fdb5b620351d7cd5f"
+      ],
+      "after": "4a4c4ade4aa5715fc88eae447c790b1889176a248e1407771bec7d34e57405aa"
+    },
+    {
+      "path": "_posts/diagrams/2026-05-20-diagram-routing-distance-vector-routing.markdown",
+      "before": [
+        "0049646c216343ddc5c2e8cfd0797f7fddc6749f2513d79258ef833d730eaddd",
+        "317e368db6b11da29a4ffcaf41f6699819028a53f3245a6052840ccb67bc09e3"
+      ],
+      "after": "0049646c216343ddc5c2e8cfd0797f7fddc6749f2513d79258ef833d730eaddd"
+    },
+    {
+      "path": "_posts/diagrams/2026-05-20-diagram-routing-distance-vector-vs-link-state.markdown",
+      "before": [
+        "676939a61a2b0f445f2f4ade7a8e7e92c92cdb7981923256fa5a2ddc493fdf40",
+        "962059ab814492c25c7aa401f2369fa2640d7c206b5c2de6684e53d8411e6cd7"
+      ],
+      "after": "676939a61a2b0f445f2f4ade7a8e7e92c92cdb7981923256fa5a2ddc493fdf40"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-11-02_Packet-Tracer-Basic-Device-Config.markdown",
+      "before": [
+        "0f8742c48e41c39369195fa336e451582c3c4b09f594d8eac356ed39fe32fe53",
+        "8ee9cd5c659111657f54a7fdaca144492a2639912d4a8932c503e170097e1f0c"
+      ],
+      "after": "0f8742c48e41c39369195fa336e451582c3c4b09f594d8eac356ed39fe32fe53"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-12-09_Packet-Tracer-connect-physical-layer.markdown",
+      "before": [
+        "a23ee925e1edd3261870d3e96d18f62cdee64da0d64067fab3d0e3883cb6849d",
+        "ff3293cc02f407f5163ac144fd6c2c5f3941592d7d2957790fd6777adb2e3587"
+      ],
+      "after": "a23ee925e1edd3261870d3e96d18f62cdee64da0d64067fab3d0e3883cb6849d"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-12-10_Packet-Tracer-basic-connectivity.markdown",
+      "before": [
+        "30754af38f0e4940d218c833654b6665e9e1c913a73d3744cad95075b76e7471",
+        "649cab07edf443b2d4e039a91342e347b9d60f74cc307f40796ba570dafe0be6"
+      ],
+      "after": "30754af38f0e4940d218c833654b6665e9e1c913a73d3744cad95075b76e7471"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-11_Packet-Tracer-Identify-MAC-and-IP-Address.markdown",
+      "before": [
+        "6ce3023d0447011124e77b5bd3d7df310828015c7e5dad0455b4f441ac65e0bb",
+        "bb2528d131cddd6927a8ad3b5f9cb4b9b52d52d649d5e2fc028139b809dd5b5a"
+      ],
+      "after": "6ce3023d0447011124e77b5bd3d7df310828015c7e5dad0455b4f441ac65e0bb"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-12_Packet-Tracer-Use-Ipconfig-Command.markdown",
+      "before": [
+        "e955af06e0d5bebc006512d98d481db61584ad3356bbce7b1fb0d5009c4853d7",
+        "0743afeed3cc2b15a3a84d101c944fe802c6912a9f33b206d34a79faab361cd9"
+      ],
+      "after": "e955af06e0d5bebc006512d98d481db61584ad3356bbce7b1fb0d5009c4853d7"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-13_Packet-Tracer-Verify-IPv4-and-IPv6-addressing.markdown",
+      "before": [
+        "5251a3435ff23c98758f90a8deade816a010095f79f7d2c378a8448a27fb8014",
+        "4ffa3eb1e533410217d2b44e1c7cd2a5da1a7b7ac252f0f8d1cef1eafa70cbee"
+      ],
+      "after": "5251a3435ff23c98758f90a8deade816a010095f79f7d2c378a8448a27fb8014"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-14_Packet-Tracer-Investigate-the-TCP-IP-and-OSI-Models-in-Action.markdown",
+      "before": [
+        "08f332faa11efd1d15f4d171c57147075b25efcfa8bc50fe241b1ee818a55cbe",
+        "7e9e7dcb3063a9e4087038657e6ec1e0b4a5f76c57b9987d2f74fcedd71ecbaa"
+      ],
+      "after": "08f332faa11efd1d15f4d171c57147075b25efcfa8bc50fe241b1ee818a55cbe"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-15_Packet-Tracer-Subnet-an-IPv4-Network.markdown",
+      "before": [
+        "5b266f439110b159f1207fbeeee60a7dad94e1b28d8c9032d12cf9a4e51dcd7e",
+        "18d5d7bedcc6208229f9a41f7ae7d0dcda5f19ead73d60b203af1e985bba8688"
+      ],
+      "after": "5b266f439110b159f1207fbeeee60a7dad94e1b28d8c9032d12cf9a4e51dcd7e"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-13-16_Packet-Tracer-Configure-IPv6-Addressing.markdown",
+      "before": [
+        "be7980213de4182f8b6ba54b803e0e6ef8697da7ef5be1f31983acecb583ffa9",
+        "f44a1bcd06a05bfa5cb7b89de7308684d41c37b2c3d04714ed49cd63b9b9bf20"
+      ],
+      "after": "be7980213de4182f8b6ba54b803e0e6ef8697da7ef5be1f31983acecb583ffa9"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-14-17_Packet-Tracer-Configure-dhcp-wireless-router.markdown",
+      "before": [
+        "f17ea94dbfc0dc88040eef12036f35f6fc9ff916e34c0f9b96745b8346ba67ff",
+        "341a5bceebe86ea8f7b34793a6026d4a37a9f01b0507c72fcf810a1fe5f4feb5"
+      ],
+      "after": "f17ea94dbfc0dc88040eef12036f35f6fc9ff916e34c0f9b96745b8346ba67ff"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-14-18_Packet-Tracer-Configure-basic-wireless-security.markdown",
+      "before": [
+        "340e9efd5b5e0de10a177aa07242c466f3d44b7eddaa0d79f4704509fce59357",
+        "f1c4e2449e640559973ca3ada0b470dfbf844e583482613a694196fc03ae62ed"
+      ],
+      "after": "340e9efd5b5e0de10a177aa07242c466f3d44b7eddaa0d79f4704509fce59357"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-14-19_Packet-Tracer-Explore-NAT-on-wireless-router.markdown",
+      "before": [
+        "cf994eb8f7766a04751cef574ff7b365f16a83844c18a033a98829cc04078501",
+        "4f798307acbe60679de0864ec38b83dd6f5cd3701e9b00fee2af804101ac174d"
+      ],
+      "after": "cf994eb8f7766a04751cef574ff7b365f16a83844c18a033a98829cc04078501"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-14-20-Packet-Tracer-Troubleshoot-wireless-connection.markdown",
+      "before": [
+        "ecf44a7034886a91727778df14e7d83c22a8592566e1c643a24dd622b0d347e0",
+        "de30ae656f6c34c63fcc03901c0d046e337a924b749bc77e84fc23b290454c43"
+      ],
+      "after": "ecf44a7034886a91727778df14e7d83c22a8592566e1c643a24dd622b0d347e0"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-15-21_Packet-Tracer-secure-network-devices.markdown",
+      "before": [
+        "80ef8b40043f906acb7ba9e3732e830f879c9ac60757e004934b76a98989a48d",
+        "c2f6d9f3290836a0d3e89b5bc6eee81b07de96ca3f2cd3e5a58287d6842e3455"
+      ],
+      "after": "80ef8b40043f906acb7ba9e3732e830f879c9ac60757e004934b76a98989a48d"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-15-22_Packet-Tracer-troubleshoot-default-gateway-issues.markdown",
+      "before": [
+        "3989bbcba90787bd77306c767e0655eb374c0d24654e4c3493cc59f43fe8aad2",
+        "ec657096d58f859ca832e033e522e6ee2432761fbeb59a86973fdb024f5875f4"
+      ],
+      "after": "3989bbcba90787bd77306c767e0655eb374c0d24654e4c3493cc59f43fe8aad2"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-15-23_Packet-Tracer-troubleshoot-connectivity-issues.markdown",
+      "before": [
+        "b7362734462e73be9f38f3db047d98b19d27dfcab31a14cdbeb93506c8b987de",
+        "0faf31fe6d2576bc1b866e5b3d22060cc929b54113dc3043e2952829d0494a86"
+      ],
+      "after": "b7362734462e73be9f38f3db047d98b19d27dfcab31a14cdbeb93506c8b987de"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-15-24_Packet-Tracer-compare-in-band-out-of-band-management-access.markdown",
+      "before": [
+        "80772bfddd7a8db38a139372c420a14ae9c5a793ad85ade66fed0d5ebfc1e2f9",
+        "140c68d54536d7463d82111c52015c486e1be270a534b0221e6905077bd56403"
+      ],
+      "after": "80772bfddd7a8db38a139372c420a14ae9c5a793ad85ade66fed0d5ebfc1e2f9"
+    },
+    {
+      "path": "_posts/labs/2026-05-20-lab-net-15-25_Packet-Tracer-use-ping-command.markdown",
+      "before": [
+        "d0f48d056321a69250705ffb828fced075a464423d2cb4abf4818c7b58ce8e01",
+        "f17522ee33d67ee2f3a74de655223d410a961e9a06945702a102311ed2b704be"
+      ],
+      "after": "d0f48d056321a69250705ffb828fced075a464423d2cb4abf4818c7b58ce8e01"
+    },
+    {
+      "path": "_posts/labs/2026-09-26-lab-net-16-26_Packet-Tracer-network-representation.md",
+      "before": [
+        "43b7d058b285713e7e5ca28664e8468c2ceb1f8ea3770b0449890cb7fb86e5ca",
+        "ac4d47d876d51ae65952bb92c14db8351b2f323847605ec18c0be8693e824812"
+      ],
+      "after": "43b7d058b285713e7e5ca28664e8468c2ceb1f8ea3770b0449890cb7fb86e5ca"
+    },
+    {
+      "path": "_posts/labs/2026-09-26-lab-net-16-27_Packet-Tracer-subnetting-scenario.md",
+      "before": [
+        "7f43984384d12ce6052dada90e7455834f71e9be215ffa8a984f51b253fd7dd5",
+        "04a9814526bacc48246f8b16757a26dc667fe198e5d7490b8306525bcfe1366e"
+      ],
+      "after": "7f43984384d12ce6052dada90e7455834f71e9be215ffa8a984f51b253fd7dd5"
+    },
+    {
+      "path": "_posts/labs/2026-09-26-lab-net-16-28_Packet-Tracer-design-implement-vlsm-addressing-scheme.md",
+      "before": [
+        "2f8a4dc42abf27e30491b481c87b9a16428c5230773ceed9e6c04df4ba45ed98",
+        "15d64cb80c10e3049d7f3c0f1f1abacaf6d8eb0376f7d44c1a54a3fcf1ba127e"
+      ],
+      "after": "2f8a4dc42abf27e30491b481c87b9a16428c5230773ceed9e6c04df4ba45ed98"
+    },
+    {
+      "path": "_posts/videos/2026-05-20-06-02-10-video-net-fundamentals-client-addressing-dhcp.markdown",
+      "before": [
+        "7afee65077d7669f2cc75f337500ed7eec9062fad1c63a6466c0940e7d96e92f",
+        "e627ce68c8a6df49ec0905044d75bf38a671a42d0bd350183c54f9d463470f33"
+      ],
+      "after": "7afee65077d7669f2cc75f337500ed7eec9062fad1c63a6466c0940e7d96e92f"
+    },
+    {
+      "path": "_posts/videos/2026-05-20-09-03-09-video-security-dhcp-spoofing-on-path-attack.markdown",
+      "before": [
+        "926b8258ce2cff628f0b8613ca16e34943ef9ebdf55372c49376283975e9f07d",
+        "7b8227cc0ec5288804822762accaf64987fa99387e6e2cb33f91719e03db9f48"
+      ],
+      "after": "926b8258ce2cff628f0b8613ca16e34943ef9ebdf55372c49376283975e9f07d"
+    },
+    {
+      "path": "_posts/videos/2026-05-20-10-04-03-video-net-infrastructure-secure-access-switch.markdown",
+      "before": [
+        "27e57da5fd4d8cbffe8db63f284b89d631aae5b47371a82769e79617e59ef22c",
+        "7852be91dcd1b5d28431117c545cf77c91711b750041e6b7f61766d26135c5cd"
+      ],
+      "after": "27e57da5fd4d8cbffe8db63f284b89d631aae5b47371a82769e79617e59ef22c"
+    },
+    {
+      "path": "_posts/videos/2026-05-20-10-04-07-video-net-infrastructure-harden-network-switch.markdown",
+      "before": [
+        "99e67a4905a6cf54d1ffa300980c04e9d04c9c552ccae8d4741aa089a948d40e",
+        "261724ce2528b3ac129ef512d23c7478109b2fcce66627de7495721d796966a9"
+      ],
+      "after": "99e67a4905a6cf54d1ffa300980c04e9d04c9c552ccae8d4741aa089a948d40e"
+    },
+    {
+      "path": "_tools/README.md",
+      "before": [
+        "45f94d5c53817622cfec9d0538ac42750a76ae60c4ed6150e29a15eac66bef9e",
+        "82617c5dad2b95125a0b87daa342834912c6285ece8a7aa53b01dfcce92b477d",
+        "8a314b806df8c6ff41c7a5ab251958ea820012e7c72691f5b8e2c85131e9a35d",
+        "4882bb131cf01b364bfcd1711899a6cb9ed054d96a00adbe5838ef8af44581b4",
+        "72d1f4edf5b6ee400d07d4d032e4386c5c931f5e49a9755371716ffd8b587f13",
+        "64b1793176091148a10375e3c1f2287141bb7efb1a958a25ae5691c9da309d2d",
+        null
+      ],
+      "after": "9568bd5f052d028377f0000bf7fdd9977272413d6041ef8dd6c8771834c6db82"
+    },
+    {
+      "path": "_tools/build_discovery.py",
+      "before": [
+        "1cc36161ea24329f7c0b95516579c7f58594fc87c119c6099e80a3b428132058",
+        "3a56aca8e8f388cff4a280781b841d7519604cb640cb03ee1948c137e6edf6a3",
+        "a9af7dced586a22eb5f79f4fb4b70e80e284c14e45bda43e45f8c6a13f4db841",
+        null
+      ],
+      "after": "1cc36161ea24329f7c0b95516579c7f58594fc87c119c6099e80a3b428132058"
+    },
+    {
+      "path": "_tools/build_learning_dashboard.py",
+      "before": [
+        "27f68e42ced5b242da46c3dc4fe4808e6a9fc681761adbdff310d3d0f9848481",
+        null
+      ],
+      "after": "27f68e42ced5b242da46c3dc4fe4808e6a9fc681761adbdff310d3d0f9848481"
+    },
+    {
+      "path": "_tools/build_learning_paths.py",
+      "before": [
+        "67047ea39bba75e0f5c8e64e5ab67745019daed678518fd6307f64e53ad49d99",
+        "d0af5074a06ca62f9b5873ebb8867aca70a318c899b40edfe203986457dba3e4",
+        "5a97e96d728ec4e2bc34bc99d8b52adc06b652e0694c0d1210a4a7b566ec5570",
+        null
+      ],
+      "after": "67047ea39bba75e0f5c8e64e5ab67745019daed678518fd6307f64e53ad49d99"
+    },
+    {
+      "path": "_tools/hr_audit.py",
+      "before": [
+        "a2626387645b395408698b6258c8ac0cd0f5694f37b64161cc6801e5e68e214b",
+        null
+      ],
+      "after": "a2626387645b395408698b6258c8ac0cd0f5694f37b64161cc6801e5e68e214b"
+    },
+    {
+      "path": "_tools/release-audit-v1.2.json",
+      "before": [
+        "d9627c8dc68f2569229aab3c18214344a3bc8404c064598efbcc08e116b1fe43",
+        null
+      ],
+      "after": "d9627c8dc68f2569229aab3c18214344a3bc8404c064598efbcc08e116b1fe43"
+    },
+    {
+      "path": "_tools/release-audit-v1.3.json",
+      "before": [
+        "9b2fa68c2cda167b67214547d77d684d05e588ac8a97719c60493fb3e5ef36d8",
+        null
+      ],
+      "after": "9b2fa68c2cda167b67214547d77d684d05e588ac8a97719c60493fb3e5ef36d8"
+    },
+    {
+      "path": "_tools/release-audit-v1.4.1.json",
+      "before": [
+        "b5f1d7baf6a654624af489f365bd1e5aa41d6bac3fee80c5ffd36a7774d8d231",
+        null
+      ],
+      "after": "b5f1d7baf6a654624af489f365bd1e5aa41d6bac3fee80c5ffd36a7774d8d231"
+    },
+    {
+      "path": "_tools/release-audit-v1.4.json",
+      "before": [
+        "945a4fbeee0f8d6d894738d0adfe607057dd2eae9ad9661e7487da3c1d2754b2",
+        null
+      ],
+      "after": "945a4fbeee0f8d6d894738d0adfe607057dd2eae9ad9661e7487da3c1d2754b2"
+    },
+    {
+      "path": "_tools/release-audit-v1.5.json",
+      "before": [
+        "fe43ca78b28ce88fb310b159eb4e798341ee3ec1525c28217c3c37f3084cb9bc",
+        null
+      ],
+      "after": "fe43ca78b28ce88fb310b159eb4e798341ee3ec1525c28217c3c37f3084cb9bc"
+    },
+    {
+      "path": "_tools/release-audit-v1.6.json",
+      "before": [
+        "bee100298fd5268fdb125b26b41a950acead648854459bc0f5617c186ef0436b",
+        null
+      ],
+      "after": "bee100298fd5268fdb125b26b41a950acead648854459bc0f5617c186ef0436b"
+    },
+    {
+      "path": "_tools/release-audit-v1.7.json",
+      "before": [
+        null
+      ],
+      "after": "bee100298fd5268fdb125b26b41a950acead648854459bc0f5617c186ef0436b"
+    },
+    {
+      "path": "_tools/test_consolidation.py",
+      "before": [
+        "717275f121dd2f3368827d1a8df6cb035d5fa56402e96fa7659474b16ebc2a7d",
+        null
+      ],
+      "after": "6dd1279b0b86102634ba8c3df84c593027ba1dddad35a47ddd76e5e56123274a"
+    },
+    {
+      "path": "_tools/test_dashboard_integration.py",
+      "before": [
+        "3db6430caed83b1546fabe6738cbd7cb3b673a69ddbbd9eaac81bca2d872c37b",
+        null
+      ],
+      "after": "3db6430caed83b1546fabe6738cbd7cb3b673a69ddbbd9eaac81bca2d872c37b"
+    },
+    {
+      "path": "_tools/test_discovery.py",
+      "before": [
+        "a76db2f440eb8a7d572aec76c83c22ddebfe34830984337d48cb421b68cffd48",
+        "f8ab8cde745a3bf8f44394ad2c3e307ff338c385515c34f5bbcfb4a72ebb3d54",
+        null
+      ],
+      "after": "a76db2f440eb8a7d572aec76c83c22ddebfe34830984337d48cb421b68cffd48"
+    },
+    {
+      "path": "_tools/test_discovery_dom.cjs",
+      "before": [
+        "457611b9f479a4e1b018bb707136ae6a2f72f54c94bd85273d9a648bdc1cdffa",
+        "e0d5688ae7e1ec059fba52610941872da4d10d69eecc5f152632d01b32a649fc",
+        null
+      ],
+      "after": "457611b9f479a4e1b018bb707136ae6a2f72f54c94bd85273d9a648bdc1cdffa"
+    },
+    {
+      "path": "_tools/test_discovery_js.cjs",
+      "before": [
+        "b8478dff85b6f0b52ef234a96d2377dc6c71ce4a1e2a19ef31298333278d07e7",
+        "f38bceb896e35ae53aaa34258e92d4e5948e9ee419dc984eb759f8c710530d4b",
+        null
+      ],
+      "after": "b8478dff85b6f0b52ef234a96d2377dc6c71ce4a1e2a19ef31298333278d07e7"
+    },
+    {
+      "path": "_tools/test_footer_bible_js.cjs",
+      "before": [
+        "e78dbcbea32fa5a403cc4a5c85109e98ca87c17deb3a29f42f3048c62d07d9ed",
+        null
+      ],
+      "after": "e78dbcbea32fa5a403cc4a5c85109e98ca87c17deb3a29f42f3048c62d07d9ed"
+    },
+    {
+      "path": "_tools/test_hr_audit.py",
+      "before": [
+        "ba81a51cf8961a09198ae1ac9c7fddc70aef77f80df35e514e17ddb5ee421b61",
+        null
+      ],
+      "after": "ba81a51cf8961a09198ae1ac9c7fddc70aef77f80df35e514e17ddb5ee421b61"
+    },
+    {
+      "path": "_tools/test_learning_dashboard.cjs",
+      "before": [
+        "add71b12ccabd616cc046ea2e7e821fa98410cb56a716985da5e08be4de6d1e3",
+        null
+      ],
+      "after": "add71b12ccabd616cc046ea2e7e821fa98410cb56a716985da5e08be4de6d1e3"
+    },
+    {
+      "path": "_tools/test_learning_dashboard_dom.cjs",
+      "before": [
+        "8aea886a671d70fc88477ae2580c6c7e0008745310087903d5129d15efbc124f",
+        null
+      ],
+      "after": "8aea886a671d70fc88477ae2580c6c7e0008745310087903d5129d15efbc124f"
+    },
+    {
+      "path": "_tools/test_learning_paths.py",
+      "before": [
+        "27ec9ff8d95129df4ba87ec8dd6af6615dd181eafa5547fa67d6d8d86186ef16",
+        null
+      ],
+      "after": "27ec9ff8d95129df4ba87ec8dd6af6615dd181eafa5547fa67d6d8d86186ef16"
+    },
+    {
+      "path": "_tools/test_learning_paths_js.cjs",
+      "before": [
+        "9fa284f6991aecebde65921c1ff7bb488701a8c0a7b33d3073afcbcc53ff7b09",
+        null
+      ],
+      "after": "9fa284f6991aecebde65921c1ff7bb488701a8c0a7b33d3073afcbcc53ff7b09"
+    },
+    {
+      "path": "_tools/test_link_states.py",
+      "before": [
+        "ad0e6c8a7c2c624481e5b9b3fcadd3d85c51a5e4b4a1c23c726a7dc45a6b82dc",
+        null
+      ],
+      "after": "ad0e6c8a7c2c624481e5b9b3fcadd3d85c51a5e4b4a1c23c726a7dc45a6b82dc"
+    },
+    {
+      "path": "accessibility/index.html",
+      "before": [
+        "1311d404e6edce399d72f15488d53821d0cb43340439b5297ef41b5ef1ea2011",
+        null
+      ],
+      "after": "1311d404e6edce399d72f15488d53821d0cb43340439b5297ef41b5ef1ea2011"
+    },
+    {
+      "path": "assets/bible094/study.css",
+      "before": [
+        "3c3197fc5f64fc0f3fb609f508ae42b05da9d8c99922b4e2cd25db87bdf68a8d",
+        "ac7b0edc09bb99c73445183476a487824f264c06827247e0d69e51b9fb200753"
+      ],
+      "after": "3c3197fc5f64fc0f3fb609f508ae42b05da9d8c99922b4e2cd25db87bdf68a8d"
+    },
+    {
+      "path": "assets/hr-appearance/theme.js",
+      "before": [
+        "1d1bf1609b1985e0e728458b1c11adf1ec353a1d99e0b68ef14969d4005b36b2",
+        "3f77f006ddaa72f1a231e0caacc6913a72ffb6041be53103cdd23ffee08512c8"
+      ],
+      "after": "1d1bf1609b1985e0e728458b1c11adf1ec353a1d99e0b68ef14969d4005b36b2"
+    },
+    {
+      "path": "assets/hr-discovery/discovery.css",
+      "before": [
+        "3d64f01aa046623d20490867a089b649e60c723a5912a99e95ec50fce7b72855",
+        "aad8128a2c4cc8734183918a6bb9eb3aabe90d44572034e27389c53cf1c70238",
+        "9c4c0b69372d0ffe9b22f90602ad6434013d05a9d69e49fc136bfb1f00b70820",
+        null
+      ],
+      "after": "cf7c02bcb6c624cbcd64e53e61e1afe8cf9fb5befb223a0c51907f1f4244527c"
+    },
+    {
+      "path": "assets/hr-discovery/home-redirect.js",
+      "before": [
+        "7b7fc94eefbd3aab95541806f8309b35539971177b480cccd4319136a0ee7fc5",
+        null
+      ],
+      "after": "7b7fc94eefbd3aab95541806f8309b35539971177b480cccd4319136a0ee7fc5"
+    },
+    {
+      "path": "assets/hr-discovery/reading.js",
+      "before": [
+        "47b2975622cfdddd8724baa7c71563a6d0caa052a25083d311d541a96169b281",
+        null
+      ],
+      "after": "47b2975622cfdddd8724baa7c71563a6d0caa052a25083d311d541a96169b281"
+    },
+    {
+      "path": "assets/hr-discovery/search.js",
+      "before": [
+        "ee3cb4538cccfc856c7598748d2a0ef995286613c4b3fae02e8511c9e96db7fa",
+        "e245090f312251b7f21c433e90a4615420a34a20357db85c1a4f98fbd265a400",
+        "4a5d46153ccc52d1dcb7371b2bef8fd2252bbe81d3edbc00772d334b322bd28f",
+        null
+      ],
+      "after": "ee3cb4538cccfc856c7598748d2a0ef995286613c4b3fae02e8511c9e96db7fa"
+    },
+    {
+      "path": "assets/hr-journey/bible-landing.js",
+      "before": [
+        "79f00f48b1e99d1f8b8d06d56ac03d7d1fa46bb85701bf53b34169bc6a18e88e",
+        null
+      ],
+      "after": "79f00f48b1e99d1f8b8d06d56ac03d7d1fa46bb85701bf53b34169bc6a18e88e"
+    },
+    {
+      "path": "assets/hr-journey/breadcrumb.js",
+      "before": [
+        "317f1a79dd12a68287ca32a0a0e880b5e9ccdf80bdad47607a68481ac20ab540",
+        "183b682add306a8c461be64a20185bb32a3df6066c7c927393a99e9b56a7cae8"
+      ],
+      "after": "317f1a79dd12a68287ca32a0a0e880b5e9ccdf80bdad47607a68481ac20ab540"
+    },
+    {
+      "path": "assets/hr-journey/footer-help.js",
+      "before": [
+        "685c2dc1ca9fe8f16420a1d1a2a7b7b0ea4631d53f9b87014307f13d967bea58",
+        null
+      ],
+      "after": "685c2dc1ca9fe8f16420a1d1a2a7b7b0ea4631d53f9b87014307f13d967bea58"
+    },
+    {
+      "path": "assets/hr-journey/headers.css",
+      "before": [
+        "ecb55d41d05c1eb760423934047e4a7b698ed815365f3265f53ccc1e3192b6bd",
+        "75315e67fa2203d8cb26f64995afe7c924416998ef6357b13e695cf1067d7f9b"
+      ],
+      "after": "ecb55d41d05c1eb760423934047e4a7b698ed815365f3265f53ccc1e3192b6bd"
+    },
+    {
+      "path": "assets/hr-journey/landing.css",
+      "before": [
+        "d7080c261eb423bfa7f1105d679877459ec8ccd78899b14487f962bba760270b",
+        null
+      ],
+      "after": "d7080c261eb423bfa7f1105d679877459ec8ccd78899b14487f962bba760270b"
+    },
+    {
+      "path": "assets/hr-journey/link-states.css",
+      "before": [
+        "aa45d6181c10927f0d8adc2d2b325f8f3da3dc9bd2a5654bd50e19fa857419b6",
+        null
+      ],
+      "after": "aa45d6181c10927f0d8adc2d2b325f8f3da3dc9bd2a5654bd50e19fa857419b6"
+    },
+    {
+      "path": "assets/hr-journey/menu.js",
+      "before": [
+        "c11d0d54e25a923d756f493396214b44a25d3d21e9b7687826522f86ca6aa0ae",
+        "06fa9eeb5aeabb2e9eb04a3d402aae60404070f577960e344abaf2f6bca49697"
+      ],
+      "after": "c11d0d54e25a923d756f493396214b44a25d3d21e9b7687826522f86ca6aa0ae"
+    },
+    {
+      "path": "assets/hr-journey/site.css",
+      "before": [
+        "68ee563f70b92e1d818e249d2056adf7e39510b24ff86dbc2217d501cadc18f8",
+        "0c895b830b19b585c8809d27a3d6e620881800f7a8a5cc64f2204894cd183dd3"
+      ],
+      "after": "68ee563f70b92e1d818e249d2056adf7e39510b24ff86dbc2217d501cadc18f8"
+    },
+    {
+      "path": "assets/hr-journey/standalone.css",
+      "before": [
+        "74381d00ae84c147fb034fe961e83317b41bfb46b53bc0b8ca099c8e27ee4a84",
+        "c6273db97446b6a1d7fc456381ff931d5ee904f2062074b943d47b6b78bb398d"
+      ],
+      "after": "74381d00ae84c147fb034fe961e83317b41bfb46b53bc0b8ca099c8e27ee4a84"
+    },
+    {
+      "path": "assets/hr-learning/catalog.js",
+      "before": [
+        "08c8634bbd2eee7637067b9233693ec676f2406019f16faff59ec46d33d68e69",
+        "6aed47128300bafe0962c9636c20ddd95b5cc3540a9dee2392382bf24e892f85",
+        null
+      ],
+      "after": "08c8634bbd2eee7637067b9233693ec676f2406019f16faff59ec46d33d68e69"
+    },
+    {
+      "path": "assets/hr-learning/dashboard.css",
+      "before": [
+        "98bf4bbbfd5bb062fec2cfc7f9884c1f19591cbca780a971e92097460728c66f",
+        null
+      ],
+      "after": "98bf4bbbfd5bb062fec2cfc7f9884c1f19591cbca780a971e92097460728c66f"
+    },
+    {
+      "path": "assets/hr-learning/dashboard.js",
+      "before": [
+        "943a58db030f3875d6165b5284ab0079f915c46c5404a2a617d4d395dcd0fa67",
+        null
+      ],
+      "after": "943a58db030f3875d6165b5284ab0079f915c46c5404a2a617d4d395dcd0fa67"
+    },
+    {
+      "path": "assets/hr-learning/paths.css",
+      "before": [
+        "4932c9c3c8938077de036ab237abebf0e432a93616108b6962dae0e24815aa91",
+        null
+      ],
+      "after": "4932c9c3c8938077de036ab237abebf0e432a93616108b6962dae0e24815aa91"
+    },
+    {
+      "path": "assets/hr-learning/pathways.js",
+      "before": [
+        "5bc7e5428c174217083abfc3bcd74720379ce49776fddf1cf36886a65c4125a9",
+        null
+      ],
+      "after": "5bc7e5428c174217083abfc3bcd74720379ce49776fddf1cf36886a65c4125a9"
+    },
+    {
+      "path": "assets/trading-v1/workspace.css",
+      "before": [
+        "a7ed9b12fa5da707e3d96ecf8c27418d7824200c17e1a88f1735b6f20af7dc59",
+        "02747bf9555016c06df51c1ac11e3723757a50b8c1a316222054d31c1583e282"
+      ],
+      "after": "a7ed9b12fa5da707e3d96ecf8c27418d7824200c17e1a88f1735b6f20af7dc59"
+    },
+    {
+      "path": "assets/trading-v1/workspace.js",
+      "before": [
+        "a9ae3506fef27504c69671b6b9f44860378fb5649df2127baecdb166f56a5beb",
+        "9d851425740588c7024f34afcc2a736cabbf12c7a75772898cd4f4bd4f5318e6"
+      ],
+      "after": "a9ae3506fef27504c69671b6b9f44860378fb5649df2127baecdb166f56a5beb"
+    },
+    {
+      "path": "explore/index.html",
+      "before": [
+        "90cfd6f7a92aee0e61d20059962f7dca89e310f1d5f65ca6939151d899e941f9",
+        "e4b7ac49622f0bbe67dc54931e61bdcdab7cc1aa5ec2d0f4528bfa8a065c3420",
+        "93b4a782184fe2c213f113c328a7ae02bfedc0d6ebdc9018241009d2a88a3edd",
+        null
+      ],
+      "after": "90cfd6f7a92aee0e61d20059962f7dca89e310f1d5f65ca6939151d899e941f9"
+    },
+    {
+      "path": "index.markdown",
+      "before": [
+        "51b84422b0611015f83e7446c9c5a403aea202b7fbabe42b8cb6741c1ae907c5",
+        "663a8a9c963140b0a7359ac1022da6ac940d4950a98831fb9342729b6ebdb682",
+        "2409472e6f693e8aee405e9070a8ba31873a5883313b014baf91b07d72698433"
+      ],
+      "after": "7b3ef7069095c87537c14a16a2a7c183ae7c4daebca83e2cee3885d5abac2fa6"
+    },
+    {
+      "path": "learning-paths/bible-connections/index.html",
+      "before": [
+        "a1e5ed8d68c47ba6b870ec3ee83cda5a3a522ec25d63fec5ccd5ac3e9ce95bfe",
+        "389090c3b2bce0eab1386f1193fd93579bd1ef24d83dda3f70fc44eb8db90d4d",
+        "d2c563186ed62110d2cfad0646fed0ec3b6b2b8e77e24f2c118b0defe7f6ef99",
+        null
+      ],
+      "after": "a1e5ed8d68c47ba6b870ec3ee83cda5a3a522ec25d63fec5ccd5ac3e9ce95bfe"
+    },
+    {
+      "path": "learning-paths/bible-inductive/index.html",
+      "before": [
+        "3d85fe00965ea90f2d5cdd1bc25dd91a5206a97bf675cf6ba54fc0c73be46286",
+        "5b23a1d1895db10a8b2a5b636e723bea623c415319c509c189f764a469757c0d",
+        "4574ca87c85c9dd81d6505f23b385eb3bd747748565786c735cc47d1cdf4cc79",
+        null
+      ],
+      "after": "3d85fe00965ea90f2d5cdd1bc25dd91a5206a97bf675cf6ba54fc0c73be46286"
+    },
+    {
+      "path": "learning-paths/defensive-analysis/index.html",
+      "before": [
+        "3257f516367e5b101f64c33634410b1e7a5ececba2473028a9d0f005cfb4c7d9",
+        "530f7e3a1f74f595764c6a6ff27c60ed2fa6ce6a14f88e6f886dbe3a81b16328",
+        "cffc670e299e417abf51a36ca23bb25ec6c73a18223499c0686070dd3c07212d",
+        null
+      ],
+      "after": "3257f516367e5b101f64c33634410b1e7a5ececba2473028a9d0f005cfb4c7d9"
+    },
+    {
+      "path": "learning-paths/exam-readiness/index.html",
+      "before": [
+        "a03a20da5a68ad1b78fcd79450dc84b3f8db2b0dab7bcd806182a32b769d6a71",
+        "9df15ac9ad2e17efaed84812d087dfe2f1a094709d9d7f8ae51ff76f63d7ed13",
+        "4960251ff47b3d970cd193893b232c567b5f292a91791baa8dc7893764c16972",
+        null
+      ],
+      "after": "a03a20da5a68ad1b78fcd79450dc84b3f8db2b0dab7bcd806182a32b769d6a71"
+    },
+    {
+      "path": "learning-paths/index.html",
+      "before": [
+        "fc9ce756ea6f6d0f2b80052e65aef0c0d99796ca9dc3b45b73af85a7440d7904",
+        "ca1e5767112cb4f8e47e57ca8db0845e04775292b01a30354ebb78e2df59b726",
+        null
+      ],
+      "after": "fc9ce756ea6f6d0f2b80052e65aef0c0d99796ca9dc3b45b73af85a7440d7904"
+    },
+    {
+      "path": "learning-paths/network-foundations/index.html",
+      "before": [
+        "75c4a189e1e409543cd54abb2960bb7ac6fbd34d2fe29527f6efba60f176f560",
+        "95a8460a8f42e0f8391c0aa7b3cf6ae4b501397593cd1e2fd0837dc0220014a6",
+        "d2a6f020a5a607277cfc41ac625ca4f255d483b66133504e413ff4f1fdb212bd",
+        null
+      ],
+      "after": "75c4a189e1e409543cd54abb2960bb7ac6fbd34d2fe29527f6efba60f176f560"
+    },
+    {
+      "path": "learning-paths/network-troubleshooting/index.html",
+      "before": [
+        "90286d066818a06e011122eb94e427c133c229278d6789c87bcb4466cd4526dc",
+        "2db4922d7d9b02e859327ee0b3c10c8673da11d91062d7f42bb794d116a3d7ab",
+        "b6f332b3b596a83049a2de5f96209607d8b3c745ce5924bdeef8706143059e51",
+        null
+      ],
+      "after": "90286d066818a06e011122eb94e427c133c229278d6789c87bcb4466cd4526dc"
+    },
+    {
+      "path": "learning-paths/security-foundations/index.html",
+      "before": [
+        "b15b54489ce768a47873e6866eae550ee2e6c80f5b1f26eb43b5dd8cedd550d1",
+        "00e301730bea0af5fe5dc08eddc49b945e28732c041ffccea2f75791fbfa7e95",
+        "4fee9d1a265316c860f2af6d22054636347fb030f66192d1eb851a675825528a",
+        null
+      ],
+      "after": "b15b54489ce768a47873e6866eae550ee2e6c80f5b1f26eb43b5dd8cedd550d1"
+    },
+    {
+      "path": "learning-paths/shop-resource-literacy/index.html",
+      "before": [
+        "687735e5495e21851f4ccae8b857927fe50c9b37edeae3a56410d549a7c1dd83",
+        "79d4c7516edec916a933863ea1325bba8ecf3534cb53806823b1e46a2941b8fe",
+        "125aa8f6edc7deb8f1357c31d202e0b06522825981e7f5f5a6e7410e32bb25be",
+        null
+      ],
+      "after": "687735e5495e21851f4ccae8b857927fe50c9b37edeae3a56410d549a7c1dd83"
+    },
+    {
+      "path": "learning-paths/trading-paper-practice/index.html",
+      "before": [
+        "fb8a666bf1cd27acce4051c8dfbe247697097b52bcd272396e34d00461dbbe53",
+        "eb62228312a73b13dfeb5520b7dcec3c85555f189574e026ee565ed6ecb6ba45",
+        "08511bc00f08500f14c43a040a62ec55f092d05e6abcb4c97333d2f04e264811",
+        null
+      ],
+      "after": "fb8a666bf1cd27acce4051c8dfbe247697097b52bcd272396e34d00461dbbe53"
+    },
+    {
+      "path": "learning-paths/wellness-health-literacy/index.html",
+      "before": [
+        "22f941053157fd94c9907308c6b96760130de081e133f7a24965a2e705b8c5b3",
+        "49de8acef8a931eb00042fb8e14d035b6b0ad4de622940405285b993c7da9869",
+        "5a84e1bd13cff7087665517cbf18f15b2f7c109647b899c546c5bceb89c73c73",
+        null
+      ],
+      "after": "22f941053157fd94c9907308c6b96760130de081e133f7a24965a2e705b8c5b3"
+    },
+    {
+      "path": "learning-paths/wellness-movement/index.html",
+      "before": [
+        "8e58d78695180734e71eb40342acfe44e3d1d5169c22989bac49a403304fd172",
+        "825d3f110e034978cc8fcb603fe93f1765b55019a2764bbcaedb56d16340c065",
+        "09460a300e4456f0d2697000922087267a1f662c9061eed21ef639d6c9c4ce2a",
+        null
+      ],
+      "after": "8e58d78695180734e71eb40342acfe44e3d1d5169c22989bac49a403304fd172"
+    },
+    {
+      "path": "my-learning/index.html",
+      "before": [
+        "1972279904c99fbf0d95e99b5ca8d6d88b9eb4d381cec32a82701988410684eb",
+        null
+      ],
+      "after": "1972279904c99fbf0d95e99b5ca8d6d88b9eb4d381cec32a82701988410684eb"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/1.7/subnetting-lab.html",
+      "before": [
+        "6fd90c1ddeef4a608cfaa2b73be8ffa0faceb74605e01031f59d7cdd7934eeec",
+        "815a92191ba06113c1d6c109074b836aaea99290050caf154c5d92215688a976"
+      ],
+      "after": "6fd90c1ddeef4a608cfaa2b73be8ffa0faceb74605e01031f59d7cdd7934eeec"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/1.8/modern-network-lab.html",
+      "before": [
+        "cc69edf71d464f14275c35e5d43ba088f12598d835b21a2bdc4e23168a0b5e7a",
+        "2ac59cf0389fd1f1fd1929ac613ecd8b041f2707c39f8f21b382759ea0bea56f"
+      ],
+      "after": "cc69edf71d464f14275c35e5d43ba088f12598d835b21a2bdc4e23168a0b5e7a"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/2.1/routing-learning-lab.html",
+      "before": [
+        "7bfcf6703775a87239efe821b72df6630b9171be5784e58950bcf7f36f30f6d7",
+        "e5a964fb94ab4c484a625e92019408d1e01ae3f66a881edb4934b8b1a587fe46"
+      ],
+      "after": "7bfcf6703775a87239efe821b72df6630b9171be5784e58950bcf7f36f30f6d7"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/2.2/switching-learning-lab.html",
+      "before": [
+        "64be40f90b6a1793f52b4cf5ca6c5a35604fbc61bda74b0c6b44dd4d720f62e3",
+        "18d524c06144ca35e2ab1522d432afbaa918c2cc96c5bb876c2311cb3ffc84de"
+      ],
+      "after": "64be40f90b6a1793f52b4cf5ca6c5a35604fbc61bda74b0c6b44dd4d720f62e3"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/domain-2/implementation-lab.html",
+      "before": [
+        "baa6db5e7e223fc2a1c15425b7ec292af564980a365fc9429403e2adbc9a8d5b",
+        "392b956dfc4b4c43d8491336a5c52b513614d0c13a3023792ecc6f538f8646d9"
+      ],
+      "after": "baa6db5e7e223fc2a1c15425b7ec292af564980a365fc9429403e2adbc9a8d5b"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/domain-3/operations-lab.html",
+      "before": [
+        "0e01df87456d4e520e81602adfc5ecdc5593580a837763d3a2748ebb153c7365",
+        "098c1767fa3581fb341f39e749394da9b197a3b7e827015502fe730a013219d6"
+      ],
+      "after": "0e01df87456d4e520e81602adfc5ecdc5593580a837763d3a2748ebb153c7365"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/domain-4/security-lab.html",
+      "before": [
+        "07e25ebc4e6c54730a7a7e664ee611d30eb922cb5aa9841dde5e07cbbdd0b7ee",
+        "100c0f7829092914ed0d57d754ad0c19ebefafd901c46515f2694d68cd777d45"
+      ],
+      "after": "07e25ebc4e6c54730a7a7e664ee611d30eb922cb5aa9841dde5e07cbbdd0b7ee"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/domain-5/diagnostic-practice.html",
+      "before": [
+        "c5278abc93cca9016580481784d5d855f7dded91de9c4ba0e0204b4e8d28638c",
+        "eea0f481faa3c3c86a0afbc477e17abf1e7000685df9400e595246d26eeda886"
+      ],
+      "after": "c5278abc93cca9016580481784d5d855f7dded91de9c4ba0e0204b4e8d28638c"
+    },
+    {
+      "path": "network-portfolio/network-plus/labs/domain-5/troubleshooting-lab.html",
+      "before": [
+        "c755b3bffd858a5f3b72412ec017034e0ad37b8285117b53ab61bc33fc0e9a1a",
+        "4f373d5bf36cc40b092d3b18cb249046c912c53fc7ace8e17112300fb5959884"
+      ],
+      "after": "c755b3bffd858a5f3b72412ec017034e0ad37b8285117b53ab61bc33fc0e9a1a"
+    },
+    {
+      "path": "privacy/index.markdown",
+      "before": [
+        "cb13667c2c72a4e7f8b13ca785bff17d632d4887171dc414f7a3e5487ead3798",
+        "3cef58dad67962d5e7cf3b2f7b1b61712dc1565235256e9e0370e91668836446",
+        "1b87d90ac12a0b2e19b0e7163f2625163159226780b0945d97370b1f570fc6eb",
+        "f50851ba2a3129a07b205412ab60841baef22785c5a475bb057dc649167509f3"
+      ],
+      "after": "cb13667c2c72a4e7f8b13ca785bff17d632d4887171dc414f7a3e5487ead3798"
+    },
+    {
+      "path": "release-notes/CHANGELOG.md",
+      "before": [
+        "5d68674c02b187b8f313f5e279b99deec24e4f91ce3d373a8d3a58a1808d833d",
+        "bdccce6e7823d72b59ca875866d42876c27df0c3cb21714f71d27dd60f45e8a3",
+        "dadd1c4e49dd64c759aff3616164b005a38d514bc80c5f132defbedaa597b486",
+        "32f48b7b0066dde1fcfa86b65813c8a852e1399d15dd97eab8b0626019918582",
+        "af3d1f62954912af5a646adfe6cc4dd57dcedfc731fbccbe571bd6c266880b53",
+        "2f49734281b70c4bca999fa924b4697294bf9600270e80c9e63ab4ff7865238c",
+        "0c634a2925cc8378d5ae1fe7c6795dcbd287e97258ff0b15db4f80438dcb7970"
+      ],
+      "after": "2d4ea5ca95709d73fd238b387aee65f8b077a5304829ff4e81502632b8db2f07"
+    },
+    {
+      "path": "shop/index.markdown",
+      "before": [
+        "456e4a64ec66cfc93bc7fb3bc347fac78438f4fbf2452a31408cbd2933199c8c"
+      ],
+      "after": "bbf7c7dcd5ff2b38d8d932358c133d4253e8580492fa3540d78f2c9df5c26f25"
+    },
+    {
+      "path": "site-help/index.html",
+      "before": [
+        "cc54951a6b34e08a62875403efa03767e5a06a9fd0672d5ec6fb7b95c1672e1b",
+        "150ec62eea1def91588bac710f663d118141d196c60d21d7b9ce15c78cec0424",
+        "c9cf2887d756fc8793044675068a6924ab3c9355b773300c01ee6897512c750f",
+        "cc5c73ee5d0a9a0473e2258a47b64aae575c195da336bdb7f9837fb83c41df0d",
+        "0ea0f1b3a62bb104155b5e8e9d0edae97e4f94440fde12ddbe5fdb9c02d4119b",
+        null
+      ],
+      "after": "cc54951a6b34e08a62875403efa03767e5a06a9fd0672d5ec6fb7b95c1672e1b"
+    },
+    {
+      "path": "start-here/index.html",
+      "before": [
+        "6234af42a0d91fdb7b4e173ecc10032812991cf9e905ba532d25ed62f42369c5",
+        "713e339ea2b9dfe53acc3415b963291b6687f8c028d33b063c43a1e1a7f98d4a",
+        "4d13060d8bafb0176b62954a7d8b6e6d4b1f11a7e0d3ca07bd542541f5a2fa29",
+        null
+      ],
+      "after": "6234af42a0d91fdb7b4e173ecc10032812991cf9e905ba532d25ed62f42369c5"
+    }
+  ]
+}

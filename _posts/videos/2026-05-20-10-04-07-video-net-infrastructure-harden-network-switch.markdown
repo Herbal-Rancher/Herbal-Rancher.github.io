@@ -5,7 +5,7 @@ lab_title: "Harden a Switch"
 
 lesson: "03.0"
 lesson_id: "10.04.07"
-sort_order: "100407"	
+sort_order: "100407" 
 
 categories: [portfolio, videos]
 

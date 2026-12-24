@@ -32,6 +32,6 @@
   update()
  }
  window.hrAppearance={set,get:()=>preference,mount};
- window.addEventListener('storage',e=>{if(e.key===key&&(e.newValue==='light'||e.newValue==='dark')){preference=e.newValue;update()}});
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null){preference=e.newValue==='dark'?'dark':'light';update()}});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

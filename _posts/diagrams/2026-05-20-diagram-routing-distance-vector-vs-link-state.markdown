@@ -29,7 +29,6 @@ status: complete
 diagram_topic: "Distance vector vs link state routing protocols, network topology, convergence"
 diagram_reason: "I wanted to understand the differences between distance vector and link state routing protocols and how they affect network performance."
 
-status: complete
 
 image: "/assets/images/study-diagrams/distance-vector-vs-link-state-diagram-chatgpt-rendered-image.png"
 image_alt: "Study diagram comparing distance vector and link state routing protocols."

@@ -1,0 +1,35 @@
+---
+layout: page
+title: Help & Resources
+permalink: /site-help/
+hr_journey: home
+hr_header_description: Find your journey, manage your preferences and understand your data.
+---
+<div class="hr-help hr-reader">
+  <section>
+    <h2>Find Your Journey</h2>
+    <p><a href="{{ '/' | relative_url }}#journeys">Choose Your Journey</a> · <a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a> · <a href="{{ '/' | relative_url }}#search">Search Public Resources</a></p>
+    <div class="hr-help-links">
+      {% for journey in site.data.hr_navigation %}
+      <a class="hr-nav-link" data-hr-nav-family="{{ journey.family | escape }}" href="{{ journey.url | relative_url }}">{{ journey.label | escape }}</a>
+      {% endfor %}
+      <a href="{{ '/test-readiness-lab/' | relative_url }}">Test Readiness Lab</a>
+    </div>
+    <p>For Bible and Trading, open Help &amp; Resources in the journey page’s footer to find its guide and downloads. Other individual tools retain context-specific instructions alongside their controls.</p>
+  </section>
+  <section>
+    <h2>Appearance &amp; Navigation</h2>
+    <p>Open Appearance &amp; Settings in the site footer to choose Light or Dark. The browser remembers your preference when storage is available. Use the clickable breadcrumbs to return to the site or journey home. On a narrow screen, open Menu to navigate. <a href="{{ '/accessibility/' | relative_url }}">Accessibility &amp; Appearance</a> provides additional reading preferences and keyboard guidance.</p>
+  </section>
+  <section>
+    <h2>Your Data &amp; Downloads</h2>
+    <p><a href="{{ '/my-learning/' | relative_url }}">My Learning</a> is an optional dashboard for favorites, a resume point, personal goals and explicitly saved guided-path checkmarks. Recent visits are separately optional. Export or delete only dashboard records in <a href="{{ '/my-learning/' | relative_url }}#ml-data">My Learning Data &amp; Privacy</a>.</p>
+    <p>Some learning tools keep progress in this browser; My Health and Nutrition require you to opt in before storing records. Each tool has its own storage and download controls. Export a backup where offered before clearing browser data or changing devices. Browser storage and downloaded files are not necessarily encrypted.</p>
+    <p><a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Safety</a> · <a href="{{ '/intellectual-property/' | relative_url }}">Intellectual Property</a></p>
+  </section>
+  <section id="release">
+    <h2>Platform v{{ site.hr_platform_version | default: '1.4' | escape }}</h2>
+    <p>My Learning Dashboard: optional browser-local favorites, resume point, personal goals, explicitly saved path checkmarks and separately opted-in recent resource history. The unified homepage, journey landing pages, guided paths and consolidated footer remain available. Individual journey tools retain their own release versions.</p>
+    <p>{% if site.email %}<a href="mailto:{{ site.email | escape }}">Report a Website Issue</a>{% endif %}</p>
+  </section>
+</div>

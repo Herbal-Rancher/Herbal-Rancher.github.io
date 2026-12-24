@@ -13,19 +13,26 @@
     <link rel="stylesheet" href="{{ '/assets/css/hr-signature.css' | relative_url }}?v=1.0">
     {% include hr-appearance.html %}
     {% include hr-journey-headers.html %}
-    <script defer src="{{ '/assets/hr-journey/breadcrumb.js' | relative_url }}?v=1.1"></script>
-    <link rel="stylesheet" href="{{ '/assets/hr-journey/site.css' | relative_url }}?v=1.1">
+    <script defer src="{{ '/assets/hr-journey/breadcrumb.js' | relative_url }}?v={{ site.hr_platform_version | default: "1.4" }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/hr-journey/site.css' | relative_url }}?v={{ site.hr_platform_version | default: "1.4" }}">
+    <link rel="stylesheet" href="{{ '/assets/hr-discovery/discovery.css' | relative_url }}?v={{ site.hr_platform_version | default: "1.4" }}">
+    <link rel="stylesheet" href="{{ '/assets/hr-learning/paths.css' | relative_url }}?v={{ site.hr_platform_version | default: "1.4" }}">
+    <link rel="stylesheet" href="{{ '/assets/hr-journey/landing.css' | relative_url }}?v={{ site.hr_platform_version }}">
+    <link rel="stylesheet" href="{{ '/assets/hr-learning/dashboard.css' | relative_url }}?v={{ site.hr_platform_version }}">
+    <link rel="stylesheet" href="{{ '/assets/hr-journey/link-states.css' | relative_url }}?v={{ site.hr_platform_version }}">
+    <script defer src="{{ '/assets/hr-learning/catalog.js' | relative_url }}?v={{ site.hr_platform_version }}"></script>
+    <script defer src="{{ '/assets/hr-learning/dashboard.js' | relative_url }}?v={{ site.hr_platform_version }}"></script>
   </head>
   {%- endcapture -%}
   {{ hr_head | replace: '</head>', hr_css }}
-  <body class="hr-theme-{{ hr_base | escape }}" data-hr-family="{{ hr_family | escape }}">
+  <body class="hr-theme-{{ hr_base | escape }}" data-hr-family="{{ hr_family | escape }}" data-hr-learning-route="{{ page.url | escape }}" data-hr-learning-base="{{ site.baseurl | escape }}">
     <a class="hr-skip-link" href="#hr-main">Skip to content</a>
     {% include header.html %}
-    <main class="page-content" id="hr-main" aria-label="Content">
+    <main class="page-content" id="hr-main" tabindex="-1" aria-label="Content">
       <div class="wrapper hr-content-wrap">
-        {% include hr-breadcrumb.html %}
+        <div class="hr-ml-page-context">{% include hr-breadcrumb.html %}{% include hr-my-learning-actions.html %}</div>
         {{ content }}
-        {% include hr-site-settings.html %}
+        {% include hr-guided-learning-link.html %}
         <p class="hr-back-to-top"><a href="#hr-site-top">Back to Top ↑</a></p>
       </div>
     </main>

@@ -1,81 +1,23 @@
 ---
-permalink: /404.html
 layout: page
+title: Page Not Found
+permalink: /404.html
+hr_journey: home
+hr_header_description: Find your way back to a Herbal Rancher journey.
 ---
-
-<style type="text/css" media="screen">
-    .container {
-        margin: 10px auto;
-        max-width: 600px;
-        text-align: center;
-    }
-
-    h1 {
-        margin: 30px 0;
-        font-size: 4em;
-        line-height: 1;
-        letter-spacing: -1px;
-    }
-</style>
-
-<div class="container">
-    <h1>404</h1>
-
-    <p><strong>Page not found :(</strong></p>
-    <p>The requested page could not be found.</p>
+<div class="hr-help hr-reader">
+  <section>
+    <h2>Choose Your Destination</h2>
+    <p>The page may have moved or the address may be incorrect. Choose a journey below.</p>
+    <div class="hr-help-links">
+      {% for journey in site.data.hr_navigation %}
+      <a class="hr-nav-link" data-hr-nav-family="{{ journey.family | escape }}" href="{{ journey.url | relative_url }}">{{ journey.label | escape }}</a>
+      {% endfor %}
+      <a href="{{ '/' | relative_url }}#search">Search All Resources</a>
+      <a href="{{ '/' | relative_url }}#journeys">Choose Your Journey</a>
+      <a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a>
+      <a href="{{ '/test-readiness-lab/' | relative_url }}">Test Readiness Lab</a>
+      <a href="{{ '/site-help/' | relative_url }}">Help &amp; Resources</a>
+    </div>
+  </section>
 </div>
-<hr>
-<hr>
-<hr>
-
-<h2>🔗 Navigation</h2>
-
-<ul>
-    <li><a href="/">Home</a></li>
-
-    <li>
-        <a href="/network-portfolio/">Network+ Portfolio</a>
-
-        <ul>
-            <li>
-                <a href="/network-portfolio/formative-modules/">
-                    Formative Modules
-                </a>
-            </li>
-
-            <li>
-                <a href="/network-portfolio/labs/">
-                    Lab Walkthroughs
-                </a>
-            </li>
-
-            <li>
-                <a href="/network-portfolio/videos/">
-                    Video Walkthroughs
-                </a>
-            </li>
-
-            <li>
-                <a href="/network-portfolio/study-diagrams/">
-                    Study Diagrams
-                </a>
-            </li>
-
-            <li>
-                <a href="/about/">
-                    About the Portfolio
-                </a>
-            </li>
-        </ul>
-    </li>
-
-    <li>
-        <a href="/bible-study/">
-            Bible Study
-        </a>
-    </li>
-</ul>
-
-<hr>
-<hr>
-<hr>

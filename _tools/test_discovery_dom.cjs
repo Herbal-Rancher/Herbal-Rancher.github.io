@@ -1,0 +1,38 @@
+/* Lightweight DOM-event fixture. This tests script wiring, not real layout/browser/AT. */
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const source=n=>fs.readFileSync(require("node:path").join(__dirname,"../assets/hr-discovery",n),"utf8");
+const el=(props={})=>Object.assign({hidden:false,value:"",textContent:"",events:{},addEventListener(e,fn){this.events[e]=fn},fire(e,arg={target:this}){this.events[e]?.(arg)},focus(){this.focused=true},querySelector(){return null},querySelectorAll(){return []}},props);
+const input=el({value:""}),family=el(),type=el(),controls=el({hidden:true}),status=el({hidden:true}),empty=el({hidden:true}),clear=el();
+const entry=(title,fam,keys)=>el({dataset:{hrFamily:fam,hrKeywords:keys,hrType:fam==="network"?"Lab":"Scripture Study"},querySelector(sel){return sel==="a"?{textContent:title,getAttribute(){return "/"+fam+"/"}}:null}});
+const vlan=entry("VLAN Lab","network","switching"),genesis=entry("Genesis Study","bible","creation");
+const group=(fam,title,entry,open)=>{const count=el();return el({dataset:{hrResourceGroup:fam},open,count,querySelector(s){return s==="summary"?{firstElementChild:{textContent:title}}:count},querySelectorAll(){return [entry]}})};
+const g1=group("network","Network+",vlan,false),g2=group("bible","Bible Study",genesis,false),directory=el({querySelectorAll(){return [g1,g2]}});
+const jumps=[el({dataset:{hrJump:"network"}}),el({dataset:{hrJump:"bible"}})];
+const nodes={"hr-directory":directory,"hr-resource-query":input,"hr-resource-family":family,"hr-resource-type":type,"hr-search-filter":controls,"hr-search-status":status,"hr-search-clear":clear,"hr-search-empty":empty};
+const doc={readyState:"complete",getElementById(id){return nodes[id]},querySelectorAll(){return jumps}};
+const root={document:doc,location:{hash:"#q=VLAN",pathname:"/explore/",search:""},history:{replaceState(){root.cleared=true}},setTimeout(fn){fn();return 1},clearTimeout(){}};
+vm.runInNewContext(source("search.js"),{window:root});
+assert.equal(input.value,"VLAN");assert.ok(root.cleared);assert.ok(!vlan.hidden&&genesis.hidden&&g1.open&&g2.hidden);
+assert.equal(status.textContent,"1 of 2 resources match your search.");
+clear.fire("click");assert.ok(!vlan.hidden&&!genesis.hidden&&!g1.open&&!g2.open&&input.focused);
+family.value="bible";family.fire("change");assert.ok(vlan.hidden&&!genesis.hidden&&g2.open);
+type.value="Lab";type.fire("change");assert.ok(vlan.hidden&&genesis.hidden);
+family.value="";family.fire("change");assert.ok(!vlan.hidden&&genesis.hidden);
+clear.fire("click");assert.equal(type.value,"");assert.ok(!vlan.hidden&&!genesis.hidden);
+input.value="missing";input.fire("input");assert.ok(empty.hidden===false&&g1.hidden&&g2.hidden);
+assert.ok(!controls.hidden&&!status.hidden);
+
+const readInputs=[el({name:"size",value:"standard",type:"radio"}),el({name:"size",value:"large",type:"radio"}),el({name:"contrast",value:"high",type:"radio"})];
+const reset=el(),announcement=el();
+const form=el({hidden:true,querySelectorAll(){return readInputs},querySelector(){return reset}});
+const storage=new Map([["hr-site-reading-v1",JSON.stringify({size:"large"})],["hr-site-appearance-v1","dark"],["other-journey","unchanged"]]);
+const html={dataset:{}};
+const prefsDoc={readyState:"complete",documentElement:html,getElementById(id){return id==="hr-reading-options"?form:id==="hr-reading-status"?announcement:null},querySelectorAll(){return []}};
+const win={document:prefsDoc,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},addEventListener(){}};
+vm.runInNewContext(source("reading.js"),{window:win});
+assert.equal(html.dataset.hrReadSize,"large");assert.ok(readInputs[1].checked&&!form.hidden);
+form.fire("change",{target:readInputs[2]});assert.equal(html.dataset.hrReadContrast,"high");assert.equal(JSON.parse(storage.get("hr-site-reading-v1")).contrast,"high");
+reset.fire("click");assert.equal(html.dataset.hrReadSize,"standard");assert.equal(html.dataset.hrReadContrast,"standard");assert.ok(!storage.has("hr-site-reading-v1"));
+assert.equal(storage.get("hr-site-appearance-v1"),"dark");assert.equal(storage.get("other-journey"),"unchanged");
+assert.equal(announcement.textContent,"Reading Preferences Reset.");
+console.log("Search and preference DOM-event fixtures passed");

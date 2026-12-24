@@ -1,0 +1,83 @@
+/* v1.6 — shared link states. Load after the platform styles.
+   Text links, filled actions and navigation use separate foreground/background pairs.
+   Visited styling is native CSS; no history is read, stored or transmitted. */
+body{--hr-visited:#59376e;--hr-link-hover:#32182e;--hr-focus-ring:#14578d;--hr-state-surface:#fff;}
+html[data-hr-theme=dark] body{--hr-visited:#e8c9ff;--hr-link-hover:#fff0fb;--hr-focus-ring:#9ce3ff;--hr-state-surface:#221b28}
+html[data-hr-read-contrast=high] body{--hr-visited:#48136e;--hr-link-hover:#002868;--hr-focus-ring:#002868;--hr-state-surface:#fff}
+html[data-hr-theme=dark][data-hr-read-contrast=high] body{--hr-visited:#efd5ff;--hr-link-hover:#fff;--hr-focus-ring:#ffe681;--hr-state-surface:#000}
+/* Some legacy practice workspaces deliberately have light surfaces in dark mode. */
+html[data-hr-theme=dark] :is(#hr-practice,#hr-lab,.sf-security,#wellness-studio,.w,.w-nav,body.hr-standalone section){--hr-visited:#59376e;--hr-link-hover:#20314a;--hr-focus-ring:#14578d;--hr-state-surface:#fff}
+@media screen{
+  /* Plain links: override the upstream theme's generic hover color without recoloring filled actions. */
+  body a[href]:not(:where(.hr-nav-link,.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.prep-button,.hr-secondary,.tj-btn,.hr-skip-link,.hr-study-nav a,.hr-review-actions a,.hr-launch-nav a,.w a,.w-nav a,.prep-nav a,#blc a,.hr-bible-footer a,#tj a,.hr-trading-footer a)){
+    color:var(--hr-link,#732b4c);text-underline-offset:.18em;
+  }
+  body a[href]:not(:where(.hr-nav-link,.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.prep-button,.hr-secondary,.tj-btn,.hr-skip-link,.hr-study-nav a,.hr-review-actions a,.hr-launch-nav a,.w a,.w-nav a,.prep-nav a,#blc a,.hr-bible-footer a,#tj a,.hr-trading-footer a)):visited{color:var(--hr-visited)}
+  body a[href]:not(:where(.hr-nav-link,.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.prep-button,.hr-secondary,.tj-btn,.hr-skip-link,.hr-study-nav a,.hr-review-actions a,.hr-launch-nav a,.w a,.w-nav a,.prep-nav a,#blc a,.hr-bible-footer a,#tj a,.hr-trading-footer a)):is(:hover,:focus-visible,:active){
+    color:var(--hr-link-hover);text-decoration:underline;text-decoration-thickness:2px;
+  }
+  /* Bible and Trading plain links retain their native light/dark surface palettes. */
+  :is(#blc,.hr-bible-footer,#tj,.hr-trading-footer) a[href]:not(:where(.hr-launch-nav a,.hr-launch-action,.tj-btn,.hr-action)){
+    color:var(--tj-accent,var(--bl-dark-link,#58238d));text-decoration:underline;text-underline-offset:.18em;
+  }
+  :is(#blc,.hr-bible-footer,#tj,.hr-trading-footer) a[href]:not(:where(.hr-launch-nav a,.hr-launch-action,.tj-btn,.hr-action)):visited{color:var(--hr-visited)}
+  html[data-hr-theme=dark] :is(#blc,.hr-bible-footer,#tj,.hr-trading-footer) a[href]:not(:where(.hr-launch-nav a,.hr-launch-action,.tj-btn,.hr-action)):visited{color:var(--hr-visited)}
+  :is(#blc,.hr-bible-footer,#tj,.hr-trading-footer) a[href]:not(:where(.hr-launch-nav a,.hr-launch-action,.tj-btn,.hr-action)):is(:hover,:focus-visible,:active){text-decoration-thickness:2px;color:var(--hr-link-hover)}
+  html[data-hr-theme=dark] :is(#blc,.hr-bible-footer,#tj,.hr-trading-footer) a[href]:not(:where(.hr-launch-nav a,.hr-launch-action,.tj-btn,.hr-action)):is(:hover,:focus-visible,:active){color:var(--hr-link-hover)}
+  /* Solid buttons: the foreground and background always change together; guard
+     against old component and high-contrast selectors that set only one color. */
+  body a[href]:is(.hr-action:not(.hr-action-secondary),.hr-home-action,.hr-launch-action,.hf-button,.hr-study-nav a,.hr-launch-nav a[aria-current=page]){
+    --hr-action-fill:var(--hr-card-action,var(--hr-tone,#782446));--hr-action-ink:#fff;
+    color:var(--hr-action-ink)!important;background:var(--hr-action-fill)!important;border-color:var(--hr-action-fill)!important;
+  }
+  body a.hf-button[href].hf-button{--hr-action-fill:#782446}
+  body .hr-study-nav a[href][href]{--hr-action-fill:#21518a}
+  body a[href]:is(.hr-action:not(.hr-action-secondary),.hr-home-action,.hr-launch-action,.hf-button,.hr-study-nav a,.hr-launch-nav a[aria-current=page]):is(:hover,:focus-visible,:active){
+    background:#35233d!important;border-color:#35233d!important;color:#fff!important;text-decoration:underline!important;filter:none;
+  }
+  body a[href]:is(.hr-action:not(.hr-action-secondary),.hr-home-action,.hr-launch-action,.hf-button,.hr-study-nav a,.hr-launch-nav a[aria-current=page]):active{background:#21152b!important;border-color:#21152b!important}
+  /* Outlined/button-style links: explicit readable colors for each state. */
+  body a[href]:is(.hr-action-secondary,.prep-button,.hr-secondary,.hr-review-actions a,.hr-launch-nav a:not([aria-current=page]),.tj-btn,.prep-nav a){
+    color:var(--hr-tone,#782446)!important;background:#fff!important;border-color:var(--hr-tone,#782446)!important;
+    text-decoration:none;
+  }
+  body a[href]:is(.hr-action-secondary,.prep-button,.hr-secondary,.hr-review-actions a,.hr-launch-nav a:not([aria-current=page]),.tj-btn,.prep-nav a):is(:hover,:focus-visible,:active){
+    color:var(--hr-tone,#782446)!important;background:var(--hr-tone-light,#f8e9ef)!important;border-color:var(--hr-tone,#782446)!important;text-decoration:underline!important;
+  }
+  html[data-hr-theme=dark] body a[href]:is(.hr-action-secondary,.prep-button,.hr-launch-nav a:not([aria-current=page]),.tj-btn):not(:where(.w a,.w-nav a,#hr-practice a,#hr-lab a,.sf-security a)){
+    color:var(--hr-bright,#f0e5f3)!important;background:#32293c!important;border-color:#a997b4!important;
+  }
+  html[data-hr-theme=dark] body a[href]:is(.hr-action-secondary,.prep-button,.hr-launch-nav a:not([aria-current=page]),.tj-btn):not(:where(.w a,.w-nav a,#hr-practice a,#hr-lab a,.sf-security a)):is(:hover,:focus-visible,:active){
+    color:#fff!important;background:#443650!important;border-color:#d6c4df!important;text-decoration:underline!important;
+  }
+  /* Main menu stays category-colored, including visited links. */
+  body .hr-nav-link[href]:is(:link,:visited){color:var(--hr-nav-ink,var(--hr-text))}
+  body .hr-nav-link[href]:is(:hover,:focus-visible,:active,.hr-nav-active){color:var(--hr-nav-ink,var(--hr-text));background:var(--hr-nav-tint,var(--hr-surface));text-decoration:underline;text-decoration-thickness:2px}
+  html[data-hr-theme=dark] body .hr-nav-link[href]:is(:link,:visited){color:var(--hr-nav-bright,var(--hr-text))}
+  html[data-hr-theme=dark] body .hr-nav-link[href]:is(:hover,:focus-visible,:active,.hr-nav-active){color:var(--hr-nav-bright,var(--hr-text));background:var(--hr-nav-dark-tint,var(--hr-surface));text-decoration:underline}
+  /* Native wellness buttons remain in their wine palette instead of inheriting
+     the dark page's link foreground on a light native control. */
+  body :is(.w,.w-nav) a[href]:is(:link,:visited){color:#782446;background:#fff}
+  body :is(.w,.w-nav) a[href]:is(:hover,:focus-visible,:active){color:#54112d;background:#f9ebf0;text-decoration:underline}
+  body :is(.w,.w-nav) a[href]:is(.w-primary,[aria-current]){color:#fff;background:#782446}
+  body :is(.w,.w-nav) a[href]:is(.w-primary,[aria-current]):is(:hover,:focus-visible,:active){color:#fff;background:#601537}
+  body a[href]:focus-visible{outline:3px solid var(--hr-focus-ring);outline-offset:3px}
+  body a.hr-skip-link[href]{color:#fff;background:#3e2353}
+  /* High contrast applies a matched pair, rather than recoloring only the text. */
+  html[data-hr-read-contrast=high] body a[href]:is(.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.hr-nav-link,.prep-button,.hr-secondary,.hr-review-actions a,.hr-study-nav a,.hr-launch-nav a,.tj-btn,.prep-nav a) {
+    color:#002868!important;background:#fff!important;border-color:#002868!important;
+  }
+  html[data-hr-read-contrast=high] body a[href]:is(.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.hr-nav-link,.prep-button,.hr-secondary,.hr-review-actions a,.hr-study-nav a,.hr-launch-nav a,.tj-btn,.prep-nav a):is(:hover,:focus-visible,:active){
+    color:#fff!important;background:#002868!important;text-decoration:underline!important;
+  }
+  html[data-hr-theme=dark][data-hr-read-contrast=high] body a[href]:is(.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.hr-nav-link,.prep-button,.hr-secondary,.hr-review-actions a,.hr-study-nav a,.hr-launch-nav a,.tj-btn,.prep-nav a){
+    color:#ffe681!important;background:#000!important;border-color:#ffe681!important;
+  }
+  html[data-hr-theme=dark][data-hr-read-contrast=high] body a[href]:is(.hr-action,.hr-home-action,.hr-launch-action,.hf-button,.hr-nav-link,.prep-button,.hr-secondary,.hr-review-actions a,.hr-study-nav a,.hr-launch-nav a,.tj-btn,.prep-nav a):is(:hover,:focus-visible,:active){
+    color:#000!important;background:#ffe681!important;text-decoration:underline!important;
+  }
+}
+@media (forced-colors:active){
+  body a[href]:focus-visible{outline:3px solid Highlight!important}
+  body a[href]:is(:hover,:focus-visible,:active){text-decoration:underline!important}
+}

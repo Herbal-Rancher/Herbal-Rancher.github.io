@@ -1,0 +1,19 @@
+<section class="hr-cycle hr-reader" aria-labelledby="hr-cycle-title">
+  {% if page.url == '/' %}
+  <h2 id="hr-cycle-title">How the Site Works</h2>
+  <p>Choose a journey below or find a specific resource with Search. Follow a guided learning path for structure, and use the optional My Learning dashboard to save favorites, set goals and return to where you left off.</p>
+  <p>Each guided path follows the Herbal Rancher Learning Cycle:</p>
+  {% else %}
+  <h2 id="hr-cycle-title">Learning with Purpose</h2>
+  <p>Build understanding through the Herbal Rancher Learning Cycle: disciplined practice, thoughtful reflection and continuous improvement.</p>
+  {% endif %}
+  <ol class="hr-cycle-steps">
+    <li><strong>Explore</strong><span>Choose a topic and ask a question.</span></li>
+    <li><strong>Learn</strong><span>Develop an understanding of the concept.</span></li>
+    <li><strong>Practice</strong><span>Apply what you learn in a useful activity.</span></li>
+    <li><strong>Evaluate</strong><span>Assess understanding and identify gaps.</span></li>
+    <li><strong>Reflect</strong><span>Consider what worked and what needs attention.</span></li>
+    <li><strong>Improve</strong><span>Review, refine and return to the next challenge.</span></li>
+  </ol>
+  {% unless page.url == '/learning-paths/' or page.url == '/' %}<p class="hr-discover-actions"><a class="hr-action" href="{{ '/learning-paths/' | relative_url }}">Choose a Guided Learning Path</a> <a class="hr-action hr-action-secondary" href="{{ '/about/' | relative_url }}">About the Learning Approach</a></p>{% endunless %}
+</section>

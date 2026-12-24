@@ -1,0 +1,90 @@
+---
+layout: page
+title: My Learning Dashboard
+permalink: /my-learning/
+hr_journey: home
+hr_header_title: My Learning
+hr_header_label: Lifelong Learning
+hr_header_description: Continue where you left off, organize your resources and reflect on your learning.
+search_exclude: true
+---
+<div class="hr-reader hr-my-learning" data-hr-dashboard>
+  <section class="hr-ml-welcome" data-ml-disabled>
+    <h2>Your Learning, Your Choice</h2>
+    <p>My Learning is optional. Enable it to save favorites, a resume point, learning goals and selected guided-path checkmarks in this browser. Automatic recently visited resources are off unless you separately enable them.</p>
+    <p>There is no account, cloud sync or learning score. Data is not encrypted; avoid entering personal, health, financial or other sensitive information.</p>
+    <button class="hr-action" type="button" data-ml-action="enable" disabled>Enable My Learning</button>
+    <a class="hr-action hr-action-secondary" href="{{ '/learning-paths/' | relative_url }}">Browse Guided Paths</a>
+    <noscript><p>JavaScript is required for the optional local dashboard. All public learning paths and resources remain available.</p></noscript>
+  </section>
+  <p class="hr-ml-status" data-ml-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <div data-ml-enabled hidden>
+    <div class="hr-ml-overview" aria-label="Your Learning Overview">
+      <a href="#ml-favorites"><strong data-ml-count="favorites">0</strong><span>Favorite Resources</span></a>
+      <a href="#ml-goals"><strong data-ml-count="goals">0</strong><span>Active Goals</span></a>
+      <a href="#ml-progress"><strong data-ml-count="steps">0</strong><span>Saved Activity Checkmarks</span></a>
+    </div>
+    <section class="hr-ml-panel hr-ml-continue" aria-labelledby="ml-continue-title">
+      <h2 id="ml-continue-title" tabindex="-1">Continue Learning</h2>
+      <div data-ml-resume></div>
+      <div class="hr-ml-actions"><a class="hr-action hr-action-secondary" href="{{ '/learning-paths/' | relative_url }}">Explore Learning Paths</a><a class="hr-action hr-action-secondary" href="{{ '/' | relative_url }}#search">Find a Resource</a></div>
+    </section>
+    <div class="hr-ml-two">
+      <section class="hr-ml-panel" id="ml-goals" aria-labelledby="ml-goals-title">
+        <h2 id="ml-goals-title" tabindex="-1">Personal Learning Goals</h2>
+        <p class="hr-ml-muted">Track goals you choose, at your own pace.</p>
+        <form id="ml-goal-form" autocomplete="off">
+          <input type="hidden" id="ml-goal-id">
+          <label for="ml-goal-title">Learning Goal</label>
+          <input id="ml-goal-title" maxlength="120" placeholder="e.g., Explain subnetting" required>
+          <div class="hr-ml-fields">
+            <div><label for="ml-goal-family">Journey</label><select id="ml-goal-family" required></select></div>
+            <div><label for="ml-goal-status">Status</label><select id="ml-goal-status"><option value="planned">Planned</option><option value="in-progress">In Progress</option><option value="completed">Completed</option></select></div>
+          </div>
+          <div class="hr-ml-actions"><button class="hr-action" type="submit" id="ml-goal-submit">Add Goal</button><button class="hr-action hr-action-secondary" type="button" data-ml-action="cancel-goal" hidden>Cancel Edit</button></div>
+        </form>
+        <div data-ml-goals class="hr-ml-list"></div>
+      </section>
+      <section class="hr-ml-panel" id="ml-favorites" aria-labelledby="ml-favorites-title">
+        <h2 id="ml-favorites-title" tabindex="-1">Favorite Resources</h2>
+        <p class="hr-ml-muted">Save any public resource from the directory, or use the save button on supported pages.</p>
+        <form id="ml-favorite-form">
+          <label for="ml-resource-query">Find a Resource</label>
+          <input type="search" id="ml-resource-query" maxlength="120" placeholder="Search topics and titles" autocomplete="off">
+          <label for="ml-resource-family">Journey</label>
+          <select id="ml-resource-family"><option value="">All Journeys</option></select>
+          <label for="ml-resource-picker">Choose a Resource</label>
+          <select id="ml-resource-picker" required></select>
+          <p class="hr-ml-muted" id="ml-resource-match" role="status" aria-live="polite"></p>
+          <div class="hr-ml-actions"><button class="hr-action" type="submit">Add Favorite</button><button class="hr-action hr-action-secondary" type="button" data-ml-action="picker-resume">Set Resume Point</button></div>
+        </form>
+        <div data-ml-favorites class="hr-ml-list"></div>
+      </section>
+    </div>
+    <section class="hr-ml-panel" id="ml-progress" aria-labelledby="ml-progress-title">
+      <h2 id="ml-progress-title" tabindex="-1">Guided Learning Progress</h2>
+      <p class="hr-ml-muted">Saved activity checkmarks are snapshots you explicitly choose to save on individual guided paths. They are not test scores, mastery ratings or assessments of your faith, health or investment outcomes.</p>
+      <div data-ml-progress class="hr-ml-list"></div>
+      <a href="{{ '/learning-paths/' | relative_url }}">Choose a Guided Learning Path</a>
+    </section>
+    <section class="hr-ml-panel" id="ml-recent" aria-labelledby="ml-recent-title">
+      <h2 id="ml-recent-title" tabindex="-1">Recently Visited Resources</h2>
+      <p data-ml-history-message></p>
+      <div data-ml-recent class="hr-ml-list"></div>
+      <button type="button" class="hr-action hr-action-secondary" data-ml-action="clear-history">Clear Recent Resources</button>
+    </section>
+  </div>
+  <section class="hr-ml-panel" id="ml-data" aria-labelledby="ml-data-title">
+    <h2 id="ml-data-title">My Learning Data &amp; Privacy</h2>
+    <p data-ml-storage-message>My Learning starts disabled. No dashboard records are saved until you enable it.</p>
+    <label class="hr-ml-check"><input type="checkbox" data-ml-history disabled> Remember Recently Visited Public Resource Pages</label>
+    <p class="hr-ml-muted">If enabled, only the most recent 20 supported public page identifiers and visit times are saved. Turning it off clears the recent list. Public page history may reveal your learning interests on a shared device. Search terms, URL fragments, app records, grades and private notes are not recorded. Standalone pages that do not use the common site layout are not automatically tracked.</p>
+    <div class="hr-ml-actions">
+      <button type="button" class="hr-action hr-action-secondary" data-ml-action="export-json" disabled>Download JSON</button>
+      <button type="button" class="hr-action hr-action-secondary" data-ml-action="export-csv" disabled>Download CSV</button>
+      <button type="button" class="hr-action hr-action-secondary hr-ml-danger" data-ml-action="delete-all" disabled>Delete My Learning Data &amp; Disable</button>
+    </div>
+    <p class="hr-ml-muted">Downloads stay on your device. The CSV is spreadsheet-compatible. Deletion affects only My Learning data, not your other journey records, theme, browser history or tab checkmarks.</p>
+    <a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Safety</a>
+  </section>
+</div>

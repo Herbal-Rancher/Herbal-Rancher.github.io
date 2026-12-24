@@ -1,0 +1,605 @@
+# Herbal Rancher v1.4 public pathway content. Maintain this file and regenerate pages.
+- id: network-foundations
+  family: network
+  title: Network+ — Networking Foundations
+  level: Foundations
+  summary: Move from network models and addressing to applied practice.
+  outcome: Explain how traffic moves between hosts and calculate a sample subnet with reasoning.
+  prerequisites: No certification required. Basic computer familiarity is helpful.
+  artifact: A network diagram and a worked subnet calculation.
+  steps:
+  - stage: Explore
+    title: Choose a Networking Question
+    activity: Open the Study Center. Choose one networking concept you want to understand, such as IP addressing,
+      switching or routing.
+    evidence: Write the concept as a question you can answer in your own words.
+    resource_label: Network+ Study Center
+    resource_url: /network-portfolio/network-plus/
+  - stage: Learn
+    title: Follow a Packet
+    activity: Review the OSI and default gateway diagram. Draw two hosts, a switch and a router. Label the Layer
+      2 and Layer 3 information.
+    evidence: Explain when a host sends traffic to its default gateway.
+    resource_label: Default Gateway & OSI Model Diagram
+    resource_url: /network-portfolio/study-diagrams/default-gateway-osi-model/
+  - stage: Practice
+    title: Work a Subnetting Exercise
+    activity: Open the Interactive Learning Lab. Choose a subnetting exercise; derive the mask, network, host range
+      and broadcast before checking.
+    evidence: Record your calculation and the reason the address belongs to its subnet.
+    resource_label: Interactive Learning Lab
+    resource_url: /network-portfolio/network-plus/exercises/
+  - stage: Evaluate
+    title: Test Your Understanding
+    activity: Use the Practice Center for a short networking question set. Review explanations rather than just
+      recording answers.
+    evidence: Identify one correctly understood concept and one concept to revisit.
+    resource_label: Network+ Practice Center
+    resource_url: /network-portfolio/network-plus/practice/
+  - stage: Reflect
+    title: Review Your Reasoning
+    activity: Compare available performance results or your notes with the objective review. Describe one mistake
+      in your own words.
+    evidence: Write the misconception and the corrected reasoning.
+    resource_label: Network+ Performance Dashboard
+    resource_url: /network-portfolio/network-plus/performance/
+  - stage: Improve
+    title: Apply the Corrected Concept
+    activity: Try a different address or question from the objective review. Explain each step without relying on
+      the original solution.
+    evidence: Produce a second worked example and a topic for next time.
+    resource_label: Network+ Objective Review
+    resource_url: /network-portfolio/network-plus/review/
+  next_id: network-troubleshooting
+  notice: ''
+  keywords: N10-009 OSI TCP IP CIDR subnetting mask default gateway VLAN networking
+- id: network-troubleshooting
+  family: network
+  title: Network+ — Practical Troubleshooting
+  level: Applied
+  summary: Practice a structured diagnostic workflow and justify your choice of next test.
+  outcome: Describe an issue, identify plausible causes, interpret evidence and document a tested resolution.
+  prerequisites: Networking Foundations or equivalent basic networking knowledge.
+  artifact: A troubleshooting case record with observations, reasoning and verification.
+  steps:
+  - stage: Explore
+    title: Identify the Problem
+    activity: Read the troubleshooting flowchart. Choose a fictional host that cannot reach a remote service; write
+      observed symptoms without assuming the cause.
+    evidence: State the symptom and what is known versus unknown.
+    resource_label: Network Troubleshooting Flowchart
+    resource_url: /network-portfolio/study-diagrams/network-troubleshooting-flowchart/
+  - stage: Learn
+    title: Review Diagnostic Layers
+    activity: Review the troubleshooting checklist and map physical, data link, network and application clues to
+      likely areas to investigate.
+    evidence: List two plausible causes and the evidence needed to distinguish them.
+    resource_label: Network Troubleshooting Checklist
+    resource_url: /network-portfolio/network-troubleshooting-checklist/
+  - stage: Practice
+    title: Practice in a Learning Lab
+    activity: Open an available interactive network lab and work through a troubleshooting scenario or switching
+      exercise in the training environment.
+    evidence: Record your proposed cause, one diagnostic observation and the result.
+    resource_label: Interactive Learning Lab
+    resource_url: /network-portfolio/network-plus/exercises/
+  - stage: Evaluate
+    title: Challenge Your Theory
+    activity: Use a connectivity troubleshooting walkthrough. Pause before the explanation and predict which observation
+      would support or weaken your theory.
+    evidence: Explain why the chosen test is more informative than simply guessing.
+    resource_label: Connectivity Troubleshooting Walkthrough
+    resource_url: /network-portfolio/videos/network-connectivity-troubleshooting/
+  - stage: Reflect
+    title: Conduct a Mini After-Action Review
+    activity: Use the incident investigation example as a format. Write what happened, what you tested, what changed
+      and how you checked it.
+    evidence: Identify one assumption that slowed you down and one useful action.
+    resource_label: Network Incident Investigation Example
+    resource_url: /network-portfolio/formative-modules/lesson-4-0/milestone-network-incident-investigation/
+  - stage: Improve
+    title: Retest with a Different Scenario
+    activity: Return to the readiness or practice questions and select a different troubleshooting topic. Verify
+      the explanation before closing the case.
+    evidence: Document how the corrected approach transfers to the new scenario.
+    resource_label: Network+ Practice Center
+    resource_url: /network-portfolio/network-plus/practice/
+  next_id: exam-readiness
+  notice: ''
+  keywords: troubleshooting diagnostics cabling connectivity DHCP DNS VLAN packet tracer after action review
+- id: security-foundations
+  family: security
+  title: Security+ — Security Foundations
+  level: Foundations
+  summary: Develop a vocabulary for threats, controls and defensive reasoning using currently available resources.
+  outcome: Distinguish a threat, vulnerability and control, and justify a defensive control in a fictional scenario.
+  prerequisites: Basic computing knowledge; networking foundations are helpful.
+  artifact: A short threat-control comparison with a practice-question review.
+  steps:
+  - stage: Explore
+    title: Orient to Cybersecurity
+    activity: Browse the Security+ Portfolio. Choose a topic such as identity, network defense or incident response.
+    evidence: Write a learning question and why the topic matters to defenders.
+    resource_label: Security+ Portfolio
+    resource_url: /security-portfolio/
+  - stage: Learn
+    title: Understand Controls
+    activity: Use available Security Core prep explanations. Identify an example of a preventive, detective or corrective
+      control.
+    evidence: Describe the difference between a vulnerability, threat and control in your own words.
+    resource_label: Security Core Exam Prep
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Practice
+    title: Apply Defensive Reasoning
+    activity: 'Use a fictional scenario: repeated failed login attempts appear for a test account. List benign and
+      concerning explanations; identify what evidence would distinguish them.'
+    evidence: Write one hypothesis, one uncertainty and one defensive evidence source.
+    resource_label: Security Core Practice Workspace
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Evaluate
+    title: Review Practice Explanations
+    activity: Work through available practice questions in the Security Core tool. For each missed answer, identify
+      the principle the question assessed.
+    evidence: Explain one answer without relying on its answer choices.
+    resource_label: Security Core Exam Prep
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Reflect
+    title: Recognize the Knowledge Gap
+    activity: Return to the portfolio and compare your notes with topics still in development. Do not confuse availability
+      with exam coverage.
+    evidence: List one topic you can explain and one topic needing a reliable reference.
+    resource_label: Security+ Certification Study Center (Check Availability)
+    resource_url: /security-portfolio/security-plus/
+  - stage: Improve
+    title: Choose the Next Defensive Topic
+    activity: Select a new learning focus and repeat the six steps. Check the exam version and scope in the actual
+      study center when its curriculum becomes available.
+    evidence: Record the next learning question; do not treat this pathway as complete exam coverage.
+    resource_label: Security+ Portfolio
+    resource_url: /security-portfolio/
+  next_id: defensive-analysis
+  notice: The supplied Security+ certification center and some projects are planned resources. This guided path
+    uses the available Security Core preparation and original learning activities; it is not a comprehensive certification
+    syllabus.
+  keywords: security+ cybersecurity threat vulnerability controls identity security core cyber defense
+- id: defensive-analysis
+  family: security
+  title: Cybersecurity — Defensive Incident Reasoning
+  level: Applied
+  summary: Practice evidence-based defensive thinking without operating on real systems.
+  outcome: Separate observations from hypotheses and describe an appropriate evidence-based response in a fictional
+    case.
+  prerequisites: Security Foundations or equivalent; use only a fictional or authorized training scenario.
+  artifact: A concise fictional incident analysis with uncertainties and lessons learned.
+  steps:
+  - stage: Explore
+    title: Define the Case
+    activity: 'Create a fictional case: a help desk receives a report of unexpected account lockouts. Record the
+      reported observation, scope and what is unknown.'
+    evidence: Write the initial problem statement without naming a culprit.
+    resource_label: Security+ Portfolio
+    resource_url: /security-portfolio/
+  - stage: Learn
+    title: Study Defensive Evidence
+    activity: Review available Security Core materials. Distinguish authentication events, device observations and
+      user reports, noting that one clue alone may be inconclusive.
+    evidence: List two evidence categories and what each could help clarify.
+    resource_label: Security Core Exam Prep
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Practice
+    title: Build a Timeline
+    activity: 'On paper, invent three harmless example events for the fictional case: a report, a failed sign-in
+      and a support check. Organize them chronologically.'
+    evidence: Label fact, assumption and unanswered question separately.
+    resource_label: Security Core Practice Workspace
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Evaluate
+    title: Evaluate the Hypotheses
+    activity: Consider two explanations for the case. Explain what additional authorized evidence would support
+      each, and which conclusion is premature.
+    evidence: Provide a reasoned assessment with an explicit confidence limitation.
+    resource_label: Security Core Exam Prep
+    resource_url: /security-portfolio/sf-1041-security-exam-prep/
+  - stage: Reflect
+    title: Write an After-Action Review
+    activity: Record what clarified the case and what you would document for a responsible team. Keep the scenario
+      fictional and avoid credentials or real personal records.
+    evidence: Draft a short handoff summary with an unresolved question.
+    resource_label: Cybersecurity Projects & Security Operations (Check Availability)
+    resource_url: /security-portfolio/cybersecurity-projects/
+  - stage: Improve
+    title: Repeat with a New Case
+    activity: Repeat the reasoning process with another fictional report, such as an application alert. Focus on
+      evidence quality and explain the remaining uncertainty.
+    evidence: Compare the new assessment with your first case.
+    resource_label: Security+ Portfolio
+    resource_url: /security-portfolio/
+  next_id: exam-readiness
+  notice: Use this as a defensive reasoning activity, not an incident response procedure for a real organization.
+    Some portfolio modules are still planned.
+  keywords: SOC cybersecurity incident response evidence logs timeline defensive analysis analytical reasoning
+- id: exam-readiness
+  family: career
+  title: Certification & Civil Service Exam Readiness
+  level: Applied
+  summary: Turn practice results into a focused study-and-retest plan.
+  outcome: Identify knowledge gaps, review the relevant concepts and retest under conditions appropriate to your
+    chosen exam.
+  prerequisites: Choose one exam and use its current official scope or objectives; existing site tools are independent.
+  artifact: A personal remediation list and a comparison of practice attempts.
+  steps:
+  - stage: Explore
+    title: Choose Your Exam
+    activity: Open the Test Readiness Lab. Identify the exam you are preparing for and the study tool that corresponds
+      to it. Confirm scope and version independently.
+    evidence: Name the target exam, scope and study material you intend to use.
+    resource_label: Test Readiness Lab
+    resource_url: /test-readiness-lab/
+  - stage: Learn
+    title: Select a Review Domain
+    activity: For the Networks Core example, open Targeted Review. Choose a domain that matches your goal; for other
+      exams use their own objective review.
+    evidence: Write a specific objective rather than a vague goal such as study more.
+    resource_label: SF 1041 Networks Core Targeted Review (Example)
+    resource_url: /network-portfolio/sf-1041-network-exam-prep/review/
+  - stage: Practice
+    title: Take a Baseline Practice Set
+    activity: Use your selected readiness tool. Attempt a practice set before looking at explanations; use the available
+      timing mode appropriate to your goal.
+    evidence: Record only the results you choose to retain privately.
+    resource_label: Test Readiness Lab
+    resource_url: /test-readiness-lab/
+  - stage: Evaluate
+    title: Analyze Missed Concepts
+    activity: 'Review each missed or uncertain answer. Categorize the reason: knowledge gap, question interpretation
+      or reasoning mistake.'
+    evidence: List two concepts to remediate and why each caused difficulty.
+    resource_label: Test Readiness Lab
+    resource_url: /test-readiness-lab/
+  - stage: Reflect
+    title: Create a Remediation Plan
+    activity: For the Network+ example, use Objective Review to revisit the concepts. Write an explanation and one
+      example for each gap.
+    evidence: Draft a short review plan and a way to tell whether it worked.
+    resource_label: Network+ Objective Review (Example)
+    resource_url: /network-portfolio/network-plus/review/
+  - stage: Improve
+    title: Retest and Compare
+    activity: Try a fresh practice set in the relevant tool and compare understanding, not just score. Continue
+      studying any persistent gaps.
+    evidence: Document what improved and what remains uncertain; a practice result is not a guarantee of passing.
+    resource_label: Test Readiness Lab
+    resource_url: /test-readiness-lab/
+  next_id: network-foundations
+  notice: ''
+  keywords: exam test readiness CompTIA civil service SF 1041 certification objective targeted review retest
+- id: bible-inductive
+  family: bible
+  title: Bible Study — Observe, Interpret & Apply
+  level: Foundations
+  summary: Work through a selected Scripture passage using a careful inductive study approach.
+  outcome: Distinguish observations of the text from interpretations and an appropriate personal application.
+  prerequisites: A Bible translation you can read comfortably and a short passage of your choice.
+  artifact: A private observation, interpretation and application worksheet.
+  steps:
+  - stage: Explore
+    title: Choose a Passage
+    activity: Open the Scripture Library and select a book, chapter and passage. Read the surrounding verses before
+      settling on a learning question.
+    evidence: Record the passage reference and one question about the text.
+    resource_label: Bible Study Center
+    resource_url: /bible-study/
+  - stage: Learn
+    title: Learn the Inductive Method
+    activity: Read the study-method approach. Distinguish what the text says, what it may mean in context, and how
+      you might respond.
+    evidence: Write one example of observation, interpretation and application using your selected passage.
+    resource_label: 'Study Methods: Observation, Interpretation & Application'
+    resource_url: /bible-study/study-methods/my-study-approach/
+  - stage: Practice
+    title: Observe in Context
+    activity: In Personal Study, read slowly. Use marking or written notes to identify repeated words, people, actions
+      and connections. Keep interpretation separate.
+    evidence: Record three observations grounded directly in the passage.
+    resource_label: Bible Study Center — Personal Study
+    resource_url: /bible-study/
+  - stage: Evaluate
+    title: Evaluate Your Interpretation
+    activity: Review the surrounding chapter and compare your interpretation with the actual words. Use Inductive
+      Study Practice when available to test the method.
+    evidence: Describe one interpretation supported by evidence and one uncertainty requiring more study.
+    resource_label: Bible Study Center — Inductive Study Practice
+    resource_url: /bible-study/
+  - stage: Reflect
+    title: Reflect and Respond
+    activity: In your own private notes, consider what you learned and a thoughtful application. You may reflect
+      prayerfully; you are not required to disclose your response.
+    evidence: Write a personal reflection if you choose; completing a step does not measure spiritual maturity.
+    resource_label: Bible Study Center
+    resource_url: /bible-study/
+  - stage: Improve
+    title: Revisit or Continue
+    activity: Read the passage again later or choose a related passage. Compare what you notice with your first
+      observations.
+    evidence: Identify one new insight or a question for your next study.
+    resource_label: Genesis Observation Study (Example)
+    resource_url: /bible-study/genesis/observation/genesis-1/
+  next_id: bible-connections
+  notice: ''
+  keywords: Bible Scripture inductive observation interpretation application verse Genesis John personal study
+- id: bible-connections
+  family: bible
+  title: Bible Study — Scripture Connections & Reflection
+  level: Applied
+  summary: Explore related passages and practice reflective reading without forcing connections.
+  outcome: Explain a textual connection between two passages while respecting each passage’s context.
+  prerequisites: A selected passage; the inductive study method is a helpful starting point.
+  artifact: A private comparison of two passages and a reflection question.
+  steps:
+  - stage: Explore
+    title: Choose a Theme
+    activity: Begin with a passage and identify a theme from its actual words, such as creation, prayer or forgiveness.
+    evidence: Record the passage, theme and why it appears meaningful in context.
+    resource_label: Bible Study Center
+    resource_url: /bible-study/
+  - stage: Learn
+    title: Examine the Context
+    activity: Read the original passage in its chapter. Explore a model of thematic study, such as the Genesis divine-speech
+      study.
+    evidence: Distinguish a direct textual connection from a possible thematic similarity.
+    resource_label: 'Genesis: Divine Speech & the Word of God'
+    resource_url: /bible-study/genesis/divine-speech/
+  - stage: Practice
+    title: Compare Related Passages
+    activity: Use Scripture Connections to find a related passage, or choose one manually. Read both in context
+      and note common language or ideas.
+    evidence: Write one similarity and one important difference between the two passages.
+    resource_label: Bible Study Center — Scripture Connections
+    resource_url: /bible-study/
+  - stage: Evaluate
+    title: Test the Connection
+    activity: Compare the wording, context and purpose of both passages. Ask whether the link is explicit, thematic
+      or uncertain.
+    evidence: Label the relationship and explain the reason for your classification.
+    resource_label: Bible Study Center — Scripture Connections
+    resource_url: /bible-study/
+  - stage: Reflect
+    title: Practice Quiet Reflection
+    activity: Use the available Lectio Divina or Visio Divina study section if you wish. Spend time reflecting on
+      the passage without being pressured to produce a result.
+    evidence: Keep a private question, prayer or observation only if you choose. No completion score measures spiritual
+      growth.
+    resource_label: Bible Study Center — Reflective Study
+    resource_url: /bible-study/
+  - stage: Improve
+    title: Continue Thoughtfully
+    activity: Return to the passage or explore a related book. Note how context changed your understanding, and
+      identify a question for later study.
+    evidence: Record one insight and one question to explore next.
+    resource_label: John Book Study (Example)
+    resource_url: /bible-study/john/
+  next_id: bible-inductive
+  notice: This introductory pathway uses existing study tools; dedicated topical wounds, spiritual direction, and
+    Greek/Hebrew search curricula remain future Bible journey development.
+  keywords: Bible cross reference Scripture connections Lectio Divina Visio Divina prayer reflection silence theme
+- id: trading-paper-practice
+  family: trading
+  title: Trading — Research, Simulate & Review
+  level: Foundations
+  summary: Learn a structured research and paper-practice workflow before evaluating a simulated decision.
+  outcome: Explain the difference between a research observation, a simulated plan and an after-action review.
+  prerequisites: Use fictional or historical examples and the paper-practice workspace; do not connect real accounts.
+  artifact: A simulated research worksheet and after-action review.
+  steps:
+  - stage: Explore
+    title: Understand the Learning Workflow
+    activity: Read the Learning Roadmap. Choose a fictional practice case and identify the concepts you need to
+      understand.
+    evidence: Write a research question without making any real-money decision.
+    resource_label: Trading Learning Roadmap
+    resource_url: /trading/roadmap/
+  - stage: Learn
+    title: Study Research and Uncertainty
+    activity: Read the Market Research & Risk Guide. Distinguish market and sector context, company information,
+      chart observations and uncertainties.
+    evidence: Describe one example of each research category and a limitation.
+    resource_label: Market Research & Risk Guide
+    resource_url: /trading/research-guide/
+  - stage: Practice
+    title: Practice a Simulated Scenario
+    activity: Open the Trading Workspace. Use the simulator or planning tools with fictional or paper-practice data
+      to explore order mechanics and scenario outcomes.
+    evidence: Record the assumptions and hypothetical inputs privately; this is not an actual order.
+    resource_label: Trading Workspace (Paper Practice)
+    resource_url: /trading/
+  - stage: Evaluate
+    title: Review the Simulated Outcome
+    activity: Compare the simulated result with the assumptions. Distinguish what the model shows from what it cannot
+      predict about real markets.
+    evidence: Explain one source of uncertainty and one way the practice result differed from expectations.
+    resource_label: Trading Workspace
+    resource_url: /trading/
+  - stage: Reflect
+    title: Write a Learning Review
+    activity: Use the Lessons Learned page and the workspace journal if desired. Focus on how research and reasoning
+      informed your simulated decision.
+    evidence: Document one useful observation and one process mistake without evaluating success by profit alone.
+    resource_label: Trading Lessons Learned
+    resource_url: /trading/lessons/
+  - stage: Improve
+    title: Repeat the Research Cycle
+    activity: Choose another fictional practice case and repeat. Use the vocabulary resource when a term is unfamiliar.
+    evidence: Describe how your research process changed and one term you can explain better.
+    resource_label: Trade-cyclopedia
+    resource_url: /trading/vocabulary/
+  next_id: ''
+  notice: Educational simulation only. No trades, brokerage accounts, product recommendations, price predictions
+    or personalized investment guidance.
+  keywords: trading paper trade simulator research chart fundamentals liquidity journal risk after action review
+- id: wellness-health-literacy
+  family: wellness
+  title: Wellness — Health & Nutrition Literacy
+  level: Foundations
+  summary: Learn how to organize health and nutrition information without interpreting it as a diagnosis.
+  outcome: Explain what information a health record or nutrition label contains and identify questions for a qualified
+    professional.
+  prerequisites: Use fictional sample data or public educational examples; never enter sensitive records in shared
+    devices.
+  artifact: A sample information worksheet and a question list for informed discussion.
+  steps:
+  - stage: Explore
+    title: Choose a Learning Question
+    activity: Open Wellness and select an educational topic, such as reading a nutrition label or organizing a lab
+      report.
+    evidence: Write one question about what the information means, not a self-diagnosis.
+    resource_label: Wellness
+    resource_url: /wellness/
+  - stage: Learn
+    title: Explore Information Sources
+    activity: Review Health Education. Distinguish general education, product label information and personalized
+      medical guidance.
+    evidence: List two types of information and where you would verify each.
+    resource_label: Health Education
+    resource_url: /wellness/education/
+  - stage: Practice
+    title: Practice Reading a Label
+    activity: Open Nutrition Center. Use a fictional food label or a public example to observe serving information
+      and nutrients. Do not set a restrictive intake target.
+    evidence: Describe the serving information and two label entries in plain language.
+    resource_label: Nutrition Center
+    resource_url: /wellness/nutrition/
+  - stage: Evaluate
+    title: Check Information Quality
+    activity: Open My Health and review the fields used to record information. Use sample values only. Identify
+      the date, units, reference information and source as distinct fields.
+    evidence: Explain why the original units and source matter; do not diagnose or interpret a personal result.
+    resource_label: My Health
+    resource_url: /wellness/health/
+  - stage: Reflect
+    title: Reflect on Questions
+    activity: Write questions you would ask a qualified clinician or registered dietitian about information you
+      do not understand. Keep private data offline.
+    evidence: Record two questions, and note one assumption you want to avoid.
+    resource_label: Health Education
+    resource_url: /wellness/education/
+  - stage: Improve
+    title: Revisit with a New Example
+    activity: Choose a second fictional label or sample record. Check whether you can explain its fields clearly
+      without drawing conclusions beyond the information provided.
+    evidence: Compare your examples and document a remaining question.
+    resource_label: Nutrition Center
+    resource_url: /wellness/nutrition/
+  next_id: wellness-movement
+  notice: Health education only; this pathway does not assess symptoms, prescribe diets, recommend treatment or
+    interpret individual lab results.
+  keywords: health education nutrition label biomarkers data literacy lab report serving units health records
+- id: wellness-movement
+  family: wellness
+  title: Wellness — Movement & Fitness Literacy
+  level: Foundations
+  summary: Explore exercise vocabulary, workout instructions and the Fitness Studio without a performance target.
+  outcome: Identify movement instructions, available modifications and how to navigate the existing fitness resources.
+  prerequisites: Browse at your own pace. Adapt or skip activities according to your needs and any professional
+    guidance.
+  artifact: A private learning note about a movement description and the studio controls.
+  steps:
+  - stage: Explore
+    title: Explore the Fitness Resources
+    activity: Open the Fitness Studio and browse available routines, movement descriptions and setup options without
+      starting a workout.
+    evidence: Identify one movement or feature you want to understand.
+    resource_label: Fitness Studio
+    resource_url: /wellness/fitness/
+  - stage: Learn
+    title: Learn the Movement Language
+    activity: Review Health Education and studio movement descriptions. Identify terms related to movement type,
+      instructions and recovery.
+    evidence: Explain one movement term using the resource’s wording and your own understanding.
+    resource_label: Health Education
+    resource_url: /wellness/education/
+  - stage: Practice
+    title: Practice Navigating the Studio
+    activity: Explore the studio controls, available floor or rebounder descriptions and instructions. Observing
+      the demonstration is a valid activity; movement is optional.
+    evidence: Explain how you would choose, pause or leave an activity in the available interface.
+    resource_label: Fitness Studio
+    resource_url: /wellness/fitness/
+  - stage: Evaluate
+    title: Evaluate the Instructions
+    activity: Review a workout description. Identify what is clear, what modifications are described and any questions
+      you would ask before attempting it.
+    evidence: Record one clear instruction and one question about suitability or accessibility.
+    resource_label: Fitness Studio
+    resource_url: /wellness/fitness/
+  - stage: Reflect
+    title: Reflect on Accessibility
+    activity: Note which presentation features make the resource easier to understand, such as readable text, captions
+      when available, or a slower pace.
+    evidence: Write an accessibility preference or a suggestion; no exercise target is required.
+    resource_label: Accessibility & Appearance
+    resource_url: /accessibility/
+  - stage: Improve
+    title: Explore Another Resource
+    activity: Browse another movement resource or the Wellness home page. Compare the instructional format and identify
+      a topic to learn about next.
+    evidence: Describe one new concept or accessibility preference.
+    resource_label: Wellness
+    resource_url: /wellness/
+  next_id: wellness-health-literacy
+  notice: This is an education and interface-orientation pathway, not an individualized exercise or nutrition plan.
+    The checkmarks represent completed learning activities, not physical fitness.
+  keywords: fitness movement exercise literacy workout controls floor rebounder accessibility
+- id: shop-resource-literacy
+  family: shop
+  title: Shop — Thoughtful Resource Evaluation
+  level: Foundations
+  summary: Learn to evaluate the usefulness, provenance and limitations of educational resources.
+  outcome: Distinguish evidence, personal experience, commercial disclosure and a resource still in development.
+  prerequisites: No purchase, account or product review is required.
+  artifact: A neutral evaluation worksheet for a public educational resource.
+  steps:
+  - stage: Explore
+    title: Choose a Resource Category
+    activity: Browse the Shop’s developing collection categories. Choose an educational resource type you would
+      like to evaluate, such as a worksheet or learning journal.
+    evidence: Write the learning need the resource would serve.
+    resource_label: Herbal Rancher Shop
+    resource_url: /shop/
+  - stage: Learn
+    title: Understand Review Principles
+    activity: Read the stated review principles and intellectual property notice. Distinguish personal experience,
+      independent evidence and disclosed commercial relationships.
+    evidence: Explain why these are different types of information.
+    resource_label: Intellectual Property
+    resource_url: /intellectual-property/
+  - stage: Practice
+    title: Review a Public Example
+    activity: Use Explore & Search to select an existing public educational resource, not a product for purchase.
+      Read its purpose and format.
+    evidence: Describe the resource’s intended audience and what it actually provides.
+    resource_label: Explore & Search
+    resource_url: /explore/
+  - stage: Evaluate
+    title: Evaluate Usefulness and Limits
+    activity: Check whether the resource meets its stated purpose, is accessible and clearly states its limitations.
+      Do not assume a catalog concept is an available product.
+    evidence: Record two supported strengths or limitations and an unanswered question.
+    resource_label: Herbal Rancher Shop — Review Principles
+    resource_url: /shop/
+  - stage: Reflect
+    title: Reflect on Transparency
+    activity: Compare your evaluation with the Shop review principles. Note what evidence or disclosure would make
+      your review more reliable.
+    evidence: Write a neutral observation without endorsing a product or inventing personal experience.
+    resource_label: Herbal Rancher Shop
+    resource_url: /shop/
+  - stage: Improve
+    title: Refine Your Evaluation
+    activity: Select another existing public learning resource. Apply the same criteria and compare your two observations.
+    evidence: Prepare a short evaluation that separates verifiable facts from opinions.
+    resource_label: Explore & Search
+    resource_url: /explore/
+  next_id: ''
+  notice: The Shop in the supplied baseline is a catalog foundation, not an active storefront. No checkout or affiliate
+    service is added.
+  keywords: shop catalog product evaluation review evidence disclosure educational resources intellectual property

@@ -43,7 +43,6 @@ tools:
 
 permalink: /network-portfolio/videos/09-03-09-video-security-dhcp-spoofing-on-path-attack/
 
-status: complete
 
 video_id: "i2IW8NC0ufo"
 video_url: "https://youtu.be/i2IW8NC0ufo"

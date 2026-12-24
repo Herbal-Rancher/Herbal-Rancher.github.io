@@ -6,5 +6,5 @@
 {%- when 'fitness','nutrition' -%}{%- assign nav_family = 'wellness' -%}
 {%- endcase -%}
 {% for journey in site.data.hr_navigation %}
-<a class="hr-nav-link{% if journey.family == nav_family %} hr-nav-active{% endif %}" data-hr-nav-family="{{ journey.family }}" href="{{ journey.url | relative_url }}"{% if page.url == journey.url %} aria-current="page"{% elsif journey.family == nav_family and journey.family != 'home' %} aria-current="location"{% endif %}>{{ journey.label | escape }}</a>
+<a class="hr-nav-link{% if page.url == journey.url or journey.family == nav_family and journey.family != 'home' %} hr-nav-active{% endif %}" data-hr-nav-family="{{ journey.family }}" href="{{ journey.url | relative_url }}"{% if page.url == journey.url %} aria-current="page"{% elsif journey.family == nav_family and journey.family != 'home' %} aria-current="location"{% endif %}>{{ journey.label | escape }}</a>
 {% endfor %}

@@ -1,14 +1,1 @@
-{% unless page.url == '/bible-study/' or page.url == '/bible-study/index.html' or page.url == '/trading/' or page.url == '/trading/index.html' %}
-<div class="hr-site-settings">
-  <details>
-    <summary>Appearance &amp; Settings</summary>
-    <div data-hr-theme-controls></div>
-    <p>Choose Light or Dark. Your preference stays in this browser across Herbal Rancher pages.</p>
-  </details>
-  <details>
-    <summary>Privacy &amp; Resources</summary>
-    <p>Herbal Rancher is an independent educational portfolio. Learning tools that save progress use browser-local storage as described in their individual help sections. Download your progress where offered before clearing browser data. External resources and embedded media are subject to their own terms and privacy policies.</p>
-    <p><a href="{{ '/about/' | relative_url }}">About the Portfolio &amp; Learning Approach</a></p>
-  </details>
-</div>
-{% endunless %}
+{% comment %}Site-wide controls now live in footer.html. Retained for compatibility with older layouts.{% endcomment %}

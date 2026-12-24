@@ -1,0 +1,37 @@
+---
+layout: page
+title: Accessibility & Appearance
+permalink: /accessibility/
+hr_journey: home
+hr_header_description: Choose comfortable reading and navigation preferences.
+---
+<div class="hr-reader hr-help">
+  <section>
+    <h2>Appearance</h2>
+    <p>Choose Light or Dark. Your selection is shared with the existing journey tools when browser storage is available.</p>
+    <div data-hr-theme-controls></div>
+  </section>
+  <section>
+    <h2>Reading Preferences</h2>
+    <p>These preferences apply to the shared site shell and reading surfaces (Home, Start Here, Explore, Help and this page). Legacy interactive workspaces may have their own layout and controls. Use browser zoom for those tools as needed.</p>
+    <form id="hr-reading-options" class="hr-reading-options" hidden>
+      <fieldset><legend>Text Size</legend><div><label><input type="radio" name="size" value="standard" checked> Standard</label><label><input type="radio" name="size" value="large"> Large</label><label><input type="radio" name="size" value="larger"> Larger</label></div></fieldset>
+      <fieldset><legend>Reading Spacing</legend><div><label><input type="radio" name="spacing" value="standard" checked> Standard</label><label><input type="radio" name="spacing" value="relaxed"> Relaxed</label></div></fieldset>
+      <fieldset><legend>Contrast</legend><div><label><input type="radio" name="contrast" value="standard" checked> Standard</label><label><input type="radio" name="contrast" value="high"> High Contrast</label></div></fieldset>
+      <fieldset><legend>Motion</legend><div><label><input type="radio" name="motion" value="system" checked> Follow Device</label><label><input type="radio" name="motion" value="reduce"> Reduce Motion</label></div></fieldset>
+      <button class="hr-action hr-action-secondary" type="button" data-hr-reading-reset>Reset Reading Preferences</button>
+      <p id="hr-reading-status" role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p>Reading preferences need JavaScript. Browser zoom, operating-system accessibility settings and keyboard navigation remain available.</p></noscript>
+  </section>
+  <section>
+    <h2>Navigate with a Keyboard or Assistive Technology</h2>
+    <ul><li>Press Tab to move between links and controls; Shift + Tab moves backward.</li><li>Use Enter or Space to open the mobile Menu or an expandable resource group.</li><li>Press Escape to close the site menu.</li><li>Use the Skip to Content link and page headings to move directly to the main content.</li><li>Adjust the browser's zoom or device accessibility settings if you need larger interface elements.</li></ul>
+  </section>
+  <section>
+    <h2>Privacy &amp; Feedback</h2>
+    <p>Reading preferences are saved on this browser when storage is available. They contain only interface settings; they do not record your learning activities or search history. Reset Reading Preferences removes the saved reading settings. Light/Dark is a separate existing preference.</p>
+    <p>Herbal Rancher is working toward more accessible reading and learning experiences. Legacy content and interactive tools still require individual testing; we do not claim full accessibility conformance.</p>
+    {% if site.email %}<p><a href="mailto:{{ site.email | escape }}?subject=Herbal%20Rancher%20Accessibility%20Feedback">Report an Accessibility Barrier</a>. Please describe the page and problem, without including private records.</p>{% endif %}
+  </section>
+</div>

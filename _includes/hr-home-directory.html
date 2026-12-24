@@ -1,0 +1,36 @@
+<div class="hr-reader">
+  <section class="hr-explore-controls" id="search" tabindex="-1" aria-labelledby="hr-search-title">
+    <h2 id="hr-search-title" tabindex="-1">Search Learning Resources</h2>
+    <div class="hr-search-filter" id="hr-search-filter" hidden>
+      <div><label for="hr-resource-query">Search by Topic, Title or Keyword</label><input id="hr-resource-query" type="search" placeholder="e.g., VLAN, Genesis, nutrition" autocomplete="off" maxlength="200" aria-describedby="hr-search-hint"></div>
+      <div><label for="hr-resource-family">Journey</label><select id="hr-resource-family"><option value="">All Journeys</option>{% for group in site.data.hr_discovery_groups %}<option value="{{ group.id | escape }}">{{ group.label | escape }}</option>{% endfor %}</select></div>
+      <div><label for="hr-resource-type">Resource Type</label><select id="hr-resource-type"><option value="">All Types</option>{% assign types = site.data.hr_resources | map: "resource_type" | uniq | sort %}{% for type in types %}<option value="{{ type | escape }}">{{ type | escape }}</option>{% endfor %}</select></div>
+      <button class="hr-action hr-action-secondary" id="hr-search-clear" type="button">Clear Search</button>
+    </div>
+    <p id="hr-search-hint">Search public titles and topic keywords, or browse the directory below. This is not a search of your private notes or full lesson text.</p>
+    <p class="hr-search-status" id="hr-search-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+    <p id="hr-search-empty" hidden>No matching resources. Try fewer words, a different journey or resource type.</p>
+    <noscript><p>JavaScript is off. Browse the expandable journey directory below.</p></noscript>
+  </section>
+  <details class="hr-home-directory" id="hr-home-directory"><summary>Browse All Resources</summary>
+  <section aria-label="Resource Directory" id="hr-directory" class="hr-directory">
+    {% for group in site.data.hr_discovery_groups %}
+    {% assign entries = site.data.hr_resources | where: "family", group.id %}
+    {% if entries.size > 0 %}
+    <details data-hr-resource-group="{{ group.id | escape }}" id="resources-{{ group.id | escape }}">
+      <summary><span>{{ group.label | escape }}</span><span class="hr-directory-count" data-hr-resource-count>{{ entries.size }} Resources</span></summary>
+      <ul class="hr-resource-list">
+        {% for entry in entries %}
+        <li data-hr-resource data-hr-keywords="{{ entry.keywords | escape }}" data-hr-family="{{ entry.family | escape }}" data-hr-type="{{ entry.resource_type | escape }}">
+          <a href="{{ entry.url | relative_url }}" class="hr-resource-title">{{ entry.title | escape }}</a>
+          {% if entry.description and entry.description != '' %}<p>{{ entry.description | escape }}</p>{% elsif entry.resource_type != 'Resource' %}<p>{{ entry.resource_type | escape }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% endfor %}
+  </section>
+  </details>
+</div>
+<script defer src="{{ '/assets/hr-discovery/search.js' | relative_url }}?v={{ site.hr_platform_version | default: '1.4' }}"></script>

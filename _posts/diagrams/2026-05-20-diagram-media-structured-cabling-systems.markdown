@@ -36,8 +36,6 @@ tags:
 
 diagram_topic: "Structured cabling systems, components, standards, network infrastructure"
 diagram_reason: "I wanted to understand the different components and standards involved in structured cabling systems."
-permalink: /network-portfolio/study-diagrams/structured-cabling-systems/
-status: complete
 
 image: "/assets/images/study-diagrams/structured-cabling-systems-diagram-chatgpt-rendered-image.png"
 image_alt: "Study diagram explaining structured cabling systems."

@@ -10,9 +10,10 @@
   <a href="{{ '/' | relative_url }}" aria-current="page">Home</a>
   {% else %}
   <a href="{{ '/' | relative_url }}">Home</a>
+  {% if page.hr_path_id %}<span aria-hidden="true">/</span><a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a>{% else %}
   {% for journey in site.data.hr_navigation %}
   {% if journey.family == crumb_family and journey.family != 'home' and page.url != journey.url %}<span aria-hidden="true">/</span><a href="{{ journey.url | relative_url }}">{{ journey.label | escape }}</a>{% endif %}
-  {% endfor %}
+  {% endfor %}{% endif %}
   <span aria-hidden="true">/</span><a href="{{ page.url | relative_url }}" data-hr-current-crumb aria-current="page">{{ page.hr_header_title | default: page.title | default: 'Current Page' | escape }}</a>
   {% endif %}
 </nav>

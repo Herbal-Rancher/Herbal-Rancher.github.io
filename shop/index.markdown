@@ -1,8 +1,9 @@
 ---
 layout: page
-title: Herbal Rancher Shop
+title: Shop
 permalink: /shop/
 hr_journey: shop
+hr_header_title: "Herbal Rancher Shop"
 hr_header_description: "Purposeful Products. Thoughtful Living."
 ---
 <link rel="stylesheet" href="{{ '/assets/hr-wellness/foundation.css' | relative_url }}?v=1.1">

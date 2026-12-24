@@ -19,3 +19,15 @@ html[data-hr-theme=dark] body.hr-standalone section h2{color:#21518a}
   .hr-standalone pre{max-width:100%;overflow-x:auto}
   .hr-standalone input,.hr-standalone select,.hr-standalone button{max-width:100%;min-width:0;white-space:normal}
 }
+
+/* These standalone labs do not load the shared default layout. */
+body.hr-standalone a[href]{color:#21518a;text-underline-offset:.18em}
+body.hr-standalone a[href]:visited{color:#59376e}
+body.hr-standalone a[href]:is(:hover,:focus-visible,:active){color:#20314a;text-decoration:underline;text-decoration-thickness:2px}
+html[data-hr-theme=dark] body.hr-standalone a[href]{color:#a8cdfb}
+html[data-hr-theme=dark] body.hr-standalone a[href]:visited{color:#e8c9ff}
+html[data-hr-theme=dark] body.hr-standalone a[href]:is(:hover,:focus-visible,:active){color:#fff0fb}
+html[data-hr-theme=dark] body.hr-standalone section a[href]{color:#21518a}
+html[data-hr-theme=dark] body.hr-standalone section a[href]:visited{color:#59376e}
+html[data-hr-theme=dark] body.hr-standalone section a[href]:is(:hover,:focus-visible,:active){color:#20314a}
+body.hr-standalone a[href]:focus-visible{outline:3px solid currentColor;outline-offset:3px}

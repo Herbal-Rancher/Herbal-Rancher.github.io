@@ -34,7 +34,7 @@ permalink: /network-portfolio/formative-modules/lesson-5-0/milestone-network-inf
 
 status: complete
 
-pdf: "/assets/pdfs/5.0-Milestone-Assessment-Network-Infrastructure-Design-Proposal.pdf"
+pdf: "/assets/pdfs/05-0-Milestone-Assessment-Network-Infrastructure-Design-Proposal.pdf"
 
 topics:
   - enterprise-network-design

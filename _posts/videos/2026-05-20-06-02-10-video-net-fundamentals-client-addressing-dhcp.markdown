@@ -5,7 +5,7 @@ lab_title: "Configure Client Addressing for DHCP"
 
 lesson: "03.0"
 lesson_id: "06.02.10"
-sort_order: "060210"	
+sort_order: "060210" 
 
 categories: [portfolio, videos]
 

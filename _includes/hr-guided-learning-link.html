@@ -1,0 +1,9 @@
+{% assign hr_path_family = '' %}
+{% case page.url %}
+{% when '/network-portfolio/', '/network-portfolio/network-plus/' %}{% assign hr_path_family = 'network' %}
+{% when '/security-portfolio/', '/security-portfolio/security-plus/' %}{% assign hr_path_family = 'security' %}
+{% when '/test-readiness-lab/' %}{% assign hr_path_family = 'career' %}
+{% when '/wellness/' %}{% assign hr_path_family = 'wellness' %}
+{% when '/shop/' %}{% assign hr_path_family = 'shop' %}
+{% endcase %}
+{% if hr_path_family != '' %}<p class="hr-path-guide-link"><a href="{{ '/learning-paths/' | relative_url }}#journey-{{ hr_path_family | escape }}">Explore Guided Learning Paths</a></p>{% endif %}

@@ -18,7 +18,7 @@ subcategory_display: Assessments & Discussions
 content_type: assessment-summative
 content_type_display: Assessment Summative
 
-pdf: /assets/pdfs/13.0-Summative-Assessment-Network-IP-Addressing.pdf
+pdf: /assets/pdfs/13-0-Summative-Assessment-Network-IP-Addressing.pdf
 permalink: /network-portfolio/formative-modules/lesson-13-0/summative-ip-network-addressing-schemes/
 
 status: complete

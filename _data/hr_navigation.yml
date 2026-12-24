@@ -1,8 +1,8 @@
 - {family: home, label: Home, url: /}
 - {family: network, label: Network+, url: /network-portfolio/}
 - {family: security, label: Security+, url: /security-portfolio/}
-- {family: trading, label: Trading Journey, url: /trading/}
+- {family: trading, label: Trading, url: /trading/}
 - {family: wellness, label: Wellness, url: /wellness/}
-- {family: bible, label: Bible, url: /bible-study/}
+- {family: bible, label: Bible Study, url: /bible-study/}
 - {family: shop, label: Shop, url: /shop/}
 - {family: technology, label: About, url: /about/}
