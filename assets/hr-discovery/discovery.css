@@ -113,9 +113,9 @@ html[data-hr-read-contrast=high] .hr-reader .hr-home-card,html[data-hr-read-cont
 
 
 /* v1.7 — an open, editorial home introduction; keep journey cards and search unchanged. */
-.hr-home-flow .hr-home-intro{max-width:78ch;margin:0 0 1.4rem;font-size:1.05em}
+.hr-home-flow .hr-home-intro{max-width:none;margin:0 0 1.4rem;font-size:1.05em}
 .hr-home-flow .hr-home-section,.hr-home-flow .hr-cycle{margin:0 0 1.65rem;padding:0;border:0;border-radius:0;background:transparent}
-.hr-home-flow .hr-home-section p,.hr-home-flow .hr-cycle p{max-width:78ch;margin:.35em 0 .65em}
+.hr-home-flow .hr-home-section p,.hr-home-flow .hr-cycle p{max-width:none;margin:.35em 0 .65em}
 .hr-home-flow .hr-home-section h2,.hr-home-flow .hr-cycle h2{margin:0 0 .45em}
 .hr-home-quick-nav ul{display:flex;flex-wrap:wrap;gap:0 .9em;list-style:none;padding:0;margin:0}
 .hr-home-quick-nav li{margin:0;min-width:0}
@@ -146,4 +146,10 @@ html[data-hr-read-contrast=high] .hr-reader .hr-home-card,html[data-hr-read-cont
   .hr-home-flow .hr-home-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
   .hr-home-flow .hr-home-card-body{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.8em}
   .hr-home-flow .hr-home-card-body>.hr-home-action{margin-top:0;align-self:stretch}
+}
+
+
+/* Homepage only. Keep wrapped navigation rows left-aligned on narrow screens. */
+@media (min-width: 54em) {
+  .hr-home-flow .hr-home-quick-nav ul {justify-content:space-between}
 }
