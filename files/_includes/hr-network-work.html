@@ -1,0 +1,29 @@
+<style>
+
+.hrp{--tone:#215e98;--edge:#5383b3;line-height:1.6;overflow-wrap:anywhere}
+.hrp[data-track=security]{--tone:#186044;--edge:#328465}
+.hrp .hrp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
+.hrp-grid section,.hrp details{border:1px solid var(--edge);border-radius:12px;padding:1rem}
+.hrp-grid section{display:flex;flex-direction:column;border-top:5px solid var(--edge)}
+.hrp-grid small{align-self:flex-start;background:var(--tone);color:#fff;padding:.12rem .65rem;border-radius:2rem;font-weight:bold;letter-spacing:.08em}
+.hrp h2{font-size:1.3em;line-height:1.25;margin:.55rem 0}
+.hrp-grid ul{list-style:none;padding:0;margin:auto 0 0}
+.hrp-grid li{border-top:1px solid #8885;margin:0}
+.hrp a,.hrp summary{font-weight:600;text-decoration:underline;text-underline-offset:.16em}
+.hrp-grid a,.hrp details a{display:block;padding:.58em 0}
+
+.hrp details{margin:.8rem 0;padding:.2em 1em}
+.hrp summary{cursor:pointer;padding:.7em 0;font-size:1.08em}
+.hrp details ul{list-style:none;margin:0;padding:0}
+.hrp details li{border-top:1px solid #8885;margin:0}
+.hrp :focus-visible{outline:3px solid var(--edge);outline-offset:3px}
+@media(max-width:54em){.hrp .hrp-grid{grid-template-columns:1fr}}
+</style>
+<details>
+<summary>Guides &amp; Other Coursework</summary>
+<ul>
+<li><a href="{{ '/network-portfolio/guides/portfolio-publishing-guide/' | relative_url }}">Portfolio Publishing Guide</a></li>
+<li><a href="{{ '/network-portfolio/guides/powershell-git-jekyll-commands/' | relative_url }}">PowerShell, Git, and Jekyll Commands</a></li>
+<li><a href="{{ '/network-portfolio/guides/windows-linux-network-commands/' | relative_url }}">Windows &amp; Linux Network Administration Commands</a></li>
+</ul>
+</details>
