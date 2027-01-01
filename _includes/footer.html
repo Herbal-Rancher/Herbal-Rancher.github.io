@@ -20,6 +20,28 @@
       </details>
       <details class="hr-footer-help" id="help-resources">
         <summary>Help &amp; Resources</summary>
+        {% if page.url == '/' %}
+        <div class="hr-reader hr-home-flow" id="hr-home-guide">
+<nav class="hr-home-section hr-home-quick-nav" aria-labelledby="hr-home-quick-title">
+  <h2 id="hr-home-quick-title">Quick Navigation</h2>
+  <ul>
+    <li><a href="#journeys">Explore Journeys</a></li>
+    <li><a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a></li>
+    <li><a href="{{ '/my-learning/' | relative_url }}">My Learning</a></li>
+    <li><a href="#search">Search Resources</a></li>
+  </ul>
+</nav>
+{% include hr-learning-cycle.html %}
+<h2>Welcome to Herbal Rancher</h2>
+<div class="hr-home-intro">
+<p>Welcome! I’m Sherri, a Calbright College Information Technology student and lifelong learner. Herbal Rancher brings together learning resources, interactive practice and thoughtful reflection across technology, faith, wellness and financial education — subjects I’m genuinely excited to explore, dive deeper into, and share with others.</p>
+</div>
+<section class="hr-home-section" aria-labelledby="learning-purpose">
+  <h2 id="learning-purpose">Learning with Purpose</h2>
+  <p>My hope is to make learning meaningful, practical and accessible to everyone. This is a place to build knowledge through disciplined practice, thoughtful reflection and continuous improvement — at your own pace.</p>
+</section>
+        </div>
+        {% endif %}
         <div class="hr-footer-help-links">
           <a href="{{ '/site-help/' | relative_url }}">Website Help &amp; Learning Guidance</a>
           <a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Safety</a>

@@ -8,23 +8,6 @@ permalink: /
 hr_journey: home
 ---
 <div class="hr-reader hr-home-flow" markdown="0">
-<div class="hr-home-intro">
-<p>Welcome! I’m Sherri, a Calbright College Information Technology student and lifelong learner. Herbal Rancher brings together learning resources, interactive practice and thoughtful reflection across technology, faith, wellness and financial education — subjects I’m genuinely excited to explore, dive deeper into, and share with others.</p>
-</div>
-<section class="hr-home-section" aria-labelledby="learning-purpose">
-  <h2 id="learning-purpose">Learning with Purpose</h2>
-  <p>My hope is to make learning meaningful, practical and accessible to everyone. This is a place to build knowledge through disciplined practice, thoughtful reflection and continuous improvement — at your own pace.</p>
-</section>
-<nav class="hr-home-section hr-home-quick-nav" aria-labelledby="hr-home-quick-title">
-  <h2 id="hr-home-quick-title">Quick Navigation</h2>
-  <ul>
-    <li><a href="#journeys">Explore Journeys</a></li>
-    <li><a href="{{ '/learning-paths/' | relative_url }}">Guided Learning Paths</a></li>
-    <li><a href="{{ '/my-learning/' | relative_url }}">My Learning</a></li>
-    <li><a href="#search">Search Resources</a></li>
-  </ul>
-</nav>
-{% include hr-learning-cycle.html %}
 <h2 id="journeys">Choose Your Journey</h2>
 <div class="hr-home-grid" markdown="0">
   <article class="hr-home-card" data-family="network" aria-labelledby="home-card-network-title">
