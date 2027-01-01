@@ -71,6 +71,7 @@ hr_platform_version: "1.7"
 
 # Release v1.4: source/build-only files are not published.
 exclude:
+  - files/network-portfolio/index.markdown
   - vendor
   - Gemfile
   - Gemfile.lock
