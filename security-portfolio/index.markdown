@@ -5,6 +5,12 @@ permalink: /security-portfolio/
 hr_theme: security
 hr_header_title: "Security+ Portfolio"
 hr_header_description: "From networking fundamentals to investigating security events."
+canonical_url: https://herbal-rancher.github.io/security-portfolio/
+image:
+  path: https://herbal-rancher.github.io/assets/images/social/security-portfolio.jpg
+  width: 1200
+  height: 630
+  alt: "Security+ Portfolio by Sherri Sanders-Scott, Herbal Rancher, with a shield and lock in green."
 ---
 <div class="hr-reader hrp" data-track="security" markdown="0">
 <p>I’m Sherri, a Cybersecurity student at Calbright College. My networking studies taught me how traffic moves. Now I’m learning how to recognize unusual activity, evaluate evidence and explain what I would do next. I’m adding my coursework here alongside independent guided lessons and practice activities developed with AI assistance.</p>

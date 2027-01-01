@@ -5,6 +5,12 @@ permalink: /network-portfolio/
 hr_theme: network
 hr_header_title: "Network+ Portfolio"
 hr_header_description: "From Calbright assignments to hands-on network troubleshooting."
+canonical_url: https://herbal-rancher.github.io/network-portfolio/
+image:
+  path: https://herbal-rancher.github.io/assets/images/social/network-portfolio.jpg
+  width: 1200
+  height: 630
+  alt: "Network+ Portfolio by Sherri Sanders-Scott, Herbal Rancher, with a connected globe in blue."
 ---
 <div class="hr-reader hrp" data-track="network" markdown="0">
 <p>I’m Sherri, a Network Technology student at Calbright College. Here I share my assignments, Packet Tracer labs and video walkthroughs. When a topic takes extra practice, I build on that coursework with independent lessons, interactive exercises and Network+ practice tests developed with AI assistance.</p>
