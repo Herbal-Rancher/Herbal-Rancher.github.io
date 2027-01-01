@@ -14,7 +14,8 @@ hr_journey: home
     <header class="hr-journey-hero" data-hr-journey="network"><p class="hr-journey-kicker">Technology</p><h3 class="hr-journey-title" id="home-card-network-title">Network+ Portfolio</h3></header>
     <div class="hr-home-card-body">
       <div class="hr-home-card-content">
-        <p>Networking concepts, technical diagrams, hands-on labs and independent N10-009 certification practice.</p>
+        {% include hr-network-credential.html compact=true %}
+        <p>Explore the diagrams, labs and practice questions I used to prepare for Network+.</p>
         <div class="hr-home-actions">
           <a class="hr-home-secondary" href="{{ '/network-portfolio/network-plus/' | relative_url }}">Explore Network+ Certification Study Center</a>
           <a class="hr-home-secondary" href="{{ '/learning-paths/' | relative_url }}#journey-network" aria-label="Network+ Guided Learning Paths">Guided Learning Paths</a>

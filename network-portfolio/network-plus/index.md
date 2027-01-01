@@ -25,6 +25,8 @@ Independent CompTIA N10-009 learning resource. Review the objectives, apply skil
 
 <a class="hr-secondary" href="/network-portfolio/">Network Portfolio</a> <a class="hr-secondary" href="/test-readiness-lab/">Test Readiness Lab</a> <a class="hr-secondary" href="/network-portfolio/network-plus/practice/">Start Practice</a>
 
+{% include hr-network-credential.html compact=true study=true %}
+
 ## Independent Educational Resource
 
 Developed collaboratively by Herbal Rancher and Chat Cat (ChatGPT) to support independent learning and practical mastery. This resource is not affiliated with or endorsed by CompTIA or any commercial training provider.

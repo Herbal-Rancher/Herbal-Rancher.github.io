@@ -7,13 +7,19 @@ hr_header_title: "About the Portfolio"
 hr_header_description: "Lifelong learning through disciplined practice, thoughtful reflection and continuous improvement."
 ---
 
-Welcome to my portfolio—a living record of learning, building, questioning, and discovery. I'm a Network Technology student and lifelong learner with interests spanning networking, cybersecurity, technical documentation, trading, Bible study, and systems thinking.
+Welcome to my portfolio—a living record of learning, building, questioning, and discovery. I’m Sherri Sanders-Scott, a Calbright College student and lifelong learner with interests spanning networking, cybersecurity, technical documentation, trading, Bible study, and systems thinking.
 
 What began as a place to document what I was learning has grown into an evidence trail of **what I am learning, how I am learning it, and how my understanding develops over time**.
 
 My goal is not to present myself as having every answer. It is to learn carefully, document honestly, test what I understand, and share what I discover along the way.
 
 <div style="height: 3px; background: #f4b400; margin: 30px 0;"></div>
+
+## Learning Milestones & Credentials
+
+I earned my CompTIA Network+ certification while studying at Calbright College. I share the labs, questions and second attempts behind that milestone because I know how encouraging it can be to see how someone else got there.
+
+{% include hr-network-credential.html %}
 
 ## Learning in Public
 
@@ -104,7 +110,7 @@ The projects are still evolving ... the portfolio is still growing.
 
 ## Learning Path
 
-My Network Technology studies are currently centered around the **[Calbright College Network Technology](https://www.calbright.edu/programs/network-technology)** curriculum and preparation for CompTIA certification.
+I prepared for CompTIA Network+ through the **[Calbright College Network Technology](https://www.calbright.edu/programs/network-technology)** curriculum and independent study.
 
 **[Network Technology](https://www.calbright.edu/programs/network-technology) → [Network+](https://www.comptia.org/en-us/certifications/network/) → [Cybersecurity](https://www.calbright.edu/programs/cybersecurity) → [Security+](https://www.comptia.org/en-us/certifications/security/)**
 

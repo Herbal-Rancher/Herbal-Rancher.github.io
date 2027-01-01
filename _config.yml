@@ -67,7 +67,7 @@ plugins:
 #   - vendor/ruby/
 
 # Global platform version (journey versions remain independent).
-hr_platform_version: "1.7"
+hr_platform_version: "1.8.9"
 
 # Release v1.4: source/build-only files are not published.
 exclude:
