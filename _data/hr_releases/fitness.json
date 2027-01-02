@@ -1,0 +1,26 @@
+{
+  "module": "Fitness Studio",
+  "version": "0.13.0",
+  "release_date": "2027-01-02",
+  "scope": "fitness-only",
+  "compatible_baseline": "Fitness Studio v0.12 (tested saved page and coach renderer)",
+  "compatible_walker_sha256": "d5ca8fe47a086203e951e7e0915f4a0067b55aae480a91f66a786ff4f8351913",
+  "changed_paths": [
+    "wellness/fitness/index.html",
+    "assets/hr-fitness-v013/studio.css",
+    "assets/hr-fitness-v013/studio-team.png",
+    "assets/hr-fitness-v013/wellness-walk.js",
+    "assets/hr-fitness-v013/video-library.js",
+    "_data/hr_releases/fitness.json"
+  ],
+  "preserve": [
+    "Network+",
+    "Cybersecurity",
+    "Bible Study",
+    "Trading",
+    "Wellness Health & Nutrition",
+    "global foundation",
+    "existing music, audio, videos and local storage"
+  ],
+  "notes": "Targeted patch; re-run after Wellness Health v1.2.1 if that older overlay replaces the Fitness page."
+}

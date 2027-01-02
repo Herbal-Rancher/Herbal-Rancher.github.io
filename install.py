@@ -1,34 +1,26 @@
 from pathlib import Path
-import argparse,re,tempfile,shutil
-p=argparse.ArgumentParser(description="Install Herbal Rancher v1.8.4. Preview by default.")
-p.add_argument('repo',type=Path)
-p.add_argument('--apply',action='store_true')
-args=p.parse_args()
-root=args.repo.resolve()
-src=Path(__file__).resolve().parent/'files'
-cfg=root/'_config.yml'
-files=['network-portfolio/index.markdown','_includes/hr-network-work.html']
-if not cfg.is_file() or not (root/files[0]).is_file() or not (root/'_includes/hr-guided-learning-link.html').is_file():
- raise SystemExit('Select the existing Herbal Rancher repository root with guided learning installed.')
-data=cfg.read_bytes()
-pat=rb"""(?m)^(hr_platform_version:[ \t]*)(["']?)([0-9]+\.[0-9]+(?:\.[0-9]+)?)\2([ \t]*(?:#[^\r\n]*)?\r?)$"""
-hits=list(re.finditer(pat,data))
-if len(hits)!=1:raise SystemExit('Expected one hr_platform_version setting. Check _config.yml before installing.')
-v=hits[0][3].decode()
-if tuple(map(int,v.split('.')))>(1,8,4):raise SystemExit('A newer platform version is installed. No changes made.')
-print('Platform',v,'-> 1.8.4')
-changes={cfg:re.sub(pat,lambda m:m[1]+b'"1.8.4"'+m[4],data)}
-changes.update({root/f:(src/f).read_bytes() for f in files})
-changes={f:d for f,d in changes.items() if not f.exists() or f.read_bytes()!=d}
-for f in changes:print(f.relative_to(root))
-if not changes:print('Already up to date.');raise SystemExit(0)
-if not args.apply:print('Preview only. Add --apply to install.');raise SystemExit(0)
-backup=Path(tempfile.mkdtemp(prefix='Herbal-Rancher-184-'))
-print('Backup:',backup)
-for f in changes:
- if f.exists():
-  b=backup/f.relative_to(root)
-  b.parent.mkdir(parents=True,exist_ok=True)
-  shutil.copy2(f,b)
-for f,d in changes.items():f.write_bytes(d)
-print('Installed. Restart Jekyll to reload the platform version.')
+import sys,re
+root=Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
+page=root/'network-portfolio/network-plus/index.md'
+img=root/'assets/images/social/network-plus.png'
+banner=Path(__file__).with_name('network-plus.png').read_bytes()
+if not page.is_file(): sys.exit('Provide the folder containing network-portfolio.')
+raw=page.read_bytes().decode('utf8')
+nl='\r\n' if '\r\n' in raw else '\n'
+head,sep,body=raw.partition(nl+'---'+nl)
+if not sep or 'permalink: /network-portfolio/network-plus/' not in head: sys.exit('Page layout changed. Review before applying.')
+block="""canonical_url: https://herbal-rancher.github.io/network-portfolio/network-plus/
+image:
+  path: https://herbal-rancher.github.io/assets/images/social/network-plus.png
+  width: 2056
+  height: 765
+  alt: "Networking and cybersecurity artwork for the Herbal Rancher Network+ Certification Study Center" """.rstrip().replace('\n',nl)
+if block not in head:
+    if re.search(r'^(canonical_url|image):',head,re.M): sys.exit('Existing preview settings found. Review before applying.')
+    head+=nl+block
+if img.exists() and img.read_bytes()!=banner: sys.exit('Another image already uses this filename.')
+img.parent.mkdir(parents=True,exist_ok=True)
+if not img.exists(): img.write_bytes(banner)
+out=head+sep+body
+if raw!=out: page.write_bytes(out.encode('utf8'))
+print('Network+ preview ready. Review and commit these two files:',page,img,sep='\n')
